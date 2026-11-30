@@ -30,12 +30,14 @@ This method requires Node.js. From the project directory, run:
 
 [source,bash]
 ----
-npx skills add tinymce/tinymce-ai-skills --skill tinymce
+npx skills add tinymce/tinymce-ai-skills
 ----
 
-The installer detects the agents present in the project, installs the skill for each of them, and lists the directory it installed into, for example `+.claude/skills/tinymce/+` for Claude Code.
+The installer lists the skills in the repository: this skill, named `+tinymce+`, and the `+tinymce-setup+` skill. When the installer asks which skills to install, choose *Select All*, or press Ctrl+A, then press Enter. Installing both is recommended; see xref:#choose-a-skill[The tinymce-setup skill and the {productname} agent skill]. When an AI coding agent runs the command, it installs both skills without asking.
 
-Without `+--skill+`, the installer lists every skill in the repository to choose from. To install the `+tinymce-setup+` skill as well, see xref:#choose-a-skill[The tinymce-setup skill and the {productname} agent skill].
+The installer detects the agents present in the project, installs the skills for each of them, and lists the directory it installed into, for example `+.claude/skills/tinymce/+` for Claude Code.
+
+To install only this skill, run `+npx skills add tinymce/tinymce-ai-skills --skill tinymce+`.
 
 [[claude-code-plugin-marketplace]]
 === Install from the Claude Code plugin marketplace
@@ -242,11 +244,11 @@ Tiny publishes two agent skills for {productname} in the https://github.com/tiny
 |This page
 |===
 
-To install both, run from the project directory:
+To install both, run from the project directory, then choose *Select All*, or press Ctrl+A, and press Enter:
 
 [source,bash]
 ----
-npx skills add tinymce/tinymce-ai-skills --skill tinymce-setup --skill tinymce
+npx skills add tinymce/tinymce-ai-skills
 ----
 
 With both installed, `+tinymce-setup+` leads a first-time {cloudname} setup, and the {productname} agent skill takes over for all later work. It reuses what the setup established, such as the framework, the installation method, where the key is read from, the plugins, and the toolbar, and confirms it instead of asking again. With only the {productname} agent skill installed, it handles the first-time {cloudname} setup itself.

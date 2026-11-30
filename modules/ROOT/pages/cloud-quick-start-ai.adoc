@@ -10,20 +10,22 @@
 TIP: For the equivalent step-by-step setup without an AI coding agent, see the xref:cloud-quick-start.adoc[{cloudname} quick start guide].
 
 [[install-the-skill]]
-== Install the tinymce-setup skill
+== Install the {productname} skills
 
-The official `+tinymce-setup+` skill teaches an AI coding agent how to add {productname} to a project. From the project directory, install it into the agent (Claude Code, Codex, Cursor, GitHub Copilot, and others) with a single command:
+The official `+tinymce-setup+` skill teaches an AI coding agent how to add {productname} to a project, and the xref:tinymce-agent-skill.adoc[{productname} agent skill] handles the work after that. From the project directory, install both into the agent (Claude Code, Codex, Cursor, GitHub Copilot, and others) with a single command:
 
 [source,bash]
 ----
-npx skills add tinymce/tinymce-ai-skills --skill tinymce-setup
+npx skills add tinymce/tinymce-ai-skills
 ----
 
-The installer downloads the skill, detects the agents present in the project, and writes the skill to each. Cloning the repository beforehand is not required. The skill uses the open https://agentskills.io/[Agent Skills] format, so it works in any agent that supports that format.
+When the installer asks which skills to install, choose *Select All*, or press Ctrl+A, then press Enter. When an AI coding agent runs the command, it installs both skills without asking.
 
-Once installed, the skill loads on its own whenever the agent is asked to install, set up, configure, or troubleshoot {productname}. No extra prompting is required.
+The installer downloads the skills, detects the agents present in the project, and writes the skills to each. Cloning the repository beforehand is not required. The skills use the open https://agentskills.io/[Agent Skills] format, so they work in any agent that supports that format.
 
-To install without the command-line interface, follow the per-agent instructions under *Manual installation* in the https://github.com/tinymce/tinymce-ai-skills[tinymce-ai-skills README]. Report guidance that is wrong, outdated, or missing from the skill by https://github.com/tinymce/tinymce-ai-skills/issues[opening an issue] in the same repository.
+Once installed, the skills load on their own whenever the agent is asked to install, set up, configure, or troubleshoot {productname}. No extra prompting is required.
+
+To install without the command-line interface, follow the per-agent instructions under *Manual installation* in the https://github.com/tinymce/tinymce-ai-skills[tinymce-ai-skills README]. Report guidance that is wrong, outdated, or missing from the skills by https://github.com/tinymce/tinymce-ai-skills/issues[opening an issue] in the same repository.
 
 [[add-the-editor]]
 == Add {productname} to an application
@@ -49,7 +51,7 @@ include::partial$install/approve-domain-cloud.adoc[]
 [[install-the-tinymce-agent-skill]]
 == Keep working with the {productname} agent skill
 
-The `+tinymce-setup+` skill handles the first-time setup. For everything that comes after it, install the {productname} agent skill from the same https://github.com/tinymce/tinymce-ai-skills[`+tinymce/tinymce-ai-skills+`] repository:
+The `+tinymce-setup+` skill handles the first-time setup, and the {productname} agent skill installed alongside it handles everything after that. If only `+tinymce-setup+` was selected during installation, add the {productname} agent skill from the same https://github.com/tinymce/tinymce-ai-skills[`+tinymce/tinymce-ai-skills+`] repository:
 
 [source,bash]
 ----

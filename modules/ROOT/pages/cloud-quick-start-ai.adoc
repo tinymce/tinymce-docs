@@ -16,7 +16,7 @@ The official `+tinymce-setup+` skill teaches an AI coding agent how to add {prod
 
 [source,bash]
 ----
-npx skills add tinymce/tinymce-ai-skills
+npx skills add tinymce/tinymce-ai-skills --skill tinymce-setup
 ----
 
 The installer downloads the skill, detects the agents present in the project, and writes the skill to each. Cloning the repository beforehand is not required. The skill uses the open https://agentskills.io/[Agent Skills] format, so it works in any agent that supports that format.
@@ -49,11 +49,11 @@ include::partial$install/approve-domain-cloud.adoc[]
 [[install-the-tinymce-agent-skill]]
 == Keep working with the {productname} agent skill
 
-The `+tinymce-setup+` skill handles the first-time setup. For everything that comes after it, install the {productname} agent skill from the https://github.com/tinymce/skills[`+tinymce/skills+`] repository in the same project:
+The `+tinymce-setup+` skill handles the first-time setup. For everything that comes after it, install the {productname} agent skill from the same https://github.com/tinymce/tinymce-ai-skills[`+tinymce/tinymce-ai-skills+`] repository:
 
 [source,bash]
 ----
-npx skills add tinymce/skills
+npx skills add tinymce/tinymce-ai-skills --skill tinymce
 ----
 
 Once the editor is running, the {productname} agent skill takes over. It reuses what the setup established, such as the framework, the API key location, and the plugins, so the agent does not ask again. It covers:

@@ -183,7 +183,11 @@ To add custom external sources for users to select from, configure:
 
 Full schemas, return types, and examples are documented under xref:tinymceai.adoc#tinymceai_chat_fetch_sources[Chat configuration options].
 
-To apply a custom source to every new conversation without requiring users to select it, return an object from xref:tinymceai.adoc#tinymceai_chat_fetch_sources[`+tinymceai_chat_fetch_sources+`] and list the source ID in its `+defaults+` property.
+To apply a custom source to every new conversation without requiring users to select it, return an object from xref:tinymceai.adoc#tinymceai_chat_fetch_sources[`+tinymceai_chat_fetch_sources+`] and list the source in its `+defaults+` property. A default source can be:
+
+* A source ID from the sources menu.
+* An object that hides the source tag (`+hidden: true+`) or stops users from removing the source (`+removable: false+`).
+* A standalone source, with its own `+label+` and `+type+`, that is not listed in the sources menu.
 
 [source,js]
 ----
@@ -191,15 +195,22 @@ tinymce.init({
   selector: '#editor',
   plugins: 'tinymceai',
   toolbar: 'tinymceai-chat tinymceai-quickactions tinymceai-review',
-  tinymceai_chat_fetch_sources: async () => [
-    {
-      label: 'My Documents',
-      sources: [
-        { id: 'doc-1', label: 'Document 1', type: 'file' },
-        { id: 'url-1', label: 'Web Page', type: 'web-resource' }
-      ]
-    }
-  ],
+  tinymceai_chat_fetch_sources: async () => ({
+    defaults: [
+      'doc-1',
+      { id: 'url-1', hidden: true, removable: false },
+      { id: 'style-guide', label: 'Style guide', type: 'file', removable: false }
+    ],
+    menu: [
+      {
+        label: 'My Documents',
+        sources: [
+          { id: 'doc-1', label: 'Document 1', type: 'file' },
+          { id: 'url-1', label: 'Web Page', type: 'web-resource' }
+        ]
+      }
+    ]
+  }),
   tinymceai_chat_fetch_source: async (id) => {
     const res = await fetch(`/api/documents/${id}`);
     const blob = await res.blob();

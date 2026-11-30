@@ -280,28 +280,47 @@ These options configure the AI Chat sidebar, where users have interactive conver
 [[tinymceai_chat_fetch_sources]]
 === `+tinymceai_chat_fetch_sources+`
 
-Populates the sources menu with submenus of files and web resources. Users can select these sources as additional context for chat conversations. The option can also nominate default sources, which the {pluginname} plugin adds to the context of every new conversation.
+Populates the sources menu that users can add as context for chat conversations, and nominates default sources that are added to the context of every new conversation. The content of each source is fetched through xref:tinymceai.adoc#tinymceai_chat_fetch_source[`tinymceai_chat_fetch_source`].
 
-Takes a function that returns a Promise resolving to either of the following:
+Takes a function that returns a Promise resolving to one of the following:
 
-* An array of source groups.
-* An object with a `+menu+` property, holding the array of source groups, and a `+defaults+` property, holding an array of source identifiers.
+* An array of source groups:
+** Each source group has `+label+`, optional `+icon+`, and `+sources+` array.
+** Each source has `+id+`, `+label+`, and `+type+` (`+'web-resource'+` or `+'file'+`). A source's `+id+` is used to fetch its content through xref:tinymceai.adoc#tinymceai_chat_fetch_source[`tinymceai_chat_fetch_source`].
+* An object of the shape `+{ menu: [], defaults: [] }+`:
+** `+menu+` (`+Array+`): The source groups that populate the sources menu, in the same format as the array above.
+** `+defaults+` (`+Array+`): The sources that are fetched through xref:tinymceai.adoc#tinymceai_chat_fetch_source[`tinymceai_chat_fetch_source`] and added to the context when a new conversation starts. Each item  is one of the following:
+*** A source identifier (`+String+`) that matches the `+id+` of a source listed in `+menu+`.
+*** A default source object, which sets how a source is shown to users. The object has the following properties:
+**** `+id+` (`+String+`): The source identifier, passed to xref:tinymceai.adoc#tinymceai_chat_fetch_source[`tinymceai_chat_fetch_source`] to fetch the source content. It can match a source listed in `+menu+`, or identify a standalone source.
+**** `+label+` (`+String+`): The label shown on the source tag. Required for a standalone source.
+**** `+type+` (`+'web-resource'+` or `+'file'+`): The source type. Required for a standalone source.
+**** `+hidden+` (optional `+Boolean+`, default `+false+`): When `+true+`, the source tag is hidden, but the source is still sent to the AI as context. The source stays hidden in the chat history.
+**** `+removable+` (optional `+Boolean+`, default `+true+`): When `+false+`, the source tag has no remove (**x**) button, so users cannot remove the source from the conversation.
 
-Each source group has `+label+`, optional `+icon+`, and `+sources+` array. Each source has `+id+`, `+label+`, and `+type+` (`+'web-resource'+` or `+'file'+`). A source's `+id+` is used to fetch its content through xref:tinymceai.adoc#tinymceai_chat_fetch_source[`tinymceai_chat_fetch_source`].
+[NOTE]
+====
+When a default source object matches a source listed in `+menu+`:
 
-Both shapes are supported. Returning an array populates the sources menu without nominating any default sources.
+* The `+label+` and `+type+` of the menu source take precedence, and any `+label+` or `+type+` set on the default source object is ignored.
+* With `+removable: false+`, the menu item is selected and disabled, so users cannot remove the source from the menu either.
+* With `+hidden: true+`, the menu item is selected, but no tag is shown. Users can deselect the menu item to remove the source. When users select the menu item again, the source is added as a regular menu source, with a tag.
+* With `+hidden: true+` and `+removable: false+`, no tag is shown, and the menu item is selected and disabled.
+====
 
-Each identifier listed in `+defaults+` must match the `+id+` of a source listed in `+sources+`. The plugin adds each matching source to the context of every new conversation, and shows it as selected in the sources menu. Identifiers without a matching source are not added to the context, and the plugin logs an error in the browser console. Users can remove a default source from a conversation and add it again from the sources menu.
+If an identifier is listed both as a string and in a default source object, the source is added once, with the settings of the object.
 
-If the returned value does not match either shape, for example when `+menu+` is missing, `+defaults+` is not an array, or a source has no `+type+`, the plugin populates no sources. The Chat sidebar shows the error **Error adding sources for chat**, and the plugin logs the details in the browser console. An empty array of source groups is valid and leaves the sources menu empty.
+A standalone source is a default source object whose `+id+` does not match a source listed in `+menu+`. Standalone sources are added to the context of new conversations without appearing in the sources menu, and must include `+label+` and `+type+`. Because users cannot add a standalone source again from the sources menu after removing it, set `+removable: false+` or `+hidden: true+` on standalone sources that must stay in the context.
 
-*Type:* `+Function+` (`+() => Promise<Array | Object>+`)
+If the returned value does not match either shape, for example when `+menu+` is missing, `+defaults+` is not an array, a source has no `+type+`, or a standalone source has no `+label+` or `+type+`, the plugin populates no sources. The Chat sidebar shows the error **Error adding sources for chat**, and the plugin logs the details in the browser console. An empty array of source groups is valid and leaves the sources menu empty.
+
+*Type:* `+Function+` (`+() => Promise<Object | Array>+`)
 
 *Possible Values:* For source `+type+` property: `+'web-resource'+`, `+'file'+`
 
 *Default value:* `+() => Promise.resolve([])+`
 
-.Example: populating the sources menu
+.Example: Populating the sources menu
 [source,js]
 ----
 tinymce.init({
@@ -331,7 +350,7 @@ tinymce.init({
 });
 ----
 
-.Example: nominating default sources
+.Example: Nominating default sources
 [source,js]
 ----
 tinymce.init({
@@ -339,13 +358,21 @@ tinymce.init({
   plugins: 'tinymceai',
   toolbar: 'tinymceai-chat tinymceai-quickactions tinymceai-review',
   tinymceai_chat_fetch_sources: async () => ({
-    defaults: [ 'doc-1' ],
+    defaults: [
+      'doc-1',
+      {
+        id: 'style-guide',
+        label: 'Style guide',
+        type: 'file',
+        removable: false
+      }
+    ],
     menu: [
       {
         label: 'My Documents',
         icon: 'folder',
         sources: [
-          { id: 'doc-1', label: 'Style guide', type: 'file' },
+          { id: 'doc-1', label: 'Document 1', type: 'file' },
           { id: 'url-1', label: 'Web Page', type: 'web-resource' }
         ]
       }
@@ -357,6 +384,59 @@ tinymce.init({
     const filename = `${id}.pdf`;
     return { type: 'file', file: new File([blob], filename, { type: blob.type }) };
   },
+  // Required for authentication
+  tinymceai_token_provider: () => {
+    return fetch('/api/token').then(r => r.json());
+  }
+});
+----
+
+.Example: Hidden, non-removable, and standalone default sources
+[source,js]
+----
+const sources = {
+  'source-1': { type: 'web-resource', url: 'https://www.tiny.cloud/' },
+  'source-2': { type: 'file', file: new File([ 'This is a file content' ], 'file1.txt', { type: 'text/plain' }) },
+  'source-7': { type: 'file', file: new File([ 'This is a third file content' ], 'file3.txt', { type: 'text/plain' }) },
+  'source-8': { type: 'file', file: new File([ 'This is a fourth file content' ], 'file4.txt', { type: 'text/plain' }) },
+  'source-9': { type: 'web-resource', url: 'https://www.geeksforgeeks.org/css/css-naming-conventions/' }
+};
+
+tinymce.init({
+  selector: 'textarea',
+  plugins: 'tinymceai',
+  toolbar: 'tinymceai-chat tinymceai-quickactions tinymceai-review',
+  tinymceai_chat_fetch_sources: async () => ({
+    defaults: [
+      // Menu sources, shown as removable tags
+      'source-1',
+      'source-2',
+      // Menu source with no tag. Users can deselect it in the menu.
+      { id: 'source-7', label: 'File 3', type: 'file', hidden: true },
+      // Menu source with no tag. Its menu item is disabled.
+      { id: 'source-8', label: 'File 4', type: 'file', hidden: true, removable: false },
+      // Standalone source, not listed in the menu, with no tag
+      { id: 'source-9', label: 'Hidden web source', type: 'web-resource', hidden: true }
+    ],
+    menu: [
+      {
+        label: 'I have a custom emoji icon',
+        icon: 'emoji',
+        sources: [
+          { id: 'source-1', label: 'Tinymce website', type: 'web-resource' },
+          { id: 'source-2', label: 'Some file', type: 'file' }
+        ]
+      },
+      {
+        label: 'Use as default sources',
+        sources: [
+          { id: 'source-7', label: 'File 3', type: 'file' },
+          { id: 'source-8', label: 'File 4', type: 'file' }
+        ]
+      }
+    ]
+  }),
+  tinymceai_chat_fetch_source: async (id) => sources[id],
   // Required for authentication
   tinymceai_token_provider: () => {
     return fetch('/api/token').then(r => r.json());

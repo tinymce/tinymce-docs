@@ -4,45 +4,50 @@
 :description_short: Install and update the {productname} agent skill for AI coding agents.
 :keywords: ai, agent skill, agent skills, skills, tinymce-setup, tinymce-ai-skills, coding agent, claude code, cursor, codex, copilot, opencode, windsurf, gemini, cline, install, update, upgrade, migrate, troubleshoot, configuration checker, health check, license key, premium plugins
 
-The {productname} agent skill stays in a project and handles its editor for as long as the project uses {productname}: self-hosted and {cloudname} installations, new features in an editor that already works, upgrades from {productname} 5, 6, or 7, switching from another editor, and fixing an editor that fails without an error. Before reporting a change as finished, the agent checks it with the scripts that ship with the skill.
+The {productname} agent skill teaches an AI coding agent to work with {productname}, self-hosted or on the {cloudname}. With the skill installed, an agent can add {productname} to a project, add features to an existing editor, upgrade from {productname} 5, 6, or 7, replace another rich text editor, and find out why an editor is read-only, blank, or missing features.
 
-For a first-time {cloudname} setup, start with the xref:cloud-quick-start-ai.adoc[{cloudname} AI quick start guide], which uses the `+tinymce-setup+` skill, and install this skill alongside it. See xref:#choose-a-skill[The tinymce-setup skill and the {productname} agent skill].
+The skill is published as `+tinymce+` in the https://github.com/tinymce/tinymce-ai-skills[`+tinymce/tinymce-ai-skills+`] repository, in the open https://agentskills.io/home[Agent Skills] format. Claude Code, Cursor, Codex, GitHub Copilot, Gemini, and other agents that support the format load it automatically whenever a request is about {productname}. The agent looks up version-specific details in this documentation and checks its work before reporting it as finished.
 
-An agent skill is a folder of instructions and scripts that an AI coding agent reads when a task calls for it. Once the skill is installed, no command is needed to use it. The agent loads it whenever a request is about {productname}, and looks up version-specific details in this documentation.
+[[choose-a-skill]]
+== How the two skills work together
 
-The skill contains:
+The `+tinymce/tinymce-ai-skills+` repository holds two skills, designed to be installed together.
 
-* *Instructions* (`+SKILL.md+`): the workflow the agent follows, and the rules that rarely change, such as the license key requirement in {productname} {productmajorversion}.
-* *Reference files*, read only when a task needs them: licensing, premium plugins and the options each one requires, framework integrations, upgrading, switching from another editor, deployment, and a catalog of failures that produce no error.
-* *Scripts*: a configuration checker and a runtime health check, which the agent runs to verify its work.
+[cols="1,2,2",options="header"]
+|===
+|Skill name
+|`+tinymce-setup+`
+|`+tinymce+`
 
-The skill is published as `+tinymce+` in the https://github.com/tinymce/tinymce-ai-skills[`+tinymce/tinymce-ai-skills+`] repository, alongside the `+tinymce-setup+` skill. It uses the open https://agentskills.io/home[Agent Skills] format, so it works in Claude Code, Cursor, Codex, OpenCode, GitHub Copilot, Windsurf, Gemini, Cline, AMP, Zed, and other agents that support the format.
+|Handles
+|A first-time {cloudname} setup in a project with no {productname} yet: detecting the environment, recommending plugins for the use case, validating the API key, and writing the integration code.
+|Everything else: self-hosted installations, changes to an existing editor, on-premises premium services, upgrades, switching from another editor, deployment, and troubleshooting.
+
+|Guide
+|xref:cloud-quick-start-ai.adoc[{cloudname} AI quick start guide]
+|This page
+|===
+
+With both installed, `+tinymce-setup+` handles a first-time {cloudname} setup, and the {productname} agent skill takes over for all later work, reusing what the setup established instead of asking again. With only the {productname} agent skill installed, it handles the first-time {cloudname} setup itself.
 
 [[install-the-skill]]
-== Install the skill
+== Install the skills
 
-The skill is installed into each project, alongside the project's code. Choose one of the following methods.
-
-[[install-with-one-command]]
-=== Install with one command
-
-This method requires Node.js. From the project directory, run:
+The skills are installed into each project, alongside the project's code. Installing with `+npx+` requires Node.js. From the project directory, run:
 
 [source,bash]
 ----
 npx skills add tinymce/tinymce-ai-skills
 ----
 
-The installer lists the skills in the repository: this skill, named `+tinymce+`, and the `+tinymce-setup+` skill. When the installer asks which skills to install, choose *Select All*, or press Ctrl+A, then press Enter. Installing both is recommended; see xref:#choose-a-skill[The tinymce-setup skill and the {productname} agent skill]. When an AI coding agent runs the command, it installs both skills without asking.
+When the installer asks which skills to install, choose *Select All*, or press Ctrl+A, then press Enter. When an AI coding agent runs the command, it installs both skills without asking. To install only this skill, run:
 
-The installer detects the agents present in the project, installs the skills for each of them, and lists the directory it installed into, for example `+.claude/skills/tinymce/+` for Claude Code.
+[source,bash]
+----
+npx skills add tinymce/tinymce-ai-skills --skill tinymce
+----
 
-To install only this skill, run `+npx skills add tinymce/tinymce-ai-skills --skill tinymce+`.
-
-[[claude-code-plugin-marketplace]]
-=== Install from the Claude Code plugin marketplace
-
-In Claude Code, run:
+In Claude Code, the plugin marketplace installs both skills:
 
 [source,text]
 ----
@@ -50,58 +55,23 @@ In Claude Code, run:
 /plugin install tinymce@tinymce
 ----
 
-The plugin includes both the {productname} agent skill and the `+tinymce-setup+` skill.
-
-[[manual-installation]]
-=== Install manually
-
-Copy the `+skills/tinymce/+` directory from the https://github.com/tinymce/tinymce-ai-skills[`+tinymce/tinymce-ai-skills+`] repository into the agent's skills directory, for example `+.claude/skills/tinymce/+` for Claude Code. For other agents, see the agent's own documentation for the location of its skills directory.
-
-The skill installs inside the project, so linters that check every file also check its scripts. Add the skill directory, for example `+.claude/skills/+`, to the linter's ignore list.
+To install manually, copy the `+skills/tinymce/+` directory from the repository into the agent's skills directory, for example `+.claude/skills/tinymce/+` for Claude Code. Linters that check every file also check the skill's scripts, so add the skills directory to the linter's ignore list.
 
 TIP: The skill does not require a documentation MCP server. When one is connected, the agent also uses it to search the documentation. See xref:ai-coding-agents.adoc#connect-the-documentation-mcp-server[Connect the {productname} documentation MCP server].
 
 [[the-skill-at-work]]
 == The skill at work
 
-Ask for the result required, in plain language. The two examples below show what the agent does with a request in a project that already has {productname}. Every request follows the same pattern: the agent reads the project before changing it, says what it plans to do, makes the change, and verifies the result.
-
-[[example-add-comments]]
-=== Example: add comments to an existing editor
-
-A React application loads {productname} {productmajorversion} from the {cloudname} through the `+@tinymce/tinymce-react+` integration, with a customized toolbar. The developer asks:
-
-[quote]
-____
-Add comments to the editor in our React app.
-____
-
-image::tinymce-agent-skill/example-add-comments.svg[alt="Sequence diagram between the developer, the agent with the skill, the project, the documentation, the configuration checker, and the browser. The developer asks to add comments. Read before writing: the agent reads the editor setup and finds TinyMCE 8.10 on Tiny Cloud with React, reads the Comments page for version 8 and learns that tinycomments_mode is required, and runs the checker on the current configuration for a baseline with no errors. The agent tells the developer its plan to use embedded mode. Change the minimum: it adds the plugin, its buttons, and tinycomments_mode. Verify: the checker reports no new findings, and the health check reports the editor editable with the plugin loaded. The agent reports back with documentation links."]
-
-The diagram shows three behaviors that apply to every change to an existing editor:
-
-* *The agent reads before it writes.* The installed version decides which documentation pages apply, and the existing configuration often carries deliberate decisions, such as the toolbar arrangement, `+content_css+`, or content filtering rules. The agent keeps those, inserts the new buttons into the toolbar group they belong to, and does not regenerate a working configuration.
-* *The baseline check comes first.* Running the configuration checker before the change separates problems that were already there from problems the change introduced.
-* *A plugin, its toolbar buttons, and its required options are added together.* A premium plugin added without its required option, such as `+tinycomments_mode+` for Comments, is the most common reason a new feature does nothing.
-
-If the same project were self-hosted with `+license_key: 'gpl'+`, the agent would first explain that Comments is a xref:plugins.adoc#premium-plugins[premium plugin] that needs a commercial license or a trial, before changing anything.
+Describe the change in plain language. Every request follows the same pattern: the agent reads the project before changing it, says what it plans to do, makes the change, and verifies the result.
 
 [[example-upgrade]]
 === Example: upgrade from {productname} 6
 
-A project runs {productname} 6 and the developer asks:
-
-[quote]
-____
-Upgrade this project from {productname} 6 to {productname} {productmajorversion}.
-____
+A project runs {productname} 6 and the developer asks: _"Upgrade this project from {productname} 6 to {productname} {productmajorversion}."_
 
 image::tinymce-agent-skill/example-upgrade.svg[alt="Flowchart of an upgrade in three stages. Before changing anything: step 1 records the baseline, which is the version, every editor, its plugins and toolbar, and its content; step 2 confirms the target version and the license decision with the developer, who decides. Plan the upgrade: step 3 runs the configuration checker in upgrade mode to list every change; step 4 reads the migration guide and the release notes; step 5 builds a checklist of each change with its file and line. Change and verify: step 6 applies the packages, framework integration, license, and each change; step 7 verifies the build and configuration checker and compares the result with the baseline, returning to step 6 if a feature was lost or an error remains; when nothing was lost, step 8 reports what changed and what is left."]
 
-* *The baseline is the definition of done.* Before changing anything, the agent records the plugins, toolbar buttons, and content of every editor, in a browser where one is available. The upgrade is complete when the upgraded editors match that baseline.
-* *The license decision belongs to the developer.* {productname} {productmajorversion} requires a license key, and the agent raises this before planning the work. License keys from {productname} 7 do not work on {productname} {productmajorversion}.
-* *The worklist comes from the project's own files.* In upgrade mode, the configuration checker lists each removed or renamed plugin, option, toolbar button, menu item, and API between the installed version and {productname} {productmajorversion}, with the file, the line, and the release that made the change. The agent then reads the xref:migration-guides.adoc[migration guide] and the release notes for the versions in between.
-* *Verification compares, not counts.* The agent checks the result plugin by plugin and button by button against the baseline, loads the saved content to check that nothing was lost, and checks that the project's custom editor styles still apply. The report names any change to the saved HTML that other code might depend on.
+Before changing anything, the agent records each editor's plugins, toolbar buttons, and saved content as a baseline; the upgrade is done when the upgraded editors match it. The license decision belongs to the developer, and the agent raises it before planning the work.
 
 [[other-requests]]
 === Other requests
@@ -109,6 +79,9 @@ image::tinymce-agent-skill/example-upgrade.svg[alt="Flowchart of an upgrade in t
 [cols="1,1",options="header"]
 |===
 |Task |Example request
+
+|Add a feature to an existing editor
+|"Add comments to the editor in our React app."
 
 |Add {productname} to a new project, self-hosted
 |"Add {productname} to my React app, self-hosted via npm."
@@ -125,8 +98,6 @@ image::tinymce-agent-skill/example-upgrade.svg[alt="Flowchart of an upgrade in t
 |Troubleshoot an editor that is read-only, blank, or missing features
 |"The editor loads, but nothing can be typed into it."
 |===
-
-In a new project, the agent first asks what content the editor is for and who uses it, any constraints such as self-hosting or a Content Security Policy, and whether a Tiny account or key already exists. The plugin set and the installation method follow from the answers. When switching from another editor, the agent adds {productname} alongside the existing editor by default, so both can be compared on the project's own content.
 
 [[how-the-skill-uses-the-documentation]]
 == How the skill uses the documentation
@@ -156,7 +127,7 @@ The agent reads the documentation through the xref:ai-coding-agents.adoc#llms-tx
 |Checking whether a fact bundled with the skill has changed since the skill was last verified.
 
 |Markdown page copies
-|Reading a page by appending `+index.md+` to its address. Large pages are read through a sub-agent, which returns only the relevant extract.
+|Reading a page by appending `+index.md+` to its address.
 
 |xref:ai-coding-agents.adoc#connect-the-documentation-mcp-server[Documentation MCP server] and xref:ai-coding-agents.adoc#context7[Context7]
 |Searching the documentation, when either is connected.
@@ -194,93 +165,33 @@ The agent does not report work as finished until it has checked it. It works thr
 |When the agent cannot run the application
 |===
 
-The configuration checker needs Node.js 14 or later. It reads only the files it is given and the project's {productname} version, writes nothing, and makes no network requests. The health check reads the editor's state and changes nothing, and the headless version uses the project's own Playwright installation and installs nothing. For what each script reads and writes, see https://github.com/tinymce/tinymce-ai-skills#for-organizations[For organizations] in the `+tinymce/tinymce-ai-skills+` README.
-
-For example, a configuration that loads Comments with no license key, no `+tinycomments_mode+`, and a `+table+` button without its plugin produces:
+Each finding from the configuration checker names an entry in the skill's catalog of failures, which gives the cause and a corrected configuration. For example:
 
 [source,text]
 ----
-✗ ERROR missing-license-key  editor.js:1
-   No license key. A self-hosted TinyMCE 8 editor without a valid `license_key` is disabled (read-only): it renders and refuses typing.
-   → Set `license_key: "gpl"` for open source or a `T8LK:` key for commercial. If this editor loads from Tiny Cloud through a script tag in another file, pass that file too so the check can see it.
-   See references/failure-modes.md → license-key-missing
-
 ✗ ERROR missing-required-option  editor.js:3
    `tinycomments` is loaded but `tinycomments_mode` is not set — it will fail silently.
    → Add `tinycomments_mode`. See references/premium-plugins.md.
    See references/failure-modes.md → premium-required-option-missing
-
-✗ ERROR button-without-plugin  editor.js:4
-   Toolbar button `table` renders nothing — no plugin providing it is loaded.
-   → Add `table` to `plugins`.
-   See references/failure-modes.md → toolbar-button-without-plugin
-
-3 error(s), 0 warning(s) across 1 file(s).
 ----
 
-Each finding names an entry in the skill's catalog of failures, which gives the cause and a corrected configuration. The agent fixes every error before moving on. The one exception is a key the developer does not have yet: the agent marks where the key goes and reports it as missing, and does not insert a placeholder key.
+The agent fixes every error before moving on, except a key the developer does not have yet: the agent marks where the key goes and reports it as missing, and does not insert a placeholder key.
 
-The configuration checker and both health checks can also be run by hand, without an agent. See https://github.com/tinymce/tinymce-ai-skills#checking-a-configuration[Checking a configuration] in the `+tinymce/tinymce-ai-skills+` README.
-
-[[choose-a-skill]]
-== The tinymce-setup skill and the {productname} agent skill
-
-Tiny publishes two agent skills for {productname} in the https://github.com/tinymce/tinymce-ai-skills[`+tinymce/tinymce-ai-skills+`] repository, designed to be installed together.
-
-[cols="1,2,2",options="header"]
-|===
-| |`+tinymce-setup+` |{productname} agent skill
-
-|Skill name
-|`+tinymce-setup+`
-|`+tinymce+`
-
-|Leads
-|A first-time {cloudname} setup in a project with no {productname} yet: detecting the environment, recommending plugins for the use case, validating the API key, and writing the integration code.
-|Everything else: self-hosted installations, changes to an existing editor, on-premises premium services, upgrades, switching from another editor, deployment, and troubleshooting.
-
-|Guide
-|xref:cloud-quick-start-ai.adoc[{cloudname} AI quick start guide]
-|This page
-|===
-
-To install both, run from the project directory, then choose *Select All*, or press Ctrl+A, and press Enter:
-
-[source,bash]
-----
-npx skills add tinymce/tinymce-ai-skills
-----
-
-With both installed, `+tinymce-setup+` leads a first-time {cloudname} setup, and the {productname} agent skill takes over for all later work. It reuses what the setup established, such as the framework, the installation method, where the key is read from, the plugins, and the toolbar, and confirms it instead of asking again. With only the {productname} agent skill installed, it handles the first-time {cloudname} setup itself.
+The scripts change nothing in the project, and the configuration checker makes no network requests. All of them can also be run by hand, without an agent. See https://github.com/tinymce/tinymce-ai-skills#checking-a-configuration[Checking a configuration] and https://github.com/tinymce/tinymce-ai-skills#for-organizations[For organizations] in the `+tinymce/tinymce-ai-skills+` README.
 
 [[update-the-skill]]
 == Update the skill
 
-An installed skill is a copy and does not update itself. A project keeps the version it was installed with until the skill is updated.
+An installed skill is a copy and does not update itself. In the installed `+SKILL.md+` file, `+version+` is the skill release, and `+verified_against+` is the {productname} release that the skill's facts were last checked against. When the project runs a {productname} release well ahead of `+verified_against+`, the agent says so once and explains how to update the skill.
 
-To find the installed version, open the installed `+SKILL.md+` file. In its front matter, `+version+` is the skill release, and `+verified_against+` is the {productname} release that the skill's facts were last checked against. When the project runs a {productname} release well ahead of `+verified_against+`, the agent says so once and explains how to update the skill.
-
-[[update-an-npx-install]]
-=== Installed with npx skills add
-
-From the project directory, run:
+To update an install made with `+npx skills add+`, run from the project directory:
 
 [source,bash]
 ----
 npx skills update
 ----
 
-An install pinned to a release tag stays on that tag. To move a pinned install to the latest version, run the install command again without a tag. This overwrites the installed copy and removes the pin:
-
-[source,bash]
-----
-npx skills add tinymce/tinymce-ai-skills --skill tinymce
-----
-
-[[update-a-marketplace-install]]
-=== Installed from the Claude Code plugin marketplace
-
-Run:
+To update a Claude Code plugin marketplace install, run:
 
 [source,bash]
 ----
@@ -288,15 +199,7 @@ claude plugin marketplace update tinymce
 claude plugin update tinymce@tinymce
 ----
 
-Marketplace installs update by version number, so they receive a change only after it is released in a new version.
-
-[[update-a-manual-install]]
-=== Copied manually
-
-Copy the `+skills/tinymce/+` directory from the https://github.com/tinymce/tinymce-ai-skills[`+tinymce/tinymce-ai-skills+`] repository again, replacing the installed copy.
-
-[[pin-a-version]]
-=== Pin a version across a team
+To update a manual install, copy the `+skills/tinymce/+` directory again, replacing the installed copy.
 
 To keep the same behavior across a team, install the same release tag in every project, for example:
 
@@ -305,7 +208,7 @@ To keep the same behavior across a team, install the same release tag in every p
 npx skills add tinymce/tinymce-ai-skills#v0.9.0 --skill tinymce
 ----
 
-Releases and their notes are listed on the https://github.com/tinymce/tinymce-ai-skills/releases[`+tinymce/tinymce-ai-skills+` releases page]. Release tags version the {productname} agent skill; the `+tinymce-setup+` skill is not versioned by these tags.
+A pinned install stays on its tag until the install command is run again without one. Releases and their notes are listed on the https://github.com/tinymce/tinymce-ai-skills/releases[releases page]. Release tags version the {productname} agent skill; the `+tinymce-setup+` skill is not versioned by these tags.
 
 [[feedback]]
 == Feedback

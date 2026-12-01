@@ -289,7 +289,7 @@ Takes a function that returns a Promise resolving to one of the following:
 ** Each source has `+id+`, `+label+`, and `+type+` (`+'web-resource'+` or `+'file'+`). A source's `+id+` is used to fetch its content through xref:tinymceai.adoc#tinymceai_chat_fetch_source[`tinymceai_chat_fetch_source`].
 * An object of the shape `+{ menu: [], defaults: [] }+`:
 ** `+menu+` (`+Array+`): The source groups that populate the sources menu, in the same format as the array above.
-** `+defaults+` (`+Array+`): The sources that are fetched through xref:tinymceai.adoc#tinymceai_chat_fetch_source[`tinymceai_chat_fetch_source`] and added to the context when a new conversation starts. Each item is either a xref:tinymceai.adoc#sources-menu-default-sources[sources-menu] or a xref:tinymceai.adoc#standalone-default-sources[standalone] default source.
+** `+defaults+` (`+Array+`): The sources that are fetched through xref:tinymceai.adoc#tinymceai_chat_fetch_source[`tinymceai_chat_fetch_source`] and added to the context when a new conversation starts. Each item is either a xref:tinymceai.adoc#sources-menu-default-source[sources menu] or a xref:tinymceai.adoc#standalone-default-sources[standalone] default source.
 
 If the returned value does not match either shape, for example when `+menu+` is missing, `+defaults+` is not an array, a source has no `+type+`, or a standalone default source has no `+label+` or `+type+`, the plugin populates no sources. The Chat sidebar shows the error **Error adding sources for chat**, and the plugin logs the details in the browser console. An empty array of source groups is valid and leaves the sources menu empty.
 
@@ -329,10 +329,10 @@ tinymce.init({
 });
 ----
 
-[[sources-menu-default-sources]]
-==== Sources-menu default sources
+[[sources-menu-default-source]]
+==== Sources menu default source
 
-A sources menu default source is a source listed in `+menu+` that is also added to the context of every new conversation. By default, the source is shown as a tag above the chat input and as selected in the sources menu. Users can remove it from a conversation and add it again from the sources menu.
+A sources menu default source is a source listed in `+menu+`. By default, the source is shown as a tag above the chat input and as selected in the sources menu. Users can remove it from a conversation and add it again from the sources menu.
 
 List a sources menu default source in `+defaults+` as one of the following:
 
@@ -361,7 +361,10 @@ tinymce.init({
   tinymceai_chat_fetch_sources: async () => ({
     defaults: [
       'doc-1',
-      { id: 'url-1', removable: false }
+      {
+        id: 'url-1',
+        removable: false
+      }
     ],
     menu: [
       {
@@ -388,19 +391,19 @@ tinymce.init({
 ----
 
 [[standalone-default-sources]]
-==== Standalone default sources
+==== Standalone default source
 
-A standalone default source is a source that is not listed in `+menu+`. It is added to the context of every new conversation without appearing in the sources menu.
+A standalone default source is a source that is not listed in `+menu+`. It is added to the context of every new conversation, but is not shown in the sources menu.
 
 List a standalone default source in `+defaults+` as an object with the following properties:
 
-* `+id+` (`+String+`): The source identifier, passed to xref:tinymceai.adoc#tinymceai_chat_fetch_source[`tinymceai_chat_fetch_source`] to fetch the source content. It must not match the `+id+` of a source listed in `+menu+`.
+* `+id+` (`+String+`): The source identifier, passed to xref:tinymceai.adoc#tinymceai_chat_fetch_source[`tinymceai_chat_fetch_source`] to fetch the source content.
 * `+label+` (`+String+`): The label shown on the source tag.
 * `+type+` (`+'web-resource'+` or `+'file'+`): The source type.
 * `+hidden+` (optional `+Boolean+`, default `+false+`): When `+true+`, the source tag is hidden, but the source is still sent to the AI as context. The source stays hidden in the chat history.
 * `+removable+` (optional `+Boolean+`, default `+true+`): When `+false+`, the source tag has no remove (**x**) button, so users cannot remove the source from the conversation.
 
-Users cannot add a standalone default source again after removing it, because it is not listed in the sources menu. Set `+removable: false+` or `+hidden: true+` on standalone default sources that must stay in the context.
+NOTE: Users cannot add a standalone default source again after removing it, because it is not listed in the sources menu. Set `+removable: false+` or `+hidden: true+` on standalone default sources that must stay in the context.
 
 .Example: Standalone default sources
 [source,js]

@@ -160,6 +160,13 @@ For information on using Enhanced Skins & Icon Packs, see: xref:enhanced-skins-a
 
 // CCFR here.
 
+=== Pressing Enter in the middle of a list item with a nested list removed the text after the caret.
+// #TINYMCE-15397
+
+Previously, pressing Enter with the caret in the middle of a list item that had a nested list below it created a blank new list item and discarded the text after the caret. The issue affected both bulleted and numbered lists, so users who split a list item above a nested list lost content. The issue first appeared in {productname} 8.4.0.
+
+In {productname} {release-version}, the editor moves the text after the caret into the new list item when a user presses Enter in this position. As in earlier releases, the new list item keeps the formatting of the original list item.
+
 === Screen readers announced URL fields in dialogs as invalid for relative URLs, anchors, URLs without a scheme or partial input. The `+urlinput+` component now uses `+type="text"+` with `+inputmode="url"+` instead of `+type="url"+`.
 // #TINYMCE-15099
 

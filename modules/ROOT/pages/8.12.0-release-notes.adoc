@@ -71,6 +71,32 @@ The {productname} {release-version} release includes an accompanying release of 
 
 For information on the **<Premium plugin name 1>** plugin, see: xref:<plugincode>.adoc[<Premium plugin name 1>].
 
+=== TinyMCE AI
+
+The {productname} {release-version} release includes an accompanying release of the **TinyMCE AI** premium plugin.
+
+**TinyMCE AI** includes the following additions.
+
+==== New Context Library support in Chat, custom Quick Actions, and integrator-defined reviews
+// #TINYMCE-15060, #TINYMCE-15073, #TINYMCE-15074, #TINYMCE-15075, #TINYMCE-15076
+
+Previously, the **TinyMCE AI** plugin could not use the Context Library of the AI service. Instructions and reference material, such as a house style guide, had to be written into the prompt of each custom Quick Action or review, or attached to each conversation as a file.
+
+In {productname} {release-version}, the **TinyMCE AI** plugin can reference contexts stored in the Context Library. A context holds reusable prompts and reference files, and the AI service attaches them to each request that references the context:
+
+* **Chat**: xref:tinymceai.adoc#tinymceai_chat_fetch_sources[`+tinymceai_chat_fetch_sources+`] accepts sources with `+type: 'context'+`, and xref:tinymceai.adoc#tinymceai_chat_fetch_source[`+tinymceai_chat_fetch_source+`] can return a context reference. A context source can also be listed in `+defaults+` to attach it to every new conversation. Contexts used in a conversation appear with their labels when the conversation is reopened from Chat history.
+* **Custom Quick Actions**: actions of type `+action+` in xref:tinymceai.adoc#tinymceai_quickactions_custom[`+tinymceai_quickactions_custom+`], and the `+TinyMCEAIQuickActionCustom+` command, accept a `+contexts+` property.
+* **Integrator-defined reviews**: reviews of type `+simple+`, `+list+`, and `+input+` in xref:tinymceai.adoc#integrator-defined-reviews[`+tinymceai_reviews+`] accept a `+contexts+` property.
+
+A reference can attach a whole context, or one prompt or one file from it. Contexts are created and managed from a back end through the Context Admin API.
+
+[IMPORTANT]
+====
+Each context that the editor references requires the `+ai:contexts:<contextId>+` permission, or `+ai:contexts:*+`, in the JWT that the token endpoint returns. Token endpoints written for earlier versions do not include these permissions, so requests that reference a context fail until the token endpoint adds them. Managing contexts requires `+ai:admin+`, which must never be included in a token returned to the editor.
+====
+
+For information on the Context Library, see xref:tinymceai-context-library.adoc[Context Library]. For the permissions, see xref:tinymceai-permissions.adoc#context-library-permissions[Context Library permissions].
+
 
 [[accompanying-premium-plugin-end-of-life-announcement]]
 == Accompanying Premium plugin end-of-life announcement

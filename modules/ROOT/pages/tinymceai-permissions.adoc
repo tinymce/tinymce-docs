@@ -4,7 +4,7 @@
 :plugincode: tinymceai
 :description: JWT permissions system for TinyMCE AI
 :description_short: JWT Permissions
-:keywords: AI, JWT, permissions, authentication, tinymceai
+:keywords: AI, JWT, permissions, authentication, ai:contexts, context library, tinymceai
 
 {pluginname} uses a permission-based access control system to manage user access to AI features. Permissions are specified in JWT tokens and control which features, models, and capabilities users can access.
 
@@ -26,8 +26,11 @@ For information about JWT authentication setup and required claims, see xref:tin
 |Conversations
 |`ai:conversations:*`, `ai:conversations:read`, `ai:conversations:write`, `ai:conversations:websearch`, `ai:conversations:reasoning`
 
-|Context
+|Conversation attachments
 |`ai:conversations:context:*`, `ai:conversations:context:files:*`, `ai:conversations:context:files:<format>`, `ai:conversations:context:urls`
+
+|Context Library
+|`ai:contexts:*`, `ai:contexts:<contextId>`, `ai:contexts:<pattern>`
 
 |Actions
 |`ai:actions:*`, `ai:actions:custom`, `ai:actions:system:*`, `ai:actions:system:<action-name>`
@@ -60,12 +63,12 @@ Permissions are an array of strings in the `+auth.ai.permissions+` claim of the 
 |Permission |Description
 
 |`ai:admin`
-|Grants full access to all {pluginname} features, models, and capabilities, and passes every permission check in the service. Required by the administration endpoints, such as the xref:tinymceai-usage.adoc[Usage API] and the https://tinymceai.api.tiny.cloud/v1/docs#tag/Conversation-Admin[Conversation Admin] operations, which list, get, and delete the conversations of any user.
+|Grants full access to all {pluginname} features, models, and capabilities, and passes every permission check in the service. Required by the administration endpoints, such as the xref:tinymceai-usage.adoc[Usage API], the https://tinymceai.api.tiny.cloud/v1/docs#tag/Conversation-Admin[Conversation Admin] operations, which list, get, and delete the conversations of any user, and the https://tinymceai.api.tiny.cloud/v1/docs#tag/Context-Admin[Context Admin API] that manages the xref:tinymceai-context-library.adoc[Context Library].
 |===
 
 [CAUTION]
 ====
-`+ai:admin+` is for back-end use only. Sign administration tokens on a back end and use them only for back-end requests. Never include `+ai:admin+` in the tokens that the token endpoint returns to the editor through xref:tinymceai.adoc#tinymceai_token_provider[`+tinymceai_token_provider+`], and never send an administration token to a browser.
+`+ai:admin+` is for back-end use only. Sign administration tokens on a back end and use them only for back-end requests, such as managing the Context Library. Never include `+ai:admin+` in the tokens that the token endpoint returns to the editor through xref:tinymceai.adoc#tinymceai_token_provider[`+tinymceai_token_provider+`], and never send an administration token to a browser.
 ====
 
 [[model-permissions]]
@@ -114,7 +117,9 @@ Conversation messages, custom actions, and custom reviews also require the permi
 |===
 
 [[context-permissions]]
-== Context permissions
+== Conversation attachment permissions
+
+These permissions control the files and web pages that users attach to a conversation, for example through the **Add context source** menu of the Chat sidebar. Contexts from the xref:tinymceai-context-library.adoc[Context Library] use separate permissions. See xref:#context-library-permissions[Context Library permissions].
 
 [cols="2,3"]
 |===
@@ -181,6 +186,34 @@ Quick Actions that open in Chat, such as *Explain*, *Summarize*, and *Highlight 
 
 For the full set of system review names, see the **API review** column of xref:tinymceai-review.adoc#built-in-reviews[Built-in reviews].
 
+[[context-library-permissions]]
+== Context Library permissions
+
+These permissions control which xref:tinymceai-context-library.adoc[Context Library] contexts a token can use. The service checks them for every context that a request references, in Chat messages, Quick Actions, reviews, and Document Processing requests, and for every context that the service applies automatically.
+
+[cols="2,3"]
+|===
+|Permission |Description
+
+|`ai:contexts:*`
+|Access to every context.
+
+|`ai:contexts:<contextId>`
+|Access to one context by its exact ID. Examples: `ai:contexts:house-style`, `ai:contexts:legal-guidelines`.
+
+|`ai:contexts:<pattern>`
+|Access to every context with an ID that matches a wildcard pattern. For example, `ai:contexts:team-*` matches every context with an ID that starts with `team-`.
+|===
+
+* A request that references a context the token does not cover fails with `403 Forbidden` and the error code `+missing-permissions+`.
+* An xref:tinymceai-context-library.adoc#apply-contexts-automatically[automatically applied context] reaches only the requests whose token covers it. Requests from other tokens run without the context.
+* `ai:admin` covers every context. Creating, updating, and deleting contexts, prompts, and files requires `ai:admin`, which belongs only in back-end tokens.
+
+[IMPORTANT]
+====
+Token endpoints written for {productname} 8.11 or earlier do not include `ai:contexts` permissions. Requests from the editor that reference a context fail until the token endpoint adds the `ai:contexts` permission for each context, or `ai:contexts:*`.
+====
+
 [[document-processing-permissions]]
 == Document Processing permissions
 
@@ -194,7 +227,7 @@ For the full set of system review names, see the **API review** column of xref:t
 
 A request that references a context, in a conversation message, an action, a review, or a Document Processing request, also requires the `+ai:contexts:<contextId>+` permission, or `+ai:contexts:*+`, for each referenced context. See https://tinymceai.api.tiny.cloud/v1/docs#tag/Document-processing/operation/processDocument[Process a document] in the API reference.
 
-Contexts are created with the Context Admin operations, which require xref:#admin-permissions[`+ai:admin+`]. See https://tinymceai.api.tiny.cloud/v1/docs#tag/Context-Admin/operation/adminCreateContext[Create a context] in the API reference.
+For the `+ai:contexts+` permission values, see xref:#context-library-permissions[Context Library permissions].
 
 [[permission-examples]]
 == Permission examples
@@ -222,7 +255,7 @@ Contexts are created with the Context Admin operations, which require xref:#admi
 [[all-plugin-features]]
 === All `+tinymceai+` plugin features
 
-This set covers Chat with web search, reasoning, and attachments, plus system and custom Quick Actions and reviews, with the Agent model. If a custom Quick Action or custom review uses a specific model, add the permission for that model.
+This set covers Chat with web search, reasoning, and attachments, plus system and custom Quick Actions and reviews, with the Agent model. If a custom Quick Action or custom review uses a specific model, add the permission for that model. If the editor references xref:tinymceai-context-library.adoc[Context Library] contexts, add the xref:#context-library-permissions[Context Library permissions] as well.
 
 [source,json]
 ----
@@ -281,6 +314,30 @@ A token for back-end administration requests only. See xref:#admin-permissions[A
 }
 ----
 
+[[context-library-user]]
+=== Context Library user
+
+This set adds two contexts, a house style guide and every context with an ID that starts with `team-marketing-`, to Chat, Quick Actions, and reviews.
+
+[source,json]
+----
+{
+  "auth": {
+    "ai": {
+      "permissions": [
+        "ai:conversations:read",
+        "ai:conversations:write",
+        "ai:models:agent",
+        "ai:actions:*",
+        "ai:reviews:*",
+        "ai:contexts:house-style",
+        "ai:contexts:team-marketing-*"
+      ]
+    }
+  }
+}
+----
+
 [[restricted-user-review-only]]
 === Restricted user (review only)
 
@@ -325,5 +382,6 @@ A token whose `+auth.ai.permissions+` defines no permissions fails with the code
 * xref:tinymceai-chat.adoc[Chat]: Interactive AI discussions.
 * xref:tinymceai-review.adoc[Review]: Content improvement.
 * xref:tinymceai-actions.adoc[Quick Actions]: Content transformation.
+* xref:tinymceai-context-library.adoc[Context Library]: Reusable prompts and reference files.
 * xref:tinymceai-document-processing.adoc[Document Processing]: Prompt-driven edits to HTML documents through the API.
 * xref:tinymceai-usage.adoc[Usage API]: Credit usage reports, which require `+ai:admin+`.

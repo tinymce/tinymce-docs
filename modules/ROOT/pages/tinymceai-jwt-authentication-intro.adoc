@@ -204,6 +204,10 @@ The example below presents a complete token payload:
 
 Permissions are specified in the `auth.ai.permissions` array within the JWT token and control which AI features, models, and capabilities users can access.
 
+When the editor references contexts from the xref:tinymceai-context-library.adoc[Context Library] ({productname} 8.12 or later), the token must also grant `+ai:contexts:<contextId>+` for each context, or `+ai:contexts:*+`. For example, add `+"ai:contexts:house-style"+` to the permissions in the example payload above. Token endpoints written for earlier versions do not include these permissions. See xref:tinymceai-permissions.adoc#context-library-permissions[Context Library permissions].
+
+Never include `+ai:admin+` in a token returned to the editor. `+ai:admin+` is for back-end requests only, such as managing the Context Library. See xref:tinymceai-permissions.adoc#admin-permissions[Admin permissions].
+
 For a complete list of available permissions, permission examples, and best practices, see xref:tinymceai-permissions.adoc[Permissions].
 
 For complete details on all required claims, including types, formats, and implementation examples, see:
@@ -353,4 +357,5 @@ For the error response shape, see xref:tinymceai-api-overview.adoc#error-respons
 * xref:tinymceai-chat.adoc[Chat]: Interactive AI discussions.
 * xref:tinymceai-review.adoc[Review]: Content improvement.
 * xref:tinymceai-actions.adoc[Quick Actions]: Content transformation.
+* xref:tinymceai-context-library.adoc[Context Library]: Reusable prompts and reference files, and the `+ai:contexts+` permissions they need.
 * link:https://tinymceai.api.tiny.cloud/v1/docs[API Documentation]: Complete API reference for {pluginname}.

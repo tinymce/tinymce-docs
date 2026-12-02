@@ -98,12 +98,48 @@ a|
 The Review sidebar includes a **Custom review** category by default. A natural-language prompt can be entered, and an AI model can be selected when xref:tinymceai.adoc#tinymceai_allow_model_selection[`tinymceai_allow_model_selection`] allows it; the review runs from **Run**. The document is analyzed with streaming suggestions like xref:tinymceai-review.adoc#review-sidebar-and-built-in-reviews[built-in reviews]; **Run** remains disabled until the prompt is entered and a model is selected. To hide Custom review, remove `+'ai-reviews-custom'+` from xref:tinymceai.adoc#tinymceai_reviews[`tinymceai_reviews`].
 
 [TIP]
-The backend uses the custom review call (`POST /v1/reviews/custom/calls`) with `content`, `prompt`, and `model` in the request body. If a review fails, the error message in the Review sidebar offers **Try again**, which re-runs the last review with the same parameters for both system and custom reviews.
+The backend uses the custom review call (`POST /v1/reviews/custom/calls`) with `content`, `prompt`, and `model` in the request body, and, for an integrator-defined review that sets them, `contexts`. If a review fails, the error message in the Review sidebar offers **Try again**, which re-runs the last review with the same parameters for both system and custom reviews.
 
 [[review-configuration]]
 == Configuration
 
 Which built-in reviews appear in the Review sidebar can be configured using the `tinymceai_reviews` option. See xref:tinymceai.adoc#tinymceai_reviews[`tinymceai_reviews`] in the Plugin Reference for details.
+
+[[review-context-library]]
+=== Using Context Library contexts in reviews
+
+include::partial$misc/admon-requires-8.12v.adoc[]
+
+An xref:tinymceai.adoc#integrator-defined-reviews[integrator-defined review] can attach contexts from the xref:tinymceai-context-library.adoc[Context Library], such as editorial standards or a terminology list, through its `+contexts+` property. The service adds the prompts and files of each context to the review. The `+prompt+` property is still required.
+
+[source,js]
+----
+tinymce.init({
+  selector: '#editor',
+  plugins: 'tinymceai',
+  toolbar: 'tinymceai-review',
+  tinymceai_reviews: [
+    'ai-reviews-proofread',
+    {
+      type: 'simple',
+      id: 'editorial-standards-review',
+      name: 'Editorial standards',
+      description: 'Check the document against the editorial standards.',
+      prompt: 'Review this document against the attached editorial standards.',
+      model: 'agent-1',
+      contexts: [
+        { type: 'context', id: 'editorial-standards' }
+      ]
+    }
+  ],
+  // Required for authentication. The token must grant ai:contexts:editorial-standards.
+  tinymceai_token_provider: () => {
+    return fetch('/api/token').then(r => r.text()).then(token => ({ token }));
+  }
+});
+----
+
+Built-in reviews and the **Custom review** category do not accept `+contexts+` from the editor configuration. To add a context to them, xref:tinymceai-context-library.adoc#apply-contexts-automatically[apply the context automatically].
 
 [[reviews-api]]
 == Reviews API
@@ -125,6 +161,8 @@ Built-in system reviews including API names, descriptions, and whether each type
 
 For the token scopes that each system review needs, see xref:tinymceai-permissions.adoc#reviews-permissions[Reviews permissions].
 
+The optional `+contexts+` array of a system review request references xref:tinymceai-context-library.adoc[Context Library] contexts. The built-in instructions stay in place, and the service adds the prompts and files of each context to them. Each referenced context requires the `+ai:contexts:<contextId>+` permission.
+
 For endpoint details, request and response schemas, authentication, and streaming behavior, see https://tinymceai.api.tiny.cloud/v1/docs#tag/Reviews[Reviews API].
 
 [[reviews-custom-reviews]]
@@ -134,7 +172,9 @@ Integrators can also call the https://tinymceai.api.tiny.cloud/v1/docs#tag/Revie
 
 Users can also run custom reviews directly from the editor through the xref:tinymceai-review.adoc#custom-review-choose-review[Custom review] category in the Review sidebar.
 
-Custom reviews require the `ai:reviews:custom` permission and the permission for the requested model in the JWT token. See xref:tinymceai-permissions.adoc#reviews-permissions[Reviews permissions] and xref:tinymceai-permissions.adoc#model-permissions[Model permissions].
+A custom review request can also reference xref:tinymceai-context-library.adoc[Context Library] contexts in its `+contexts+` array. When the request references at least one context, `+prompt+` is optional: either `+prompt+` or `+contexts+` must be provided. See xref:tinymceai-context-library.adoc#context-references-in-api-requests[Context references in API requests].
+
+Custom reviews require the `ai:reviews:custom` permission and the permission for the requested model in the JWT token. Each referenced context also requires the `+ai:contexts:<contextId>+` permission. See xref:tinymceai-permissions.adoc#reviews-permissions[Reviews permissions] and xref:tinymceai-permissions.adoc#model-permissions[Model permissions].
 
 [[reviews-streaming]]
 === Streaming responses
@@ -153,4 +193,5 @@ To record user feedback on a result, https://tinymceai.api.tiny.cloud/v1/docs#ta
 
 * xref:tinymceai-chat.adoc[AI chat]: For interactive discussions with document analysis and context.
 * xref:tinymceai-actions.adoc[Quick actions]: Shortcuts to individual AI operations on a selection or range (transformations, translation, chat, and custom actions).
+* xref:tinymceai-context-library.adoc[Context Library]: For reusable prompts and reference files that Chat, Quick Actions, and Review can use.
 * xref:tinymceai-multi-editor.adoc[Multi-editor mode]: For sharing Chat, Review, and Quick Actions across several editors on one page.

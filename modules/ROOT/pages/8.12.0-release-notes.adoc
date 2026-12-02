@@ -75,7 +75,7 @@ For information on the **<Premium plugin name 1>** plugin, see: xref:<plugincode
 
 The {productname} {release-version} release includes an accompanying release of the **Comments** premium plugin.
 
-**Comments** includes the following fix.
+**Comments** includes the following fixes.
 
 ==== Mentions followed by a comma remained as plain text
 // #TINYMCE-11688
@@ -83,6 +83,13 @@ The {productname} {release-version} release includes an accompanying release of 
 Previously, a mention followed immediately by a comma, such as `+@john,+` in `+Thanks @john, can you check this?+`, remained as plain text in the comment instead of displaying as a mention. The Comments plugin also recorded the user ID with the trailing comma in the xref:comments-commands-events-apis.adoc#with-the-mentions-plugin[`+mentionedUids+`] property, so the recorded ID did not match the mentioned user.
 
 In {productname} {release-version}, the Comments plugin displays a mention followed by a comma as a mention and keeps the comma after the mention as plain text. The Comments plugin records the user ID without the comma in the `+mentionedUids+` property. The Comments plugin no longer supports mentions of user IDs that end in a comma.
+
+==== Characters typed immediately after selecting a user from the mentions dropdown no longer reopen the dropdown or go missing
+// #TINYMCE-11688
+
+Previously, typing a period, comma, or other character immediately after selecting a user from the mentions dropdown could reopen the dropdown. The Comments plugin could also lose the typed character. Selecting a user with the mouse also moved focus out of the comment box. Typing after closing the mentions dropdown with **Esc** could reopen the dropdown or move the cursor.
+
+In {productname} {release-version}, the Comments plugin inserts a mention of the selected user and immediately places the cursor after it, so characters typed next appear after the mention. Selecting a user with the mouse keeps focus in the comment box. Typing after closing the mentions dropdown with **Esc** no longer reopens the dropdown or moves the cursor.
 
 For information on the **Comments** plugin, see: xref:introduction-to-tiny-comments.adoc[Comments].
 

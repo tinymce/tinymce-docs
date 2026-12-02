@@ -71,6 +71,40 @@ The {productname} {release-version} release includes an accompanying release of 
 
 For information on the **<Premium plugin name 1>** plugin, see: xref:<plugincode>.adoc[<Premium plugin name 1>].
 
+=== Revision History
+
+The {productname} {release-version} release includes an accompanying release of the **Revision History** premium plugin.
+
+**Revision History** includes the following improvement and changes.
+
+==== Redesigned Revision History view with inline change highlighting and a Diff mode and Preview toggle
+// #TINYMCE-15065, #TINYMCE-15067, #TINYMCE-15110, #TINYMCE-15171
+
+Previously, the **Revision History** view replaced the editor toolbar, showed the *Restore this version* and *Close* buttons in the view header, and restored a revision as soon as *Restore this version* was selected.
+
+In {productname} {release-version}, the **Revision History** view has a new design:
+
+* The preview highlights added and removed content inline. A toggle at the bottom of the preview switches between *Diff mode*, which shows the changes, and *Preview*, which shows the revision content with the removed content hidden.
+* The *Restore this version* button appears on the selected revision card. Selecting it opens a confirmation dialog, and the revision is restored only after *Restore* is selected in the dialog.
+* The *Close* button is in the sidebar header.
+* The editor toolbar stays visible while the view is open.
+
+For information on the view, see xref:revisionhistory.adoc#how-it-works[How it works].
+
+==== Custom `+revisionhistory_diff_classes+` class names now need `+__highlight+` and `+__hidden+` style rules
+// #TINYMCE-15065
+
+The **Revision History** preview now applies classes with `+__highlight+` and `+__hidden+` suffixes to the class names set in xref:revisionhistory.adoc#revisionhistory_diff_classes[`+revisionhistory_diff_classes+`]. Stylesheets for custom class names must include rules for these classes. Without a `+__highlight+` rule, changes are not highlighted in *Diff mode*. Without a `+__hidden+` rule for the removal class, *Preview* shows the removed content.
+
+==== Comparing revisions now tracks page breaks and ignores editor-only markup
+// #TINYMCE-15080
+
+Previously, comparing revisions did not track page breaks, and showed comments, the state of accordions, table of contents heading IDs, and Link Checker flags as changes.
+
+In {productname} {release-version}, comparing revisions tracks page breaks, and comments, accordion state, table of contents heading IDs, and Link Checker flags no longer appear as changes.
+
+For information on the **Revision History** plugin, see: xref:revisionhistory.adoc[Revision History].
+
 
 [[accompanying-premium-plugin-end-of-life-announcement]]
 == Accompanying Premium plugin end-of-life announcement

@@ -127,6 +127,13 @@ For information on using Enhanced Skins & Icon Packs, see: xref:enhanced-skins-a
 
 // CCFR here.
 
+=== New `+numlist+` and `+bullist+` menu items in the `+lists+` plugin, added to the default `+Format+` menu
+// #TINYMCE-15329
+
+Previously, the Lists plugin provided `+numlist+` and `+bullist+` toolbar buttons but no matching menu items. Integrators could not add numbered list or bullet list controls to a menu, and the default *Format* menu had no list items.
+
+In {productname} {release-version}, the Lists plugin provides the xref:lists.adoc#menu-items[`+numlist+` and `+bullist+`] menu items, labeled *Numbered list* and *Bullet list*, and the default *Format* menu includes them. Each menu item formats the selection as a list, or removes the list when the selection is already in a list of that type. With the List Styles plugin, each menu item opens a grid of the list styles set by the xref:advlist.adoc#advlist_number_styles[`+advlist_number_styles+`] or xref:advlist.adoc#advlist_bullet_styles[`+advlist_bullet_styles+`] option. Selecting the style of the current list removes the list. When the option sets only one style, the menu item applies that style directly, without a grid.
+
 
 [[changes]]
 == Changes

@@ -123,7 +123,7 @@ The xref:tinymceai.adoc[`tinymceai`] plugin registers the following editor comma
 |`+TinyMCEAIQuickActionToneConfident+` | |Runs **More confident** tone.
 |`+TinyMCEAIQuickActionToneProfessional+` | |Runs **More professional** tone.
 |`+TinyMCEAIQuickActionTranslate+` |`+string+` |Runs **Translate** with the given language label (same string family as xref:tinymceai.adoc#tinymceai_languages[`tinymceai_languages`] `+language+` values).
-|`+TinyMCEAIQuickActionCustom+` |`+{ prompt, model }+` |Runs a custom quick action with the given prompt and model (same behavior as xref:tinymceai.adoc#tinymceai_quickactions_custom[`tinymceai_quickactions_custom`] preview actions).
+|`+TinyMCEAIQuickActionCustom+` |`+{ prompt, model, contexts? }+` |Runs a custom quick action with the given prompt and model (same behavior as xref:tinymceai.adoc#tinymceai_quickactions_custom[`tinymceai_quickactions_custom`] preview actions). The optional `+contexts+` array references xref:tinymceai-context-library.adoc[Context Library] contexts, in the same format as the `+contexts+` property of a custom action ({productname} 8.12 or later).
 |`+TinyMCEAIQuickActionsExplain+` | |Opens Chat with the built-in **Explain** prompt.
 |`+TinyMCEAIQuickActionsSummarize+` | |Opens Chat with the built-in **Summarize** prompt.
 |`+TinyMCEAIQuickActionsHighlightKeyPoints+` | |Opens Chat with the built-in **Highlight key points** prompt.
@@ -157,6 +157,18 @@ tinymce.activeEditor.execCommand('TinyMCEAIQuickActionTranslate', false, 'swedis
 tinymce.activeEditor.execCommand('TinyMCEAIQuickActionCustom', false, {
   prompt: 'Uppercase text',
   model: 'gpt-4.1'
+});
+----
+
+.Example: custom quick action that uses a Context Library context
+[source,js]
+----
+tinymce.activeEditor.execCommand('TinyMCEAIQuickActionCustom', false, {
+  prompt: 'Rewrite the selected text so it follows the attached style guide.',
+  model: 'agent-1',
+  contexts: [
+    { type: 'context', id: 'house-style' }
+  ]
 });
 ----
 

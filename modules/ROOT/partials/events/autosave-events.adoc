@@ -1,0 +1,9 @@
+The following events are provided by the xref:autosave.adoc[Autosave plugin].
+
+[cols="1,1,2",options="header"]
+|===
+|Name |Data |Description
+|StoreDraft |N/A |Fired when the plugin stores a draft in browser storage.
+|RestoreDraft |N/A |Fired when the plugin replaces the editor content with the stored draft.
+|RemoveDraft |N/A |Fired when the plugin removes a stored draft. Not fired when there is no stored draft to remove, or when the plugin removes an expired draft. Before {productname} 8.12, also fired when there was no stored draft.
+|===

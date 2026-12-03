@@ -23,6 +23,11 @@ Install-Package {productname}
 dotnet add package {productname}
 ----
 
+[NOTE]
+====
+Commercial customers can also install the premium plugins from the `+TinyMCE.Premium+` NuGet package. For more information, see: xref:#install-premium-plugins[Install premium plugins].
+====
+
 Ensure the `+tinymce+` directory containing the `+tinymce.min.js+` file is accessible for the target page or application by either:
 
 * Using a webserver route, or
@@ -59,10 +64,10 @@ The `+TinyMCE.Premium+` package requires a commercial license key. For informati
 
 [NOTE]
 ====
-The `+TinyMCE.Premium+` package is available for {productname} 8.10.0 and later. Install the same version of the {productname} and `+TinyMCE.Premium+` packages. If the TinyMCE package is an earlier minor version than the `+TinyMCE.Premium+` package, the premium plugins do not load and the editor is disabled. Spell checker dictionaries are not included in the package and remain a separate download.
+The `+TinyMCE.Premium+` package is available for {productname} 8.10.0 and later. Install the same version of the `+TinyMCE+` and `+TinyMCE.Premium+` packages. If the `+TinyMCE+` package is an earlier minor version than the `+TinyMCE.Premium+` package, the premium plugins do not load and the editor is disabled. Spell checker dictionaries are not included in the package and remain a separate download.
 ====
 
-To add the premium plugins to a .NET project that already has the `+{productname}+` package installed, run the following on a command line:
+To add the premium plugins to a .NET project that already has the `+TinyMCE+` package installed, run the following on a command line:
 
 * Using the NuGet package manager console, run the following:
 +
@@ -78,7 +83,7 @@ Install-Package TinyMCE.Premium
 dotnet add package TinyMCE.Premium
 ----
 
-When the project builds, the `+TinyMCE.Premium+` package copies its files to `+wwwroot/lib/tinymce-premium/+` in the project directory. The `+{productname}+` package copies the editor to `+wwwroot/lib/tinymce/+`.
+When the project builds, the `+TinyMCE.Premium+` package copies its files to `+wwwroot/lib/tinymce-premium/+` in the project directory. The `+TinyMCE+` package copies the editor to `+wwwroot/lib/tinymce/+`.
 
 To manage the premium files with a different build step, turn off the copy by setting the `+TinyMCEPremiumDisableCopy+` property to `+true+` in the project file:
 

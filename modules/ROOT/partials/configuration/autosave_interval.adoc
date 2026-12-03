@@ -1,7 +1,9 @@
 [[autosave_interval]]
 == `+autosave_interval+`
 
-This option enables you to specify the time the editor should wait between taking snapshots of the current content and saving them to local storage. The syntax is to append the letter `+s+` to the end of a number value. For example, "30s" for 30 seconds.
+This option enables you to specify the time the editor should wait between taking snapshots of the current content and saving them to local storage. The value is a whole number of milliseconds, or a whole number followed by `+s+` for seconds or `+m+` for minutes. For example, `+'30s'+` for 30 seconds.
+
+In {productname} 8.12 and later, any other value logs a warning to the browser console, and the editor uses the default value.
 
 *Type:* `+String+`
 

@@ -160,6 +160,13 @@ For information on using Enhanced Skins & Icon Packs, see: xref:enhanced-skins-a
 
 // CCFR here.
 
+=== The autoresize plugin did not resize the editor when the toolbar height changed, such as when toggling the sliding toolbar drawer, and `+autoresize_bottom_margin+` was set to `+0+`
+// #TINYMCE-15196
+
+Previously, when the xref:autoresize.adoc#autoresize_bottom_margin[`+autoresize_bottom_margin+`] option was set to `+0+`, the **Autoresize** plugin did not resize the editor when the height of the toolbar changed. For example, with xref:toolbar-configuration-options.adoc#toolbar_mode[`+toolbar_mode+`] set to `+'sliding'+`, opening the toolbar drawer did not make the editor taller. Instead, the toolbar drawer took its height from the editor content area and hid the bottom of the content.
+
+In {productname} {release-version}, the **Autoresize** plugin resizes the editor when the height of the toolbar changes, regardless of the value of `+autoresize_bottom_margin+`. Opening the sliding toolbar drawer makes the editor taller by the height of the drawer, and closing the drawer returns the editor to its previous height. The height of the editor content area stays the same.
+
 
 [[security-fixes]]
 == Security fixes

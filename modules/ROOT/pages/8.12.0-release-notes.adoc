@@ -160,6 +160,13 @@ For information on using Enhanced Skins & Icon Packs, see: xref:enhanced-skins-a
 
 // CCFR here.
 
+=== Screen readers now announce dialog URL field suggestions as a list box of options, with the highlighted option selected
+// #TINYMCE-15100
+
+Previously, screen readers announced the list of suggestions for a URL field in a dialog, such as the *URL* field in the Link dialog, as a menu. Screen reader users heard the wrong type of control, and the highlighted suggestion was not marked as selected.
+
+In {productname} {release-version}, screen readers announce the suggestions as a list box of options, and announce the highlighted option as selected. The list takes its name from the label of the field, such as *URL*. The visible list of suggestions does not change. The fix applies to the Link, Image, Media, and Page Embed dialogs, and to custom dialogs that use the xref:dialog-components.adoc#urlinput[`+urlinput+`] component.
+
 
 [[security-fixes]]
 == Security fixes

@@ -71,6 +71,51 @@ The {productname} {release-version} release includes an accompanying release of 
 
 For information on the **<Premium plugin name 1>** plugin, see: xref:<plugincode>.adoc[<Premium plugin name 1>].
 
+=== Export to PDF
+
+The {productname} {release-version} release includes an accompanying release of the **Export to PDF** premium plugin.
+
+**Export to PDF** includes the following fix.
+
+==== Export to PDF could freeze the page for several seconds on long documents when the editor or the page loaded many CSS rules
+// #TINYMCE-15306
+
+Previously, exporting a long document with the **Export to PDF** plugin could freeze the page for several seconds when the editor or the page loaded many CSS rules. An inline editor on a page that loads a large CSS framework is a typical example. Before each export, the **Export to PDF** plugin applies the CSS rules to the content as inline styles. The time this step took grew quickly as both the document length and the number of CSS rules increased. The page did not respond until the step finished.
+
+In {productname} {release-version}, the **Export to PDF** plugin applies CSS rules to long documents faster, so the page stops responding for a shorter time during an export.
+
+For information on the **Export to PDF** plugin, see: xref:exportpdf.adoc[Export to PDF].
+
+=== Export to Word
+
+The {productname} {release-version} release includes an accompanying release of the **Export to Word** premium plugin.
+
+**Export to Word** includes the following fix.
+
+==== Export to Word could freeze the page for several seconds on long documents when the editor or the page loaded many CSS rules
+// #TINYMCE-15306
+
+Previously, exporting a long document with the **Export to Word** plugin could freeze the page for several seconds when the editor or the page loaded many CSS rules. An inline editor on a page that loads a large CSS framework is a typical example. Before each export, the **Export to Word** plugin applies the CSS rules to the content as inline styles. The time this step took grew quickly as both the document length and the number of CSS rules increased. The page did not respond until the step finished.
+
+In {productname} {release-version}, the **Export to Word** plugin applies CSS rules to long documents faster, so the page stops responding for a shorter time during an export.
+
+For information on the **Export to Word** plugin, see: xref:exportword.adoc[Export to Word].
+
+=== Inline CSS
+
+The {productname} {release-version} release includes an accompanying release of the **Inline CSS** premium plugin.
+
+**Inline CSS** includes the following fix.
+
+==== Getting content with inlined CSS could freeze the page for several seconds on long documents when the editor or the page loaded many CSS rules
+// #TINYMCE-15306
+
+Previously, calling the **Inline CSS** plugin's `+getContent+` API on a long document could freeze the page for several seconds when the editor or the page loaded many CSS rules. An inline editor on a page that loads a large CSS framework is a typical example. The time the API took to apply the CSS rules to the content as inline styles grew quickly as both the document length and the number of CSS rules increased. The page did not respond until the API finished.
+
+In {productname} {release-version}, the `+getContent+` API applies CSS rules to long documents faster, so the page stops responding for a shorter time.
+
+For information on the **Inline CSS** plugin, see: xref:inline-css.adoc[Inline CSS].
+
 
 [[accompanying-premium-plugin-end-of-life-announcement]]
 == Accompanying Premium plugin end-of-life announcement

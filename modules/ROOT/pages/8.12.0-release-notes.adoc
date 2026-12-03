@@ -160,6 +160,13 @@ For information on using Enhanced Skins & Icon Packs, see: xref:enhanced-skins-a
 
 // CCFR here.
 
+=== The `+help+` toolbar button was shown even when the `+help+` plugin was not loaded
+// #TINYMCE-15285
+
+Previously, {productname} provided a `+help+` toolbar button even without the xref:help.adoc[Help] plugin. When the xref:toolbar-configuration-options.adoc#toolbar[`+toolbar+`] option included `+help+`, the editor showed a **Help** button that had no effect when clicked. Only the Help plugin provides the command that opens the Help dialog.
+
+In {productname} {release-version}, only the Help plugin provides the `+help+` toolbar button. Without the Help plugin, the editor does not show the button, even when the `+toolbar+` option includes `+help+`. With the Help plugin loaded, the `+help+` toolbar button opens the Help dialog as before.
+
 
 [[security-fixes]]
 == Security fixes

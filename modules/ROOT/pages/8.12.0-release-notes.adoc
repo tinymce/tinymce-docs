@@ -71,6 +71,49 @@ The {productname} {release-version} release includes an accompanying release of 
 
 For information on the **<Premium plugin name 1>** plugin, see: xref:<plugincode>.adoc[<Premium plugin name 1>].
 
+=== {productname} AI
+
+The {productname} {release-version} release includes an accompanying release of the **{productname} AI** premium plugin.
+
+**{productname} AI** includes the following change and deprecation.
+
+==== `+tinymceai_sidebar_type+` now affects the editor-wide `+sidebar_type+` option when `+sidebar_type+` is unset, and is ignored when `+sidebar_type+` is set
+// #TINYMCE-14843
+
+Previously, the xref:tinymceai.adoc#tinymceai_sidebar_type[`+tinymceai_sidebar_type+`] option set how {productname} displayed the **{productname} AI** sidebars and affected no other sidebar.
+
+In {productname} {release-version}, the **{productname} AI** plugin applies the value of `+tinymceai_sidebar_type+` to the editor-wide xref:customsidebar.adoc#sidebar_type[`+sidebar_type+`] option when `+sidebar_type+` is not set. An editor configured with `+tinymceai_sidebar_type: 'floating'+` therefore shows every sidebar as floating, including the **Comments** sidebar and sidebars registered with `+addSidebar+`. When `+sidebar_type+` is set, the **{productname} AI** plugin ignores `+tinymceai_sidebar_type+`.
+
+[IMPORTANT]
+====
+An editor that sets `+tinymceai_sidebar_type+` to `+'floating'+` and also uses the xref:introduction-to-tiny-comments.adoc[Comments] plugin or sidebars registered with `+addSidebar+` shows every sidebar as floating after upgrading to {productname} 8.12. Check these sidebars after upgrading:
+
+* A user can drag a floating sidebar registered with `+addSidebar+` only when its content includes an element with the `+data-mce-floating-sidebar-handle+` attribute. For information, see: xref:customsidebar.adoc#floating-sidebars[Floating sidebars].
+* For a floating sidebar, {productname} ignores the xref:customsidebar.adoc#resizable[`+resizable+`] property and the xref:customsidebar.adoc#sidebar_width[`+sidebar_width+`], xref:customsidebar.adoc#sidebar_min_width[`+sidebar_min_width+`], and xref:customsidebar.adoc#sidebar_max_width[`+sidebar_max_width+`] options.
+
+To keep these sidebars inside the editor, set xref:customsidebar.adoc#sidebar_type[`+sidebar_type+`] to `+'static'+`. This setting also shows the **{productname} AI** sidebars inside the editor, because {productname} cannot show the **{productname} AI** sidebars as floating and other sidebars as static in the same editor.
+====
+
+==== Deprecated `+tinymceai_sidebar_type+` option. Use the `+sidebar_type+` option instead
+// #TINYMCE-15086
+
+The xref:tinymceai.adoc#tinymceai_sidebar_type[`+tinymceai_sidebar_type+`] option is deprecated in {productname} {release-version} and will be removed in a future release. Use the xref:customsidebar.adoc#sidebar_type[`+sidebar_type+`] option instead. When `+tinymceai_sidebar_type+` is set, the **{productname} AI** plugin logs a deprecation warning to the browser console.
+
+For information on the **{productname} AI** plugin, see: xref:tinymceai.adoc[{productname} AI].
+
+=== Comments
+
+The {productname} {release-version} release includes an accompanying release of the **Comments** premium plugin.
+
+**Comments** includes the following addition.
+
+==== The comments sidebar header now has a button to close the sidebar
+// #TINYMCE-15003
+
+In {productname} {release-version}, the **Comments** sidebar header has a **Hide sidebar** button that closes the sidebar. The button shows a collapse icon when the xref:customsidebar.adoc#sidebar_type[`+sidebar_type+`] option is set to `+'static'+`, and a close icon when the option is set to `+'floating'+`. In a floating sidebar, the header is also the drag handle.
+
+For information on the **Comments** plugin, see: xref:introduction-to-tiny-comments.adoc[Comments].
+
 
 [[accompanying-premium-plugin-end-of-life-announcement]]
 == Accompanying Premium plugin end-of-life announcement
@@ -126,6 +169,18 @@ For information on using Enhanced Skins & Icon Packs, see: xref:enhanced-skins-a
 // #TINY-vwxyz1
 
 // CCFR here.
+
+=== Added a new `+floating+` sidebar mode, which shows the sidebar as a draggable panel floating above the editor, configurable with the new `+sidebar_type+` option
+// #TINYMCE-14781 #TINYMCE-14785
+
+{productname} {release-version} adds a floating sidebar mode for every sidebar in the editor. When the new xref:customsidebar.adoc#sidebar_type[`+sidebar_type+`] option is set to `+'floating'+`, {productname} shows each sidebar as a panel that floats above the page and that a user can drag to a new position. The option applies to the sidebars of the **Comments** and **{productname} AI** plugins and to sidebars registered with `+addSidebar+`. Previously, only the **{productname} AI** plugin had a floating sidebar, set with the xref:tinymceai.adoc#tinymceai_sidebar_type[`+tinymceai_sidebar_type+`] option.
+
+A user drags a floating sidebar by an element in its content that has the `+data-mce-floating-sidebar-handle+` attribute. The **Comments** and **{productname} AI** sidebars use their headers as the drag handle. For information, see: xref:customsidebar.adoc#floating-sidebars[Floating sidebars].
+
+=== New `+SidebarDragStart+` and `+SidebarDragEnd+` events that get dispatched when a floating sidebar starts being dragged and when it is dropped
+// #TINYMCE-14842
+
+{productname} {release-version} adds the `+SidebarDragStart+` and `+SidebarDragEnd+` events. {productname} fires `+SidebarDragStart+` when a user starts dragging a floating sidebar, and `+SidebarDragEnd+` when the user drops the sidebar. Neither event has a payload. For information, see: xref:events.adoc#editor-core-events[Editor core events].
 
 
 [[changes]]

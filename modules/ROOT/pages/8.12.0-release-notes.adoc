@@ -71,6 +71,21 @@ The {productname} {release-version} release includes an accompanying release of 
 
 For information on the **<Premium plugin name 1>** plugin, see: xref:<plugincode>.adoc[<Premium plugin name 1>].
 
+=== TinyMCE AI
+
+The {productname} {release-version} release includes an accompanying release of the **TinyMCE AI** premium plugin.
+
+**TinyMCE AI** includes the following fix.
+
+==== Pressing `+Esc+` while a tooltip was open in the TinyMCE AI sidebar moved focus away instead of only closing the tooltip
+// #TINYMCE-14659
+
+Previously, when focus was in a **TinyMCE AI** sidebar, such as in the AI Chat prompt input, pressing *Esc* while a tooltip was open closed the tooltip and also moved focus away. This happened for tooltips in the sidebar and for tooltips on editor toolbar buttons. Keyboard users then had to move focus back before they could continue.
+
+In {productname} {release-version}, pressing *Esc* while a tooltip is open closes only the tooltip, and focus stays where it was. When no tooltip is open, pressing *Esc* works as before.
+
+For information on the **TinyMCE AI** plugin, see: xref:tinymceai.adoc[TinyMCE AI].
+
 
 [[accompanying-premium-plugin-end-of-life-announcement]]
 == Accompanying Premium plugin end-of-life announcement

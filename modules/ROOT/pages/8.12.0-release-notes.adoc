@@ -116,6 +116,13 @@ For information on using Enhanced Skins & Icon Packs, see: xref:enhanced-skins-a
 
 // CCFR here.
 
+=== Screen readers now announce how many suggestions a dialog URL field has, or that there are none
+// #TINYMCE-10975
+
+Previously, screen readers did not announce the number of suggestions for a URL field in a dialog, such as the *URL* field in the Link dialog. Screen reader users could not tell how many suggestions were available, or that no suggestion matched the typed value.
+
+In {productname} {release-version}, when a user types in a dialog URL field or opens its list of suggestions, screen readers announce the number of suggestions, such as "3 suggestions are available", or announce "No suggestions" when no suggestion matches the typed value. The announcement applies to the Link, Image, Media, and Page Embed dialogs, and to custom dialogs that use the xref:dialog-components.adoc#urlinput[`+urlinput+`] component. Screen readers announce the number of suggestions only when the xref:content-behavior-options.adoc#typeahead_urls[`+typeahead_urls+`] option is `+true+`, which is the default.
+
 
 [[additions]]
 == Additions
@@ -159,6 +166,13 @@ For information on using Enhanced Skins & Icon Packs, see: xref:enhanced-skins-a
 // #TINY-vwxyz1
 
 // CCFR here.
+
+=== Screen readers now announce dialog URL fields as plain text fields when URL suggestions are turned off
+// #TINYMCE-10975
+
+Previously, screen readers announced URL fields in dialogs as combo boxes even when the xref:content-behavior-options.adoc#typeahead_urls[`+typeahead_urls+`] option was set to `+false+`, which turns off URL suggestions. Screen reader users expected a list of suggestions that the field did not have.
+
+In {productname} {release-version}, when `+typeahead_urls+` is `+false+`, screen readers announce dialog URL fields as plain text fields. The fix applies to the Link, Image, Media, and Page Embed dialogs, and to custom dialogs that use the xref:dialog-components.adoc#urlinput[`+urlinput+`] component.
 
 
 [[security-fixes]]

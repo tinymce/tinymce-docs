@@ -160,6 +160,13 @@ For information on using Enhanced Skins & Icon Packs, see: xref:enhanced-skins-a
 
 // CCFR here.
 
+=== In Firefox, pressing the Up or Down arrow keys skipped the content of an open accordion or the summary of a closed one
+// #TINYMCE-15129
+
+Previously, in Firefox, the Up Arrow and Down Arrow keys could move the caret past parts of an xref:accordion.adoc[accordion]. Pressing the Down Arrow key in the summary of an open accordion moved the caret past the accordion body to the block after the accordion. Pressing the Up Arrow key in the block after an accordion moved the caret past the accordion body, or past the summary when the accordion was closed.
+
+In {productname} {release-version}, in Firefox, the Up Arrow and Down Arrow keys move the caret through each visible part of an accordion in order, as in Chrome. Pressing the Down Arrow key in the summary of an open accordion moves the caret into the accordion body. Pressing the Up Arrow key in the block after an accordion moves the caret to the last line of the accordion body, or to the summary when the accordion is closed. The caret keeps its horizontal position on the line where possible.
+
 
 [[security-fixes]]
 == Security fixes

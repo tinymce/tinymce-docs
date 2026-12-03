@@ -29,7 +29,7 @@ ifeval::["{productSource}" == "package-manager"]
 
 . To use the self-hosted version of `{productname}`, install the `{productname}` package from the Command Palette.
 +
-include::partial$integrations/premium-plugins-install-step-link.adoc[]
+include::partial$integrations/premium-plugins-install-step-link-nuget.adoc[]
 endif::[]
 
 [[using-visual-studio]]
@@ -62,6 +62,7 @@ ifeval::["{productSource}" == "package-manager"]
 Install-Package TinyMCE
 ----
 
+include::partial$integrations/premium-plugins-install-step-link-nuget.adoc[]
 endif::[]
 
 . To test the application, run the application by pressing `+Ctrl+F5+`.
@@ -105,7 +106,7 @@ ifeval::["{productSource}" == "package-manager"]
 dotnet add package TinyMCE
 ----
 
-include::partial$integrations/premium-plugins-install-step-link.adoc[]
+include::partial$integrations/premium-plugins-install-step-link-nuget.adoc[]
 endif::[]
 
 . Test the application using the .NET development server.

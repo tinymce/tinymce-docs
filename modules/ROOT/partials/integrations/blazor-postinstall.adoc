@@ -117,4 +117,34 @@ ifeval::["{productSource}" != "cloud"]
 +
 include::partial$misc/admon-license-key-gpl.adoc[]
 
+ifeval::["{productSource}" == "package-manager"]
+. (Optional) To load premium plugins from the `+TinyMCE.Premium+` NuGet package, add each premium plugin and the `+licensekeymanager+` plugin to the xref:editor-important-options.adoc#external_plugins[`+external_plugins+`] option using the `+Conf+` property. When the project builds, the `+TinyMCE+` and `+TinyMCE.Premium+` packages copy their files to `+wwwroot/lib/tinymce/+` and `+wwwroot/lib/tinymce-premium/+`, for example:
++
+[source,cs]
+----
+<Editor
+  ScriptSrc="/lib/tinymce/tinymce.min.js"
+  LicenseKey="your-license-key"
+  Conf="@editorConf"
+/>
+
+@code {
+  private Dictionary<string, object> editorConf = new Dictionary<string, object>
+  {
+    { "external_plugins", new Dictionary<string, string>
+      {
+        { "licensekeymanager", "/lib/tinymce-premium/plugins/licensekeymanager/plugin.min.js" },
+        { "a11ychecker", "/lib/tinymce-premium/plugins/a11ychecker/plugin.min.js" },
+        { "advcode", "/lib/tinymce-premium/plugins/advcode/plugin.min.js" }
+      }
+    },
+    { "plugins", "a11ychecker advcode" },
+    { "toolbar", "undo redo | bold italic | a11ycheck code" }
+  };
+}
+----
++
+For more information, see: xref:dotnet-projects.adoc#install-premium-plugins[Installing premium plugins].
+endif::[]
+
 endif::[]

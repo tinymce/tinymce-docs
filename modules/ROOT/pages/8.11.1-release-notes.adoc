@@ -2,7 +2,7 @@
 :release-version: 8.11.1
 :navtitle: {productname} {release-version}
 :description: Release notes for {productname} {release-version}
-:keywords: releasenotes, new, changes, bugfixes
+:keywords: releasenotes, new, improved, bug fixes, security fixes
 :page-toclevels: 1
 
 include::partial$misc/admon-releasenotes-for-stable.adoc[]
@@ -11,47 +11,12 @@ include::partial$misc/admon-releasenotes-for-stable.adoc[]
 [[overview]]
 == Overview
 
-{productname} {release-version} was released for {enterpriseversion} and {cloudname} on <weekday>, <month> <DD>^<st|nd|rd|th>^, <YYYY>. These release notes provide an overview of the changes for {productname} {release-version}, including:
+{productname} {release-version} was released for {enterpriseversion} and {cloudname} on Wednesday, December 3^rd^, 2026. These release notes provide an overview of the changes for {productname} {release-version}, including:
 
-// Remove sections and section boilerplates as necessary.
-// Pluralise as necessary or remove the placeholder plural marker.
-* xref:new-premium-plugin<s>[New Premium plugin<s>]
-* xref:new-open-source-plugin<s>[New Open Source plugin<s>]
 * xref:accompanying-premium-plugin-changes[Accompanying Premium plugin changes]
-* xref:accompanying-premium-plugin-end-of-life-announcement[Accompanying Premium plugin end-of-life announcement]
-* xref:accompanying-open-source-plugin-end-of-life-announcement[Accompanying open source plugin end-of-life-announcement]
-* xref:accompanying-enhanced-skins-and-icon-packs-changes[Accompanying Enhanced Skins & Icon Packs changes]
 * xref:improvements[Improvements]
-* xref:additions[Additions]
-* xref:changes[Changes]
 * xref:bug-fixes[Bug fixes]
 * xref:security-fixes[Security fixes]
-* xref:deprecated[Deprecated]
-* xref:known-issues[Known issues]
-
-
-[[new-premium-plugin<s>]]
-== New Premium plugin<s>
-
-The following new Premium plugin was released alongside {productname} {release-version}.
-
-=== <Premium plugin name>
-
-The new Premium plugin, **<Premium plugin name>** // description here.
-
-For information on the **<Premium plugin name>** plugin, see xref:<plugincode>.adoc[<Premium plugin name>].
-
-
-[[new-open-source-plugin]]
-== New Open Source plugin
-
-The following new Open Source plugin was released alongside {productname} {release-version}.
-
-=== <Open source plugin name>
-
-The new open source plugin, **<Open source plugin name>** // description here.
-
-For information on the **<Open source plugin name>** plugin, see xref:<plugincode>.adoc[<Open source plugin name>].
 
 
 [[accompanying-premium-plugin-changes]]
@@ -59,137 +24,89 @@ For information on the **<Open source plugin name>** plugin, see xref:<plugincod
 
 The following premium plugin updates were released alongside {productname} {release-version}.
 
-=== <Premium plugin name 1> <Premium plugin name 1 version>
+=== PowerPaste
 
-The {productname} {release-version} release includes an accompanying release of the **<Premium plugin name 1>** premium plugin.
+The {productname} {release-version} release includes an accompanying release of the **PowerPaste** premium plugin.
 
-**<Premium plugin name 1>** <Premium plugin name 1 version> includes the following <fixes, changes, improvements>.
+**PowerPaste** includes the following improvement.
 
-==== <Premium plugin name 1 change 1>
+==== Updated the bundled DOMPurify dependency to version 3.5.0
+// #TINYMCE-15273
 
-// CCFR here.
+Previously, the **PowerPaste** plugin bundled version 3.4.17 of the DOMPurify sanitization library. **PowerPaste** now bundles DOMPurify 3.5.0. This does not change how **PowerPaste** sanitizes pasted content.
 
-For information on the **<Premium plugin name 1>** plugin, see: xref:<plugincode>.adoc[<Premium plugin name 1>].
-
-
-[[accompanying-premium-plugin-end-of-life-announcement]]
-== Accompanying Premium plugin end-of-life announcement
-
-The following Premium plugin has been announced as reaching its end-of-life:
-
-=== <Premium plugin name eol>
-
-{productname}’s xref:<plugincode>.adoc[<Premium plugin name eol>] plugin will be deactivated on <month> <DD>, <YYYY>, and is no longer available for purchase.
-
-
-[[accompanying-open-source-plugin-end-of-life-announcement]]
-== Accompanying open source plugin end-of-life announcement
-
-The following open source plugin has been announced as reaching its end-of-life:
-
-=== <Open source plugin name eol>
-
-{productname}’s xref:<plugincode>.adoc[<Open source plugin name eol>] plugin will be deactivated on <month> <DD>, <YYYY>, and is no longer available for purchase.
-
-
-[[accompanying-enhanced-skins-and-icon-packs-changes]]
-== Accompanying Enhanced Skins & Icon Packs changes
-
-The {productname} {release-version} release includes an accompanying release of the **Enhanced Skins & Icon Packs**.
-
-=== Enhanced Skins & Icon Packs
-
-The **Enhanced Skins & Icon Packs** release includes the following updates:
-
-The **Enhanced Skins & Icon Packs** were rebuilt to pull in the changes also incorporated into the default {productname} {release-version} skin, Oxide.
-
-For information on using Enhanced Skins & Icon Packs, see: xref:enhanced-skins-and-icon-packs.adoc[Enhanced Skins & Icon Packs].
+For information on the **PowerPaste** plugin, see: xref:introduction-to-powerpaste.adoc[PowerPaste].
 
 
 [[improvements]]
 == Improvements
 
-{productname} {release-version} also includes the following improvement<s>:
+{productname} {release-version} also includes the following improvement:
 
-=== <TINY-vwxyz 1 changelog entry>
-// #TINY-vwxyz1
+=== Updated the bundled DOMPurify dependency to version 3.5.0
+// #TINYMCE-15273
 
-// CCFR here.
+Previously, {productname} bundled version 3.4.17 of the DOMPurify sanitization library, which dependency audits could report as outdated. In {productname} {release-version}, DOMPurify has been updated to version 3.5.0. This does not change {productname}'s sanitization behavior.
 
-
-[[additions]]
-== Additions
-
-{productname} {release-version} also includes the following addition<s>:
-
-=== <TINY-vwxyz 1 changelog entry>
-// #TINY-vwxyz1
-
-// CCFR here.
-
-
-[[changes]]
-== Changes
-
-{productname} {release-version} also includes the following change<s>:
-
-=== <TINY-vwxyz 1 changelog entry>
-// #TINY-vwxyz1
-
-// CCFR here.
-
-
-[[removed]]
-== Removed
-
-{productname} {release-version} also includes the following removal<s>:
-
-=== <TINY-vwxyz 1 changelog entry>
-// #TINY-vwxyz1
-
-// CCFR here.
 
 
 [[bug-fixes]]
 == Bug fixes
 
-{productname} {release-version} also includes the following bug fix<es>:
+{productname} {release-version} also includes the following bug fixes:
 
-=== <TINY-vwxyz 1 changelog entry>
-// #TINY-vwxyz1
+=== Pressing Enter in the middle of a list item with a nested list removed the text after the caret.
+// #TINYMCE-15397
 
-// CCFR here.
+Previously, pressing Enter with the caret in the middle of a list item that had a nested list below it created a blank new list item and discarded the text after the caret. The issue affected both bulleted and numbered lists, so users who split a list item above a nested list lost content. The issue first appeared in {productname} 8.4.0.
+
+In {productname} {release-version}, the editor moves the text after the caret into the new list item when a user presses Enter in this position. As in earlier releases, the new list item keeps the formatting of the original list item.
+
+=== Screen readers announced URL fields in dialogs as invalid for relative URLs, anchors, URLs without a scheme or partial input. The `+urlinput+` component now uses `+type="text"+` with `+inputmode="url"+` instead of `+type="url"+`.
+// #TINYMCE-15099
+
+Previously, URL fields in dialogs, such as the *URL* field in the Link dialog, used the native `+<input type="url">+` element. The browser treated any value that was not an absolute URL, such as `+https://tiny.cloud+`, as invalid, so screen readers announced "invalid entry" for anchors, relative paths, URLs without a scheme, and partial input. Screen readers also announced valid values selected from the dropdown as invalid. The issue affected the Link, Image, Media, and Page Embed dialogs, and custom dialogs that use the xref:dialog-components.adoc#urlinput[`+urlinput+`] component.
+
+In {productname} {release-version}, the `+urlinput+` component renders a text input with the `+inputmode="url"+`, `+autocapitalize="none"+`, `+autocorrect="off"+`, and `+spellcheck="false"+` attributes. Only the editor's validator can now mark the field as invalid, so screen readers no longer announce valid values as invalid. On mobile devices, the field keeps the behavior of a native URL field, including the URL keyboard layout. Custom CSS or test selectors that target `+input[type="url"]+` no longer match these fields.
+
+=== Toggling underline or strikethrough on subscript or superscript text inside a `+code+` element left empty `+code+` elements behind, which added extra whitespace around the text.
+// #TINYMCE-15190
+
+Previously, when a user selected subscript or superscript text inside inline code formatting and toggled underline or strikethrough, {productname} split the `+<code>+` element around the selected text and left an empty `+<code>+` element behind each time. Because `+<code>+` elements have padding by default, each empty element added extra whitespace around the text while editing. Content retrieved from the editor did not include this extra whitespace.
+
+In {productname} {release-version}, {productname} removes the empty elements that remain after splitting formatted elements around the selection. Toggling underline or strikethrough on selected subscript or superscript text inside a `+<code>+` element no longer adds whitespace around the text.
 
 
 [[security-fixes]]
 == Security fixes
 
-{productname} {release-version} includes <a fix | fixes for the following security issue<s>:
+{productname} {release-version} includes fixes for the following security issues:
 
-=== <TINY-vwxyz 1 changelog entry>
-// #TINY-vwxyz1
+=== Fixed stored XSS vulnerability through `+iframe+` URLs containing an embedded `+data:+` URI
+// #TINYMCE-15344
 
-// CCFR here.
+A stored cross-site scripting (XSS) vulnerability was identified in the {productname} core parser. Crafted `+iframe+` URLs could run script in the origin of the page hosting the editor, including with the default configuration. {productname} {release-version} fixes how the parser handles `+data:+` URIs so these URLs can no longer run script.
 
+CVE: pending
 
-[[deprecated]]
-== Deprecated
+GHSA: https://github.com/tinymce/tinymce/security/advisories/GHSA-hr8p-3p6h-9fw3[GitHub Advisories].
 
-{productname} {release-version} includes the following deprecation<s>:
+NOTE: Tiny Technologies would like to thank https://github.com/secalert[David Vieira Kurz] and https://github.com/mlesniak-idealo[Mike Lesniak] for discovering this vulnerability.
 
-=== The `<plugin>` configuration property, `<name>`, has been deprecated
+=== Fixed iframes from hosts not listed in `+sandbox_iframes_exclusions+` not being sandboxed in some cases
+// #TINYMCE-15348
 
-// placeholder here.
+A vulnerability was identified in how {productname} matched `+iframe+` URLs against the xref:content-filtering.adoc#sandbox-iframes-exclusions[`+sandbox_iframes_exclusions+`] option. A crafted URL could match an excluded host, such as the default `+youtube.com+`, while the browser loaded a different origin, so the `+iframe+` was not sandboxed. This affected the default configuration. {productname} {release-version} applies exclusions only to absolute `+http://+` and `+https://+` URLs and reads the host the same way browsers do. URL conversion also no longer rewrites a URL when the original or converted URL points to a different origin than xref:url-handling.adoc#document_base_url[`+document_base_url+`].
 
+CVE: pending
 
-[[known-issues]]
-== Known issues
+GHSA: https://github.com/tinymce/tinymce/security/advisories/GHSA-4fq4-f4jg-3vmx[GitHub Advisories].
 
-This section describes issues that users of {productname} {release-version} may encounter and possible workarounds for these issues.
+=== Fixed media content bypassing the `+sandbox_iframes+`, `+sandbox_iframes_exclusions+` and `+convert_unsafe_embeds+` options when embedded inside `+video+` or `+audio+` elements or restored from saved media content
+// #TINYMCE-15349
 
-There <is one | are <number> known issue<s> in {productname} {release-version}.
+A vulnerability was identified in the media plugin. Iframes nested inside `+video+` or `+audio+` elements, and media placeholders supplied in the content, were rebuilt without the xref:content-filtering.adoc#sandbox-iframes[`+sandbox_iframes+`], xref:content-filtering.adoc#sandbox-iframes-exclusions[`+sandbox_iframes_exclusions+`] and xref:content-filtering.adoc#convert-unsafe-embeds[`+convert_unsafe_embeds+`] options, so iframes were left unsandboxed and `+object+` and `+embed+` elements were not converted. {productname} {release-version} applies these options to all media content.
 
-=== <TINY-vwxyz 1 changelog entry>
-// #TINY-vwxyz1
+CVE: pending
 
-// CCFR here.
+GHSA: https://github.com/tinymce/tinymce/security/advisories/GHSA-4pv6-c8h9-q8v6[GitHub Advisories].

@@ -71,6 +71,21 @@ The {productname} {release-version} release includes an accompanying release of 
 
 For information on the **<Premium plugin name 1>** plugin, see: xref:<plugincode>.adoc[<Premium plugin name 1>].
 
+=== Revision History
+
+The {productname} {release-version} release includes an accompanying release of the **Revision History** premium plugin.
+
+**Revision History** includes the following addition.
+
+==== Custom revision tags can now take CSS classes
+// #TINYMCE-15330
+
+Previously, the **Revision History** plugin displayed every custom tag on a revision card in the same style. Integrators could not use CSS to tell tags apart, such as by giving each review status its own color.
+
+In {productname} {release-version}, each xref:revisionhistory.adoc#tag[tag] object in the revision xref:revisionhistory.adoc#metadata[`+metadata+`] accepts an optional `+classes+` field, which takes an array of CSS class names. The **Revision History** plugin adds these classes to the tag element on the revision card, so integrator CSS can style each tag. To change a property that the default tag style sets, such as `+background+`, the CSS rule needs `+!important+` or a more specific selector.
+
+For information on styling tags, see: xref:revisionhistory.adoc#styling-tags[Styling tags].
+
 
 [[accompanying-premium-plugin-end-of-life-announcement]]
 == Accompanying Premium plugin end-of-life announcement

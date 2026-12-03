@@ -19,19 +19,18 @@ include::partial$misc/admon-iframe-only.adoc[]
 
 == How it works
 
-The {pluginname} view is accessible via either the `revisionhistory` toolbar button or menu button within the `View` menu.
+The {pluginname} view opens from the `revisionhistory` toolbar button or the {pluginname} menu item in the *View* menu. The editor toolbar stays visible while the view is open, and the editing controls are disabled until the view closes.
 
-The key components are:
+The view has two parts:
 
-1. In the {pluginname} view header, there are two buttons.
-* `Restore this version`: Sets the selected revision's content to the editor and closes the view. Note: the button is disabled for the `initial` and `draft` revisions.
-* `Close`: Closes the **Revision History** view.
-
-2. The readonly diff view presents the changes between the selected revision and its immediate predecessor, clearly highlighting for easy recognition. The changes are also color-coded for clarity:
-* Red: Removed content.
-* Green: New content.
-* Yellow: Content being modified. Modifications to HTML content implies attributes or formatting (e.g. bold, italic, etc.).
-3. The revisions sidebar displays all available document revisions. When a revision is selected, the diff view is updated accordingly.
+1. The revisions sidebar lists all available document revisions as cards. Selecting a card updates the preview. The *Close* button in the sidebar header closes the view.
+* The selected card shows a *Restore this version* button. Selecting it opens a confirmation dialog. Selecting *Restore* in the dialog sets the revision's content in the editor and closes the view. The button is disabled for the `initial` and `draft` revisions, and setting xref:revisionhistory_allow_restore[`+revisionhistory_allow_restore+`] to `+false+` hides it.
+2. The read-only preview shows the selected revision. A toggle at the bottom of the preview switches between two modes:
+* *Diff mode*: highlights the changes between the selected revision and its immediate predecessor, color-coded for clarity:
+** Green: New content.
+** Red, with a line through it: Removed content.
+** Blue: Modified content. Modifications to HTML content are changes to attributes or formatting, such as bold or italic.
+* *Preview*: shows the revision content with the removed content hidden.
 
 [NOTE]
 The default highlighting colors can be customized using the xref:revisionhistory_css_url[`+revisionhistory_css_url+`] option.

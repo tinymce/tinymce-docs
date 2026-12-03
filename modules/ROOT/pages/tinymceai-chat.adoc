@@ -160,6 +160,8 @@ While content is selected in the editor, a **Selection** item appears next to th
 
 To start a conversation without the document, remove the **Current document** item before sending the first message. The **Current document** entry in the **Add context source** menu adds it back. After the AI has replied to a message that included the document, the document cannot be removed from that conversation. To start without the document again, select **New chat**.
 
+With each message that includes the current document, the plugin also sends the editor configuration, so the AI service can use the xref:tinymceai-skills.adoc[skills] for the plugins that the editor loads. Available in {productname} 8.12 and later.
+
 [[files-urls-and-external-resources]]
 === Files, URLs, and external resources
 
@@ -335,3 +337,4 @@ The https://tinymceai.api.tiny.cloud/v1/docs[interactive API documentation] list
 * xref:tinymceai-review.adoc[AI Review]: For content quality analysis and improvement suggestions.
 * xref:tinymceai-actions.adoc[Quick actions]: For fast, stateless content transformations.
 * xref:tinymceai-multi-editor.adoc[Multi-editor mode]: For sharing Chat, Review, and Quick Actions across several editors on one page.
+* xref:tinymceai-skills.adoc[Skills]: For creating, changing, and removing content for {productname} plugins in the format each plugin uses.

@@ -127,6 +127,11 @@ For information on using Enhanced Skins & Icon Packs, see: xref:enhanced-skins-a
 
 // CCFR here.
 
+=== New `+ratio+` option for the `+sizeinput+` dialog component, used to keep proportions when the width or height is blank
+// #TINYMCE-9866
+
+In {productname} {release-version}, the xref:dialog-components.adoc#sizeinput[`+sizeinput+`] dialog component has a new optional xref:dialog-components.adoc#sizeinput-ratio[`+ratio+`] option. Custom dialogs can use it to keep proportions when the width or height field is empty, in the same way as the image dialog.
+
 
 [[changes]]
 == Changes
@@ -159,6 +164,13 @@ For information on using Enhanced Skins & Icon Packs, see: xref:enhanced-skins-a
 // #TINY-vwxyz1
 
 // CCFR here.
+
+=== The image dialog's constrain proportions lock had no effect when the image was missing a width or height
+// #TINYMCE-9866
+
+Previously, the constrain proportions lock in the image dialog had no effect when the image had no width or height, or when one of the two size fields was cleared. Typing a size into the empty field left the other field unchanged. As a result, users could not resize these images while keeping the proportions, and had to work out the matching size by hand.
+
+In {productname} {release-version}, the constrain proportions lock uses the original proportions of the image when one of the size fields is empty. Opening and saving the dialog does not add a width or height to the image, and entering a single size still leaves the other field empty so the image scales naturally.
 
 
 [[security-fixes]]

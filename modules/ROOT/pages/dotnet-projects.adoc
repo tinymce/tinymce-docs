@@ -1,7 +1,7 @@
 = Installing {productname} for .NET
 :navtitle: .NET projects
-:description: Learn how to install {productname} from NuGet.
-:keywords: nuget, .net, install, selector, textarea, id, tinymce.init
+:description: Learn how to install {productname} and the premium plugins from NuGet.
+:keywords: nuget, .net, install, premium plugins, TinyMCE.Premium, license key, selector, textarea, id, tinymce.init
 
 == Install {productname} using NuGet
 
@@ -46,5 +46,69 @@ Adding this content to an HTML file and opening it in a web browser will load a 
 liveDemo::default[]
 
 include::partial$install/save-content.adoc[]
+
+[[install-premium-plugins]]
+== Install premium plugins
+
+The `+TinyMCE.Premium+` NuGet package provides the premium plugins, the commercial license key manager, and the premium skins, icons, and language packs for commercial {productname} customers. The package is available from link:https://www.nuget.org/packages/TinyMCE.Premium[https://www.nuget.org/packages/TinyMCE.Premium].
+
+[IMPORTANT]
+====
+The `+TinyMCE.Premium+` package requires a commercial license key. For information on obtaining and setting a license key, see: xref:license-key.adoc[License key].
+====
+
+[NOTE]
+====
+The `+TinyMCE.Premium+` package is available for {productname} 8.10.0 and later. Install the same version of the `+{productname}+` and `+TinyMCE.Premium+` packages. If the `+{productname}+` package is an earlier minor version than the `+TinyMCE.Premium+` package, the premium plugins do not load and the editor is disabled. Spell checker dictionaries are not included in the package and remain a separate download.
+====
+
+To add the premium plugins to a .NET project that already has the `+{productname}+` package installed, run the following on a command line:
+
+* Using the NuGet package manager console, run the following:
++
+[source,sh]
+----
+Install-Package TinyMCE.Premium
+----
+
+* Using the `+dotnet+` CLI, run the following:
++
+[source,sh]
+----
+dotnet add package TinyMCE.Premium
+----
+
+When the project builds, the `+TinyMCE.Premium+` package copies its files to `+wwwroot/lib/tinymce-premium/+` in the project directory. The `+{productname}+` package copies the editor to `+wwwroot/lib/tinymce/+`.
+
+To manage the premium files with a different build step, turn off the copy by setting the `+TinyMCEPremiumDisableCopy+` property to `+true+` in the project file:
+
+[source,xml]
+----
+<PropertyGroup>
+  <TinyMCEPremiumDisableCopy>true</TinyMCEPremiumDisableCopy>
+</PropertyGroup>
+----
+
+[[load-premium-plugins]]
+=== Load the premium plugins
+
+The premium plugins are in a separate directory from the editor, so load each premium plugin and the `+licensekeymanager+` plugin with the xref:editor-important-options.adoc#external_plugins[`+external_plugins+`] option. The following example assumes the `+wwwroot+` directory is served from the site root:
+
+[source,js]
+----
+tinymce.init({
+  selector: 'textarea',  // change this value according to the HTML
+  license_key: 'your-license-key',
+  external_plugins: {
+    licensekeymanager: '/lib/tinymce-premium/plugins/licensekeymanager/plugin.min.js',
+    a11ychecker: '/lib/tinymce-premium/plugins/a11ychecker/plugin.min.js',
+    advcode: '/lib/tinymce-premium/plugins/advcode/plugin.min.js'
+  },
+  plugins: 'a11ychecker advcode',
+  toolbar: 'undo redo | bold italic | a11ycheck code'
+});
+----
+
+For more information on loading premium plugins from a separate directory, see: xref:bundling-plugins.adoc#using-premium-plugins[Using premium plugins].
 
 include::partial$misc/quickstart-next-steps.adoc[]

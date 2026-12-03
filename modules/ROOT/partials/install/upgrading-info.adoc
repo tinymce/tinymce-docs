@@ -77,6 +77,18 @@ To upgrade to {productname} {productminorversion} using NuGet, run:
 Install-Package {productname}
 ----
 
+For commercial customers using premium plugins, also upgrade the `+TinyMCE.Premium+` package:
+
+[source,sh]
+----
+Install-Package TinyMCE.Premium
+----
+
+[NOTE]
+====
+Upgrade the `+{productname}+` and `+TinyMCE.Premium+` packages to the same version. If the `+{productname}+` package is an earlier minor version than the `+TinyMCE.Premium+` package, the premium plugins do not load and the editor is disabled.
+====
+
 endif::[]
 
 [[upgrading-tinymce-self-hosted-manually]]

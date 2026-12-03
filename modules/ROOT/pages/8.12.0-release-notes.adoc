@@ -71,6 +71,54 @@ The {productname} {release-version} release includes an accompanying release of 
 
 For information on the **<Premium plugin name 1>** plugin, see: xref:<plugincode>.adoc[<Premium plugin name 1>].
 
+=== Export to PDF
+
+The {productname} {release-version} release includes an accompanying release of the **Export to PDF** premium plugin.
+
+**Export to PDF** includes the following fix.
+
+[[exportpdf-headings-inherited-styles]]
+==== Headings could be exported with the styles of the body text when the editor content inherited a font size or font weight
+// #TINYMCE-15303
+
+Previously, when the editor content inherited a font size or font weight, the **Export to PDF** plugin exported headings at the size and weight of the body text. For example, for an inline editor inside an element with `+font-size: 17px+`, the plugin exported `+h1+` headings at 17 pixels instead of 34 pixels. The plugin also copied styles that content does not inherit, such as borders, onto every top-level block.
+
+In {productname} {release-version}, exported headings and other blocks keep the font size and font weight shown in the editor. The plugin no longer copies styles such as borders onto each block.
+
+For information on the **Export to PDF** plugin, see: xref:exportpdf.adoc[Export to PDF].
+
+=== Export to Word
+
+The {productname} {release-version} release includes an accompanying release of the **Export to Word** premium plugin.
+
+**Export to Word** includes the following fix.
+
+[[exportword-headings-inherited-styles]]
+==== Headings could be exported with the styles of the body text when the editor content inherited a font size or font weight
+// #TINYMCE-15303
+
+Previously, when the editor content inherited a font size or font weight, the **Export to Word** plugin exported headings at the size and weight of the body text. For example, for an inline editor inside an element with `+font-size: 17px+`, the plugin exported `+h1+` headings at 17 pixels instead of 34 pixels. The plugin also copied styles that content does not inherit, such as borders, onto every top-level block.
+
+In {productname} {release-version}, exported headings and other blocks keep the font size and font weight shown in the editor. The plugin no longer copies styles such as borders onto each block.
+
+For information on the **Export to Word** plugin, see: xref:exportword.adoc[Export to Word].
+
+=== Inline CSS
+
+The {productname} {release-version} release includes an accompanying release of the **Inline CSS** premium plugin.
+
+**Inline CSS** includes the following fix.
+
+[[inlinecss-headings-inherited-styles]]
+==== Headings could be exported with the styles of the body text when the editor content inherited a font size or font weight
+// #TINYMCE-15303
+
+Previously, when the editor content inherited a font size or font weight, the **Inline CSS** plugin's `+getContent+` API returned headings at the size and weight of the body text. For example, for an inline editor inside an element with `+font-size: 17px+`, the API returned `+h1+` headings at 17 pixels instead of 34 pixels. The plugin also copied styles that content does not inherit, such as borders, onto every top-level block.
+
+In {productname} {release-version}, headings and other blocks returned by the `+getContent+` API keep the font size and font weight shown in the editor. The plugin no longer copies styles such as borders onto each block.
+
+For information on the **Inline CSS** plugin, see: xref:inline-css.adoc[Inline CSS].
+
 
 [[accompanying-premium-plugin-end-of-life-announcement]]
 == Accompanying Premium plugin end-of-life announcement

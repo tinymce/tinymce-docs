@@ -160,6 +160,13 @@ For information on using Enhanced Skins & Icon Packs, see: xref:enhanced-skins-a
 
 // CCFR here.
 
+=== In Firefox, `+editor.queryCommandValue('ToggleSidebar')+` returned an empty string in place of the open sidebar name while a view was open or the editor content had no selection
+// #TINYMCE-15043
+
+Previously, in Firefox, `+editor.queryCommandValue('ToggleSidebar')+` returned an empty string while a xref:custom-view.adoc[view], such as the Suggested Edits review, was open, or while the editor content had no selection. Integrations that checked which xref:customsidebar.adoc[sidebar] was open got the wrong answer in Firefox, as an open sidebar appeared to be closed.
+
+In {productname} {release-version}, `+editor.queryCommandValue('ToggleSidebar')+` returns the name of the open sidebar in Firefox in both cases, the same as in other browsers. For more information on the `+ToggleSidebar+` command, see xref:editor-command-identifiers.adoc#miscellaneous-core-commands[Miscellaneous core commands].
+
 
 [[security-fixes]]
 == Security fixes

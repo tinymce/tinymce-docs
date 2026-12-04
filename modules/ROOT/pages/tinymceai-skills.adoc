@@ -2,13 +2,13 @@
 :navtitle: Skills
 :pluginname: TinyMCE AI
 :plugincode: tinymceai
-:description: Built-in skills that let TinyMCE AI create, change, and remove content for TinyMCE plugins in the format each plugin uses.
+:description: Built-in skills that let TinyMCE AI create, change, and remove content for TinyMCE features in the format each feature uses.
 :description_short: Skills
 :keywords: AI, skills, editorConfig, editor configuration, editorVersion, tinymceai
 
 include::partial$misc/admon-requires-8.12v.adoc[]
 
-A skill is a set of instructions in the {pluginname} service that describes the markup a {productname} plugin uses. When a skill is enabled for a request, the AI creates, changes, and removes content for that plugin in the format the plugin expects, such as the markup of a checklist or a footnote.
+A skill is a set of instructions in the {pluginname} service that describes the markup a {productname} feature uses. When a skill is enabled for a request, the AI creates, changes, and removes content for that feature in the format {productname} expects, such as the markup of a checklist or a footnote.
 
 The `+tinymceai+` plugin enables skills by sending the editor configuration to the {pluginname} service. Skills need no plugin options.
 
@@ -25,62 +25,28 @@ NOTE: The built-in skills are not yet available in the xref:tinymceai-on-premise
 [[built-in-skills]]
 == Built-in skills
 
-The {pluginname} service provides a skill for each of the following plugins. The configuration key is the top-level key of the editor configuration that enables the skill. The options are the plugin options that the `+tinymceai+` plugin sends under that key.
+The {pluginname} service provides a skill for each of the following features:
 
-[cols="2,1,3",options="header"]
-|===
-|Plugin |Configuration key |Options sent
-
-|xref:checklist.adoc[Checklist]
-|`+checklist+`
-|None
-
-|xref:introduction-to-tiny-comments.adoc[Comments]
-|`+comments+`
-|xref:introduction-to-tiny-comments.adoc#getting-started-with-the-comments-plugin-selecting-a-mode[`+tinycomments_mode+`]
-
-|xref:introduction-to-mediaembed.adoc[Enhanced Media Embed]
-|`+mediaembed+`
-|xref:introduction-to-mediaembed.adoc#mediaembed_max_width[`+mediaembed_max_width+`], xref:introduction-to-mediaembed.adoc#mediaembed_inline_styles[`+mediaembed_inline_styles+`]
-
-|xref:footnotes.adoc[Footnotes]
-|`+footnotes+`
-|None
-
-|xref:image.adoc[Image]
-|`+image+`
-|xref:image.adoc#image_class_list[`+image_class_list+`], xref:image.adoc#image_caption[`+image_caption+`]
-
-|xref:lists.adoc[Lists] and xref:advlist.adoc[List Styles]
-|`+lists+`
-|xref:user-formatting-options.adoc#list_max_depth[`+list_max_depth+`], xref:advlist.adoc#advlist_number_styles[`+advlist_number_styles+`], xref:advlist.adoc#advlist_bullet_styles[`+advlist_bullet_styles+`]
-
-|xref:math.adoc[Math]
-|`+math+`
-|None
-
-|xref:mentions.adoc[Mentions]
-|`+mentions+`
-|xref:mentions.adoc#mentions_selector[`+mentions_selector+`]
-
-|xref:pageembed.adoc[Page Embed]
-|`+pageembed+`
-|xref:pageembed.adoc#tiny_pageembed_classes[`+tiny_pageembed_classes+`], xref:pageembed.adoc#tiny_pageembed_inline_styles[`+tiny_pageembed_inline_styles+`]
-
-|xref:tableofcontents.adoc[Table of Contents]
-|`+tableofcontents+`
-|xref:tableofcontents.adoc#tableofcontents_class[`+tableofcontents_class+`], xref:tableofcontents.adoc#tableofcontents_header[`+tableofcontents_header+`], xref:tableofcontents.adoc#tableofcontents_depth[`+tableofcontents_depth+`], xref:tableofcontents.adoc#tableofcontents_includeheader[`+tableofcontents_includeheader+`], xref:tableofcontents.adoc#tableofcontents_orderedlist[`+tableofcontents_orderedlist+`], xref:tableofcontents.adoc#tableofcontents_orderedlist_type[`+tableofcontents_orderedlist_type+`]
-|===
+* xref:checklist.adoc[Checklist]
+* xref:introduction-to-tiny-comments.adoc[Comments]
+* xref:footnotes.adoc[Footnotes]
+* xref:image.adoc[Image]
+* Lists, from the xref:lists.adoc[Lists] and xref:advlist.adoc[List Styles] plugins
+* xref:math.adoc[Math]
+* xref:introduction-to-mediaembed.adoc[Media embed]
+* xref:mentions.adoc[Mentions]
+* xref:pageembed.adoc[Page embed]
+* xref:tableofcontents.adoc[Table of contents]
 
 [[editor-configuration-in-chat]]
 == Editor configuration in Chat
 
 When a Chat message includes the xref:tinymceai-chat.adoc#current-document-and-selection[current document], the `+tinymceai+` plugin adds the editor configuration to that document as `+editorConfig+`. The editor configuration contains:
 
-* a key from <<built-in-skills,Built-in skills>> for each of those plugins that the editor loads, holding the values of the options listed for that plugin. An option without a value is left out, and so is a value that cannot be represented as JSON, such as a function. A plugin with no options listed has an empty object;
+* a key for each of the <<built-in-skills,built-in skill>> features that the editor loads, such as `+lists+` when the editor loads the Lists or List Styles plugin. Each key holds the values of the plugin options that affect the content of that feature, such as `+list_max_depth+`. An option without a value is left out, and so is a value that cannot be represented as JSON, such as a function. A feature with no such options has an empty object;
 * `+editorVersion+`: the {productname} version, such as `+8.12.0+`.
 
-The editor configuration has no key for a plugin that the editor does not load, so the {pluginname} service does not use the skill of that plugin. The AI can still generate content for that feature, such as a checklist, but the content might not match the format of the plugin.
+The editor configuration has no key for a feature whose plugins the editor does not load, so the {pluginname} service does not use the skill for that feature. The AI can still generate content for that feature, such as a checklist, but the content might not match the format of the plugin.
 
 In xref:tinymceai-multi-editor.adoc[multi-editor mode], each editor in the group sends its own editor configuration with its document.
 

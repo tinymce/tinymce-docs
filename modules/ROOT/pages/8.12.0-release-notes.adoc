@@ -15,6 +15,7 @@ include::partial$misc/admon-releasenotes-for-stable.adoc[]
 
 // Remove sections and section boilerplates as necessary.
 // Pluralise as necessary or remove the placeholder plural marker.
+* xref:premium-plugins-composer[Premium plugins now available via Composer]
 * xref:new-premium-plugin<s>[New Premium plugin<s>]
 * xref:new-open-source-plugin<s>[New Open Source plugin<s>]
 * xref:accompanying-premium-plugin-changes[Accompanying Premium plugin changes]
@@ -28,6 +29,15 @@ include::partial$misc/admon-releasenotes-for-stable.adoc[]
 * xref:security-fixes[Security fixes]
 * xref:deprecated[Deprecated]
 * xref:known-issues[Known issues]
+
+
+[[premium-plugins-composer]]
+== Premium plugins now available via Composer
+// #TINYMCE-15028
+
+{productname} {release-version} introduces the `+tinymce/tinymce-premium+` Composer package, which gives commercial customers the premium plugins, skins, icons, and language packs directly from Packagist. The package is available for download at link:https://packagist.org/packages/tinymce/tinymce-premium[https://packagist.org/packages/tinymce/tinymce-premium].
+
+To get started with premium plugins in a PHP project, see: xref:php-projects.adoc#install-premium-plugins[Installing {productname} with Composer].
 
 
 [[new-premium-plugin<s>]]

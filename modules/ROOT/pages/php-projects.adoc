@@ -1,7 +1,7 @@
 = Installing {productname} with Composer
 :navtitle: PHP projects
-:description: Learn how to install {productname} from Packagist using Composer.
-:keywords: php, composer, packagist, install, selector, textarea, id, tinymce.init
+:description: Learn how to install {productname} and the premium plugins from Packagist using Composer.
+:keywords: php, composer, packagist, install, premium plugins, tinymce-premium, license key, selector, textarea, id, tinymce.init
 
 == Install {productname} using the Composer package manager
 
@@ -13,6 +13,11 @@ To add {productname} to a PHP project using Composer, run the following on a com
 ----
 composer require tinymce/tinymce
 ----
+
+[NOTE]
+====
+Commercial customers can also install the premium plugins from the `+tinymce/tinymce-premium+` Composer package. For more information, see: xref:#install-premium-plugins[Install premium plugins].
+====
 
 The location of the main {productname} script will be: `+vendor/tinymce/tinymce/tinymce.min.js+`. Ensure the `+tinymce+` directory containing the `+tinymce.min.js+` file is accessible for the target page or application by either:
 
@@ -37,5 +42,54 @@ Adding this content to an HTML file and opening it in a web browser will load a 
 liveDemo::default[]
 
 include::partial$install/save-content.adoc[]
+
+[[install-premium-plugins]]
+== Install premium plugins
+
+The `+tinymce/tinymce-premium+` Composer package provides the premium plugins, the commercial license key manager, and the premium skins, icons, and language packs for commercial {productname} customers. The package is available from link:https://packagist.org/packages/tinymce/tinymce-premium[https://packagist.org/packages/tinymce/tinymce-premium].
+
+[IMPORTANT]
+====
+The `+tinymce/tinymce-premium+` package requires a commercial license key. For information on obtaining and setting a license key, see: xref:license-key.adoc[License key].
+====
+
+[NOTE]
+====
+The `+tinymce/tinymce-premium+` package is available for {productname} 8.11.0 and later. The package does not install {productname}, so install the `+tinymce/tinymce+` package as well. Install the same version of the `+tinymce/tinymce+` and `+tinymce/tinymce-premium+` packages. If the `+tinymce/tinymce+` package is an earlier minor version than the `+tinymce/tinymce-premium+` package, the premium plugins do not load and the editor is disabled. Spell checker dictionaries are not included in the package and remain a separate download.
+====
+
+To add the premium plugins to a PHP project that already has the `+tinymce/tinymce+` package installed, run the following on a command line:
+
+[source,sh]
+----
+composer require tinymce/tinymce-premium
+----
+
+The premium files are installed to `+vendor/tinymce/tinymce-premium/+`, alongside the editor in `+vendor/tinymce/tinymce/+`. As with the `+tinymce+` directory, ensure the `+tinymce-premium+` directory is accessible for the target page or application by either:
+
+* Using a webserver route, or
+* Copying the `+tinymce-premium+` directory to a public folder using a build tool.
+
+[[load-premium-plugins]]
+=== Load the premium plugins
+
+The premium plugins are in a separate directory from the editor, so load each premium plugin and the `+licensekeymanager+` plugin with the xref:editor-important-options.adoc#external_plugins[`+external_plugins+`] option. The following example assumes the `+vendor+` directory is served from the site root:
+
+[source,js]
+----
+tinymce.init({
+  selector: 'textarea',  // change this value according to the HTML
+  license_key: 'your-license-key',
+  external_plugins: {
+    licensekeymanager: '/vendor/tinymce/tinymce-premium/plugins/licensekeymanager/plugin.min.js',
+    a11ychecker: '/vendor/tinymce/tinymce-premium/plugins/a11ychecker/plugin.min.js',
+    advcode: '/vendor/tinymce/tinymce-premium/plugins/advcode/plugin.min.js'
+  },
+  plugins: 'a11ychecker advcode',
+  toolbar: 'undo redo | bold italic | a11ycheck code'
+});
+----
+
+For more information on loading premium plugins from a separate directory, see: xref:bundling-plugins.adoc#using-premium-plugins[Using premium plugins].
 
 include::partial$misc/quickstart-next-steps.adoc[]

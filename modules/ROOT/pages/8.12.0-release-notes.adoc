@@ -71,6 +71,21 @@ The {productname} {release-version} release includes an accompanying release of 
 
 For information on the **<Premium plugin name 1>** plugin, see: xref:<plugincode>.adoc[<Premium plugin name 1>].
 
+=== Suggested Edits
+
+The {productname} {release-version} release includes an accompanying release of the **Suggested Edits** premium plugin.
+
+**Suggested Edits** includes the following improvement.
+
+==== When the `+suggestededits_model+` option could not be loaded, the editor is now set to read-only and an error notification is shown, instead of only logging a console warning
+// #TINYMCE-15128
+
+Previously, the plugin could not load some models set by the xref:suggestededits.adoc#suggestededits_model[`+suggestededits_model+`] option, such as a model saved by a later version of {productname}. In that case, the plugin only logged a warning to the browser console. The plugin then generated a new model from the editor content, and users could keep editing with no sign of a problem. The pending suggestions and feedback in the stored model were lost when the document was next saved.
+
+In {productname} {release-version}, the editor is set to read-only and shows the following error notification: "Suggested edits for this document couldn’t be loaded. Contact your administrator." Until a valid model is set, the `+getModel+` API returns the original model unchanged, so saving the document keeps the stored suggestions. For more information, see: xref:suggestededits.adoc#model-version-compatibility[Model compatibility across {productname} versions].
+
+For information on the **Suggested Edits** plugin, see: xref:suggestededits.adoc[Suggested Edits].
+
 
 [[accompanying-premium-plugin-end-of-life-announcement]]
 == Accompanying Premium plugin end-of-life announcement

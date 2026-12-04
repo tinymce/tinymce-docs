@@ -71,6 +71,51 @@ The {productname} {release-version} release includes an accompanying release of 
 
 For information on the **<Premium plugin name 1>** plugin, see: xref:<plugincode>.adoc[<Premium plugin name 1>].
 
+=== Export to PDF
+
+The {productname} {release-version} release includes an accompanying release of the **Export to PDF** premium plugin.
+
+**Export to PDF** includes the following fix.
+
+==== Export to PDF did nothing when the editor or a parent element had an inline CSS custom property
+// #TINYMCE-15305
+
+Previously, the **Export to PDF** plugin did nothing when the `+style+` attribute of the editor, or of a parent element, set a CSS custom property, such as `+--brand: blue+`. This included the `+body+` element of an iframe editor. A custom property declared in a stylesheet rule did not cause the problem. Selecting **Export to PDF** sent no export request and showed no notification, and the browser console showed the error `+CSS value must be a string: undefined+`. Users could not export the content, and no error appeared in the editor.
+
+In {productname} {release-version}, the **Export to PDF** plugin reads CSS custom properties in `+style+` attributes, and exports the content as expected.
+
+For information on the **Export to PDF** plugin, see: xref:exportpdf.adoc[Export to PDF].
+
+=== Export to Word
+
+The {productname} {release-version} release includes an accompanying release of the **Export to Word** premium plugin.
+
+**Export to Word** includes the following fix.
+
+==== Export to Word did nothing when the editor or a parent element had an inline CSS custom property
+// #TINYMCE-15305
+
+Previously, the **Export to Word** plugin did nothing when the `+style+` attribute of the editor, or of a parent element, set a CSS custom property, such as `+--brand: blue+`. This included the `+body+` element of an iframe editor. A custom property declared in a stylesheet rule did not cause the problem. Selecting **Export to Word** sent no export request and showed no notification, and the browser console showed the error `+CSS value must be a string: undefined+`. Users could not export the content, and no error appeared in the editor.
+
+In {productname} {release-version}, the **Export to Word** plugin reads CSS custom properties in `+style+` attributes, and exports the content as expected.
+
+For information on the **Export to Word** plugin, see: xref:exportword.adoc[Export to Word].
+
+=== Inline CSS
+
+The {productname} {release-version} release includes an accompanying release of the **Inline CSS** premium plugin.
+
+**Inline CSS** includes the following fix.
+
+==== Inline CSS did not return content when the editor or a parent element had an inline CSS custom property
+// #TINYMCE-15305
+
+Previously, the xref:inline-css.adoc#apis[`+getContent+`] API of the **Inline CSS** plugin did not return content when the `+style+` attribute of the editor, or of a parent element, set a CSS custom property, such as `+--brand: blue+`. This included the `+body+` element of an iframe editor. A custom property declared in a stylesheet rule did not cause the problem. The Promise that the API returned never resolved, and the browser console showed the error `+CSS value must be a string: undefined+`.
+
+In {productname} {release-version}, the **Inline CSS** plugin reads CSS custom properties in `+style+` attributes, and the `+getContent+` API returns the content with inlined CSS as expected.
+
+For information on the **Inline CSS** plugin, see: xref:inline-css.adoc[Inline CSS].
+
 
 [[accompanying-premium-plugin-end-of-life-announcement]]
 == Accompanying Premium plugin end-of-life announcement
@@ -159,6 +204,20 @@ For information on using Enhanced Skins & Icon Packs, see: xref:enhanced-skins-a
 // #TINY-vwxyz1
 
 // CCFR here.
+
+=== `+DOMUtils.getStyle+` could not read CSS custom properties, and `+DOMUtils.setStyle+` and `+DOMUtils.setStyles+` changed custom property names that contain capital letters to lowercase
+// #TINYMCE-15305
+
+Previously, the xref:apis/tinymce.dom.domutils.adoc#getStyle[`+DOMUtils.getStyle+`] method could not read a CSS custom property, such as `+--brand+`, from the `+style+` attribute of an element. The xref:apis/tinymce.dom.domutils.adoc#setStyle[`+DOMUtils.setStyle+`] and xref:apis/tinymce.dom.domutils.adoc#setStyles[`+DOMUtils.setStyles+`] methods changed a custom property name that contained capital letters, such as setting `+--brandColor+` as `+--brand-color+`. Because custom property names are case-sensitive, the style then set a different property.
+
+In {productname} {release-version}, `+DOMUtils.getStyle+` reads CSS custom properties, and `+DOMUtils.setStyle+` and `+DOMUtils.setStyles+` keep custom property names as given.
+
+=== Pressing Enter could set a CSS custom property in the new block's `+style+` attribute to `+undefined+`, or remove it when `+forced_root_block_attrs+` included a style
+// #TINYMCE-15305
+
+Previously, when a block had a CSS custom property in its `+style+` attribute, pressing Enter could create a block with the custom property set to `+undefined+`, such as `+--brand: undefined+`. When the xref:content-filtering.adoc#forced_root_block_attrs[`+forced_root_block_attrs+`] option included a `+style+` attribute, the new block lost the custom property instead.
+
+In {productname} {release-version}, pressing Enter keeps CSS custom properties and their values in the `+style+` attribute of the new block.
 
 
 [[security-fixes]]

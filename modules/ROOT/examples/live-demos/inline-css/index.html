@@ -1,52 +1,57 @@
-<textarea id="inline-css" class="classic">
-  <h1>TinyMCE documents and Inline CSS documents</h1>
+<script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.11.1/highlight.min.js"></script>
 
-  <h2>TinyMCE documents</h2>
-
-  <p><em>TinyMCE</em> documents consist of</p>
-
-  <ul>
-  <li>material marked up as HTML;</li>
-  <li>stylesheets defined by the <code>content_css</code> and <code>font_css</code> options; and</li>
-  <li>CSS defined by the <code>style_css</code> option.</li>
-  </ul>
-
-  <h2>Inline CSS</h2>
-
-  By contrast, <em>Inline CSS</em> documents consist of
-
-  <ul>
-  <li>a single file with all CSS styling applied inline to each HTML element.</li>
-  </ul>
-
-  <h2>The TinyMCE Inline CSS plugin</h2>
-
-  <p>The TinyMCE Inline CSS plugin takes a TinyMCE document, with its multiple components.</p>
-
-  <p>And returns a single file, with all CSS styling applied inline to each HTML element.</p>
-
-  <p>As an example, below is a small text section with various styles applied. Press the <strong>Inline CSS</strong> button to view the content where all CSS are inlined</p>
-  <br>
-  <p class="red">Red text</p>
-  <p class="red blue-background">Red text - blue background</p>
-  <p class="blue">Blue text</p>
-  <p class="blue red-background">Blue text - red background</p>
-
+<div class="inline-css-demo">
+<textarea id="inline-css">
+<h1>Spring planting guide</h1>
+<p class="preheader">Your monthly tips from Greenleaf Gardens</p>
+<p>Hi Sam,</p>
+<p>Spring is here, and it's the best time of year to start your vegetable garden. Here's what to plant this month, and how to get your seedlings off to a strong start.</p>
+<div class="callout">
+<p><strong>Tip:</strong> Water seedlings in the morning, so the leaves dry before the evening.</p>
+</div>
+<h2>This month's picks</h2>
+<table class="picks">
+<thead>
+<tr><th>Plant</th><th>Sow</th><th>Harvest</th></tr>
+</thead>
+<tbody>
+<tr><td>Tomatoes</td><td>Indoors, early spring</td><td>Mid summer</td></tr>
+<tr><td>Lettuce</td><td>Outdoors, every 2 weeks</td><td>4 to 6 weeks after sowing</td></tr>
+<tr><td>Basil</td><td>Indoors, late spring</td><td>All summer</td></tr>
+</tbody>
+</table>
+<p><a class="button" href="https://www.example.com/seeds">Shop seeds</a></p>
+<p class="footer">You're receiving this email because you subscribed to the Greenleaf Gardens newsletter. <a href="https://www.example.com/unsubscribe">Unsubscribe</a></p>
 </textarea>
 
-<div id="inlinecss-api-runner">
-  <h1> Click the button to export content with CSS inlined</h1>
-  <button id="inline-css-btn" style="margin: 10px">Inline CSS</button>
-  <br/>
-  <br/>
-
-  <h2>Raw HTML output</h2>
-  <textarea style="display: block; min-height: 250px; width: 100%;" id='output-text-area'></textarea>
-  <br/>
-  <br/>
-
-  <h2>Rendered output </h2>
-  <div style="height: 400px; display: flex; flex-direction: column; overflow: hidden;">
-    <iframe style="flex: 1; height: 100%; width: 100%" id="outputIframe"></iframe>
+<details class="inline-css-demo__panel" id="inline-css-html-panel">
+  <summary class="inline-css-demo__panel-header">
+    <span class="inline-css-demo__chevron" aria-hidden="true"></span>
+    <h3>HTML output</h3>
+  </summary>
+  <div class="inline-css-demo__compare">
+    <section class="inline-css-demo__column">
+      <div class="inline-css-demo__column-header">
+        <h4><code>editor.getContent()</code></h4>
+        <button type="button" class="inline-css-demo__copy" data-copy="standard">Copy</button>
+      </div>
+      <pre class="inline-css-demo__code"><code id="inline-css-html-standard" class="language-html"></code></pre>
+    </section>
+    <section class="inline-css-demo__column">
+      <div class="inline-css-demo__column-header">
+        <h4><code>editor.<wbr>plugins.<wbr>inlinecss.<wbr>getContent()</code></h4>
+        <button type="button" class="inline-css-demo__copy" data-copy="inlined">Copy</button>
+      </div>
+      <pre class="inline-css-demo__code"><code id="inline-css-html-inlined" class="language-html"></code></pre>
+    </section>
   </div>
+</details>
+
+<details class="inline-css-demo__panel" id="inline-css-rendered-panel">
+  <summary class="inline-css-demo__panel-header">
+    <span class="inline-css-demo__chevron" aria-hidden="true"></span>
+    <h3>Rendered output</h3>
+  </summary>
+  <iframe id="inline-css-frame" class="inline-css-demo__frame" title="Rendered output"></iframe>
+</details>
 </div>

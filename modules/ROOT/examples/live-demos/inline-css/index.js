@@ -1,45 +1,77 @@
-const settings = {
-  plugins: [
-    'advlist', 'anchor', 'autolink', 'charmap', 'code', 'fullscreen',
-    'help', 'image', 'insertdatetime', 'link', 'lists', 'media',
-    'preview', 'searchreplace', 'table', 'visualblocks', 'inlinecss'
-  ],
-  toolbar: 'undo redo | styles | bold italic underline strikethrough | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | link image',
-  content_style: `
-    .red {
-      color: red;
-    }
-    .blue {
-      color: blue;
-    }
-    .blue-background {
-      background-color: blue;
-    }
-    .red-background {
-      background-color: red;
-    }
-  `
-};
-
 tinymce.init({
-  selector: 'textarea.classic',
-  ...settings
+  selector: 'textarea#inline-css',
+  plugins: ['inlinecss', 'link', 'lists', 'table', 'code'],
+  toolbar: 'undo redo | styles | bold italic | link | bullist numlist | table | code',
+  menubar: false,
+  height: 500,
+  content_css: 'writer',
+  content_style: `
+    h1 { color: #1f5130; }
+    .preheader { color: #6b7280; font-size: 14px; }
+    .callout { background-color: #eef6ee; border-left: 4px solid #2f7d4a; padding: 4px 16px; }
+    .picks th { background-color: #2f7d4a; color: #ffffff; text-align: left; }
+    .picks tr:nth-child(even) td { background-color: #f3f7f3; }
+    a.button { display: inline-block; padding: 10px 20px; border-radius: 6px; background-color: #2f7d4a; color: #ffffff; font-weight: bold; text-decoration: none; }
+    a.button:hover { background-color: #1f5130; } /* Not inlined: :hover depends on state */
+    .footer { color: #6b7280; font-size: 12px; }
+  `,
+  setup: (editor) => {
+    // Show the output as soon as the editor is ready
+    editor.on('init', () => showInlinedContent(editor));
+
+    // Update the output after each edit, once the user pauses for half a second
+    let timer;
+    editor.on('input change undo redo SetContent', () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => showInlinedContent(editor), 500);
+    });
+  }
 });
 
-const button = document.getElementById('inline-css-btn');
-const outputTextArea = document.getElementById('output-text-area');
+const standardOutput = document.getElementById('inline-css-html-standard');
+const inlinedOutput = document.getElementById('inline-css-html-inlined');
+const renderedPanel = document.getElementById('inline-css-rendered-panel');
+const renderedOutput = document.getElementById('inline-css-frame');
+const latest = { standard: '', inlined: '' };
 
-button.addEventListener('click', () => {
-  const pluginAPI = tinymce.get(0).plugins.inlinecss;
-  const outputIframe = document.getElementById('outputIframe');
-  const rawDoc = outputIframe.contentWindow.document;
-  pluginAPI.getContent().then((content) => {
-    outputTextArea.value = content.html;
+// Show HTML in a code box, with syntax highlighting when highlight.js is available
+const showHtml = (element, html) => {
+  if (window.hljs) {
+    element.innerHTML = window.hljs.highlight(html, { language: 'xml' }).value;
+  } else {
+    element.textContent = html;
+  }
+};
 
-    if (rawDoc) {
-      rawDoc.open();
-      rawDoc.write(content.html);
-      rawDoc.close();
-    }
+// Size the iframe to its content. A closed accordion has no height, so only do this while it's open.
+const resizeFrame = () => {
+  const doc = renderedOutput.contentDocument;
+  if (renderedPanel.open && doc && doc.documentElement) {
+    renderedOutput.style.height = Math.ceil(doc.documentElement.getBoundingClientRect().height) + 'px';
+  }
+};
+
+const showInlinedContent = (editor) => {
+  latest.standard = editor.getContent();
+  showHtml(standardOutput, latest.standard);
+
+  editor.plugins.inlinecss.getContent().then((result) => {
+    latest.inlined = result.html;
+    showHtml(inlinedOutput, result.html);
+
+    // Render the inlined HTML in an iframe, so the page's own styles don't affect it
+    renderedOutput.onload = resizeFrame;
+    renderedOutput.srcdoc = '<base target="_blank">' + result.html;
+  });
+};
+
+renderedPanel.addEventListener('toggle', resizeFrame);
+
+document.querySelectorAll('.inline-css-demo [data-copy]').forEach((button) => {
+  button.addEventListener('click', () => {
+    navigator.clipboard.writeText(latest[button.dataset.copy]).then(() => {
+      button.textContent = 'Copied';
+      setTimeout(() => { button.textContent = 'Copy'; }, 1500);
+    });
   });
 });

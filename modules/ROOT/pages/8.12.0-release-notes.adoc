@@ -75,7 +75,7 @@ For information on the **<Premium plugin name 1>** plugin, see: xref:<plugincode
 
 The {productname} {release-version} release includes an accompanying release of the **Revision History** premium plugin.
 
-**Revision History** includes the following improvement and changes.
+**Revision History** includes the following improvements and changes.
 
 ==== Redesigned Revision History view with inline change highlighting and a Diff mode and Preview toggle
 // #TINYMCE-15065, #TINYMCE-15067, #TINYMCE-15110, #TINYMCE-15171
@@ -103,7 +103,93 @@ Previously, comparing revisions did not track page breaks, and showed comments, 
 
 In {productname} {release-version}, comparing revisions tracks page breaks, and comments, accordion state, table of contents heading IDs, and Link Checker flags no longer appear as changes.
 
+==== The Revision History preview is now reachable and scrollable with the keyboard
+// #TINYMCE-15210
+
+Previously, keyboard focus could not move to the preview in the **Revision History** view, so keyboard users could not scroll the preview or read a revision that was longer than the visible preview.
+
+In {productname} {release-version}, the preview can receive focus with the Tab key while a revision is selected. With focus on the preview, the arrow keys and Page Down scroll it. Tab and Shift+Tab move focus to the next and previous control in the view.
+
 For information on the **Revision History** plugin, see: xref:revisionhistory.adoc[Revision History].
+
+=== Suggested Edits
+
+The {productname} {release-version} release includes an accompanying release of the **Suggested Edits** premium plugin.
+
+**Suggested Edits** includes the following improvements and fixes.
+
+==== Suggested Edits cards now show a generated avatar when a user's avatar is empty or fails to load
+// #TINYMCE-15106
+
+Previously, when a user's avatar was an empty string or its URL failed to load, the **Suggested Edits** sidebar showed a broken image next to the user's name on suggestion cards and feedback. Reviewers saw a broken image in place of the avatar.
+
+In {productname} {release-version}, the sidebar shows a generated avatar in place of an empty or failed avatar. It is the same avatar that the xref:userlookup.adoc[User Lookup API] generates for a user with no avatar, so every card shows an avatar.
+
+==== Review edits controls now show a pressed state, and focus is no longer lost when the review opens or closes
+// #TINYMCE-15217
+
+Previously, the `+suggestededits+` and `+suggestededits-label+` toolbar buttons and the `+suggestededits+` menu item did not show whether the Review edits view was open, so screen reader users could not tell whether the review was open. When the view opened from a toolbar button or a sidebar control, keyboard focus was lost while the review loaded. When the view closed with a toolbar button, focus moved to the editor content, away from the toolbar.
+
+In {productname} {release-version}, the xref:suggestededits.adoc#toolbar-buttons[toolbar buttons] show a pressed state and the xref:suggestededits.adoc#menu-items[menu item] shows a checked state while the Review edits view is open. Opening the view from a focused toolbar button or sidebar control moves focus into the view while the review loads, and then to the first suggestion card. Closing the view with a toolbar button keeps focus on that button.
+
+==== The preview frame and the display mode control now have accessible names
+// #TINYMCE-15209
+
+Previously, the document preview in the Review edits view and the control that switches between *Diff mode* and *Preview* had no accessible names. Screen readers announced both without a name.
+
+In {productname} {release-version}, the document preview has the accessible name *Document preview*, and the control has the accessible name *Display mode*. Language packs can include translations for both names.
+
+==== Closing the review while it loaded could start the review in the background or leave the loading spinner showing
+// #TINYMCE-15217
+
+Previously, closing the Review edits view before the review finished loading could leave the loading spinner showing over the editor, or let the review start in the background after the view closed.
+
+In {productname} {release-version}, closing the Review edits view while the review loads removes the loading spinner, and the review no longer starts after the view closes.
+
+==== The Suggested Edits preview toolbar did not mirror in right-to-left languages
+// #TINYMCE-15209
+
+Previously, in right-to-left languages, the xref:suggestededits.adoc#footer[footer] of the Review edits view, which contains the control that switches between *Diff mode* and *Preview*, kept its left-to-right layout.
+
+In {productname} {release-version}, the footer uses a mirrored layout in right-to-left languages.
+
+==== The Suggested Edits preview did not use the text direction set for the editor
+// #TINYMCE-15065
+
+Previously, the document in the Review edits view did not use the text direction set for the editor with the xref:content-localization.adoc#directionality[`+directionality+`] option. Right-to-left content appeared left to right in the view.
+
+In {productname} {release-version}, the document in the Review edits view uses the same text direction as the editor content.
+
+For information on the **Suggested Edits** plugin, see: xref:suggestededits.adoc[Suggested Edits].
+
+=== TinyMCE AI
+
+The {productname} {release-version} release includes an accompanying release of the **TinyMCE AI** premium plugin.
+
+**TinyMCE AI** includes the following improvement and fixes.
+
+==== The preview frame and the display mode control now have accessible names
+// #TINYMCE-15209
+
+Previously, when the **TinyMCE AI** plugin previewed changes from Chat or Quick Actions, the document preview and the control in the review bar that switches between *Diff mode* and *Preview* had no accessible names. Screen readers announced both without a name.
+
+In {productname} {release-version}, the document preview has the accessible name *Document preview*, and the control has the accessible name *Display mode*. Language packs can include translations for both names.
+
+==== The TinyMCE AI preview toolbar did not mirror in right-to-left languages
+// #TINYMCE-15209
+
+Previously, in right-to-left languages, the review bar that contains the control that switches between *Diff mode* and *Preview* kept its left-to-right layout while the plugin previewed changes from Chat or Quick Actions.
+
+In {productname} {release-version}, the review bar uses a mirrored layout in right-to-left languages.
+
+==== The TinyMCE AI preview did not use the text direction set for the editor
+// #TINYMCE-15065
+
+Previously, the preview of changes from Chat or Quick Actions did not use the text direction set for the editor with the xref:content-localization.adoc#directionality[`+directionality+`] option. Right-to-left content appeared left to right in the preview.
+
+In {productname} {release-version}, the preview uses the same text direction as the editor content.
+
+For information on previewing changes in the **TinyMCE AI** plugin, see: xref:tinymceai-chat.adoc#previewing-changes[Previewing changes].
 
 
 [[accompanying-premium-plugin-end-of-life-announcement]]

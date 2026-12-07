@@ -80,7 +80,7 @@ The {productname} {release-version} release includes an accompanying release of 
 ==== Default chat sources that fail to be added are now reported in the chat
 // #TINYMCE-15199
 
-Previously, the Chat sidebar showed no message when a default source listed in the `+defaults+` of xref:tinymceai.adoc#tinymceai_chat_fetch_sources[`+tinymceai_chat_fetch_sources+`] failed to load. A source that a user added from the **Add context source** menu did report a failure. The Chat sidebar did not tell users that a default source was missing, so AI replies could lack the expected context.
+Previously, the Chat sidebar showed no message when a default source listed in the `+defaults+` of xref:tinymceai.adoc#tinymceai_chat_fetch_sources[`+tinymceai_chat_fetch_sources+`] failed to load. The Chat sidebar did not tell users that a default source was missing, so AI replies could lack the expected context.
 
 In {productname} {release-version}, the Chat sidebar shows the error message "One or more default attachments couldn't be added." when one or more default sources fail to load. The message appears once, however many default sources fail, and the plugin logs the details of each failure to the browser console.
 

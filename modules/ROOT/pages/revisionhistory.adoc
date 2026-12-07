@@ -30,10 +30,10 @@ The view has two parts:
 ** Green: New content.
 ** Red, with a line through it: Removed content.
 ** Blue: Modified content. Modifications to HTML content are changes to attributes or formatting, such as bold or italic.
-* *Preview*: shows the revision content with the removed content hidden.
+* *Preview*: shows the revision content with the removed content hidden, and added or modified content underlined in blue.
 
 [NOTE]
-The default highlighting colors can be customized using the xref:revisionhistory_css_url[`+revisionhistory_css_url+`] option.
+The default *Diff mode* colors come from the skin content CSS. The default stylesheet at xref:revisionhistory_css_url[`+revisionhistory_css_url+`] repeats them for editors that do not load the skin content CSS, such as editors with `+skin: false+`. A stylesheet set with `+revisionhistory_css_url+` replaces the default file and can override the skin colors.
 
 [NOTE]
 The {pluginname} plugin processes commented HTML as valid content but disregards it during the revision comparison process. Revisions containing only commented content appear as empty in the view.

@@ -8,7 +8,7 @@ The CSS class names must exist in the xref:revisionhistory_css_url[`+revisionhis
 
 The {pluginname} preview also applies classes that add a suffix to each configured class name. The stylesheet must include rules for them:
 
-* `+<class>__highlight+`: marks a change in *Diff mode*. Without a rule, changes are not highlighted.
+* `+<class>__highlight+`: marks a change in *Diff mode*. The configured class stays on every change in both modes, so rules for it also apply in *Preview*. Move existing rules for the configured classes to the `+__highlight+` classes to limit them to *Diff mode*.
 * `+<removal class>__hidden+`: marks removed content in *Preview*. Without a rule such as `+display: none+`, *Preview* shows the removed content.
 
 NOTE: The `+__highlight+` and `+__hidden+` classes are only applied in {productname} 8.12 and later.

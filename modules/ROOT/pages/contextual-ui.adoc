@@ -1,0 +1,41 @@
+= Contextual UI
+:navtitle: Contextual UI
+:description: Create context toolbars, context forms, and context menus that appear based on where the user is in the content.
+:keywords: contextual ui, context toolbar, contexttoolbar, context form, contextform, context menu, contextmenu, context
+
+Contextual UI is a kind of popup UI that shows only when it is relevant to where the user is in the content and what they are doing.
+
+- A context toolbar appears next to the selection, the current line, or an element such as a table or image. 
+- A context form is an input field with related buttons, shown in the same places as a context toolbar. 
+- A context menu appears when the user right-clicks in the editable area.
+
+Register each of these in the `+setup+` callback, using the UI registry API `+editor.ui.registry+`.
+
+[cols="1,1"]
+|===
+
+a|
+[.lead]
+xref:contexttoolbar.adoc[Context toolbar]
+
+Register a toolbar that appears for a selection, a node, or the current line. It can hold standard toolbar buttons and buttons that open context forms.
+
+a|
+[.lead]
+xref:contextform.adoc[Context forms]
+
+Register an input field with related buttons, shown where a context toolbar can be shown. Open it from a context toolbar button or with the API.
+
+a|
+[.lead]
+xref:contextmenu.adoc[Context menus]
+
+Set which menu items appear when the user right-clicks, and register context menu sections whose items depend on the selected element.
+
+a|
+[.lead]
+xref:context.adoc[Context]
+
+Use the `+context+` property to enable or disable buttons and menu items based on a condition, such as the editor mode. It applies to all buttons and menu items, not only contextual UI.
+
+|===

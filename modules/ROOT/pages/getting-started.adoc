@@ -1,9 +1,10 @@
 = Getting Started
 :navtitle: Getting started
-:description: New to self-hosting TinyMCE? Start here.
+:description: New to self-hosting {productname}? Start here.
 :title_nav: Getting Started
 :type: folder
 
+include::partial$misc/admon-getting-started-with-tinymce.adoc[]
 
 // 2 Columns, both asciidoc
 [cols=2*a]
@@ -11,15 +12,27 @@
 
 |
 [.lead]
-xref:introduction-to-tinymce.adoc[What is TinyMCE?]
-
-What is {productname} and how do I add it to my project.
-
-|
-[.lead]
 xref:installation.adoc[Installation]
 
 Learn how to install {productname} via {cloudname}, package managers, self-hosted zips for various integration options.
+
+|
+[.lead]
+xref:upgrading.adoc[Upgrading {productname}]
+
+Upgrade to the latest {productname} {productmajorversion} release on {cloudname}, with a package manager, or manually.
+
+|
+[.lead]
+xref:basic-setup.adoc[Basic setup]
+
+Set the selector, plugins, toolbar and menu bar for a first working editor.
+
+|
+[.lead]
+xref:work-with-plugins.adoc[Using plugins]
+
+Add plugins to the editor, with worked examples using the Code and List Styles plugins.
 
 |
 [.lead]
@@ -32,6 +45,5 @@ Give AI coding agents access to the {productname} documentation using the docume
 
 |===
 
-include::partial$misc/admon-getting-started-with-tinymce.adoc[]
 
 include::partial$misc/admon-account-creation-and-social-option.adoc[]

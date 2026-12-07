@@ -171,21 +171,21 @@ The {productname} {release-version} release includes an accompanying release of 
 ==== The preview frame and the display mode control now have accessible names
 // #TINYMCE-15209
 
-Previously, when the **TinyMCE AI** plugin previewed changes from Chat or Quick Actions, the document preview and the control in the review bar that switches between *Diff mode* and *Preview* had no accessible names. Screen readers announced both without a name.
+Previously, when the **TinyMCE AI** plugin previewed changes from Chat, Quick Actions, or Review, the document preview and the control in the review bar that switches between *Diff mode* and *Preview* had no accessible names. Screen readers announced both without a name.
 
 In {productname} {release-version}, the document preview has the accessible name *Document preview*, and the control has the accessible name *Display mode*. Language packs can include translations for both names.
 
 ==== The TinyMCE AI preview toolbar did not mirror in right-to-left languages
 // #TINYMCE-15209
 
-Previously, in right-to-left languages, the review bar that contains the control that switches between *Diff mode* and *Preview* kept its left-to-right layout while the plugin previewed changes from Chat or Quick Actions.
+Previously, in right-to-left languages, the review bar that contains the control that switches between *Diff mode* and *Preview* kept its left-to-right layout while the plugin previewed changes from Chat, Quick Actions, or Review.
 
 In {productname} {release-version}, the review bar uses a mirrored layout in right-to-left languages.
 
 ==== The TinyMCE AI preview did not use the text direction set for the editor
 // #TINYMCE-15065
 
-Previously, the preview of changes from Chat or Quick Actions did not use the text direction set for the editor with the xref:content-localization.adoc#directionality[`+directionality+`] option. Right-to-left content appeared left to right in the preview.
+Previously, the preview of changes from Chat, Quick Actions, or Review did not use the text direction set for the editor with the xref:content-localization.adoc#directionality[`+directionality+`] option. Right-to-left content appeared left to right in the preview.
 
 In {productname} {release-version}, the preview uses the same text direction as the editor content.
 

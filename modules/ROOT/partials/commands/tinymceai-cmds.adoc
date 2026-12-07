@@ -19,14 +19,14 @@ tinymce.activeEditor.execCommand('ToggleSidebar', false, 'tinymceai-chat');
 tinymce.activeEditor.execCommand('ToggleSidebar', false, 'tinymceai-review');
 ----
 
-NOTE: These commands work regardless of xref:tinymceai.adoc#tinymceai_sidebar_type[`tinymceai_sidebar_type`] (`+'static'+` or `+'floating'+`). The `+ToggleSidebar+` event and `+queryCommandValue('ToggleSidebar')+` also behave the same for both sidebar types. In xref:tinymceai.adoc#decoupled-mode[decoupled mode], use the <<tinymceai-toggling-apps-decoupled,`+TinyMCEAIToggleApp+`>> command instead.
+NOTE: These commands work regardless of xref:tinymceai.adoc#tinymceai_sidebar_type[`tinymceai_sidebar_type`] (`+'static'+` or `+'floating'+`). The `+ToggleSidebar+` event and `+queryCommandValue('ToggleSidebar')+` also behave the same for both sidebar types. In xref:tinymceai-decoupled-mode.adoc[decoupled mode], use the <<tinymceai-toggling-apps-decoupled,`+TinyMCEAIToggleApp+`>> command instead.
 
 [[tinymceai-toggling-apps-decoupled]]
 == Toggling AI Chat and AI Review in decoupled mode
 
 include::partial$misc/admon-requires-8.11v.adoc[]
 
-In xref:tinymceai.adoc#decoupled-mode[decoupled mode], the `+TinyMCEAIToggleApp+` command opens or closes AI Chat or AI Review in the element set by xref:tinymceai.adoc#tinymceai_decoupled_container[`+tinymceai_decoupled_container+`]. The plugin registers this command only in decoupled mode. Pass the app identifier as the third argument:
+In xref:tinymceai-decoupled-mode.adoc[decoupled mode], the `+TinyMCEAIToggleApp+` command opens or closes AI Chat or AI Review in the element set by xref:tinymceai.adoc#tinymceai_decoupled_container[`+tinymceai_decoupled_container+`]. The plugin registers this command only in decoupled mode. Pass the app identifier as the third argument:
 
 [cols="1,3",options="header"]
 |===

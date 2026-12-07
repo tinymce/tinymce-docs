@@ -218,7 +218,7 @@ tinymce.init({
 
 include::partial$misc/admon-requires-8.12v.adoc[]
 
-A custom source with `+type: 'context'+` refers to a context stored in the xref:tinymceai-context-library.adoc[Context Library]: a set of prompts and reference files that the {pluginname} service keeps for the environment. When a user selects a context source, nothing is uploaded. The plugin sends a reference to the context with the next message, and the AI service attaches the prompts and files of the context to that message. After the message is sent, the context is locked to the conversation and cannot be removed. The AI service does not store the context with the conversation, so the plugin sends the reference again with every later message.
+A custom source with `+type: 'context'+` refers to a context stored in the xref:tinymceai-context-library.adoc[Context Library]: a set of prompts and reference files that the {pluginname} service keeps for the environment. When a user selects a context source, nothing is uploaded. The plugin sends a reference to the context with the next message, and the AI service attaches the prompts and files of the context to that message. After the message is sent, the context is locked to the conversation and cannot be removed.
 
 To offer contexts, return sources with `+type: 'context'+` from `+tinymceai_chat_fetch_sources+`, and return a context reference such as `+{ type: 'context', id: 'house-style' }+` for each of them from `+tinymceai_chat_fetch_source+`. The token must grant `+ai:contexts:<contextId>+` for each context. See xref:tinymceai-context-library.adoc#use-contexts-in-chat[Use contexts in Chat] for an example, item-level references, and how contexts appear in Chat history.
 

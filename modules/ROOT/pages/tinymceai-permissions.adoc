@@ -63,7 +63,7 @@ Permissions are an array of strings in the `+auth.ai.permissions+` claim of the 
 |Permission |Description
 
 |`ai:admin`
-|Grants full access to all {pluginname} features, models, and capabilities, and passes every permission check in the service. Required by the administration endpoints, such as the xref:tinymceai-usage.adoc[Usage API], the https://tinymceai.api.tiny.cloud/v1/docs#tag/Conversation-Admin[Conversation Admin] operations, which list, get, and delete the conversations of any user, and the https://tinymceai.api.tiny.cloud/v1/docs#tag/Context-Admin[Context Admin API] that manages the xref:tinymceai-context-library.adoc[Context Library].
+|Grants full access to all {pluginname} features, models, and capabilities, and passes every permission check in the service. Required by the administration endpoints, such as the xref:tinymceai-usage.adoc[Usage API], the https://tinymceai.api.tiny.cloud/v1/docs#tag/Conversation-Admin[Conversation Admin] operations which list, get, and delete the conversations of any user, and the https://tinymceai.api.tiny.cloud/v1/docs#tag/Context-Admin[Context Admin API] that manages the xref:tinymceai-context-library.adoc[Context Library].
 |===
 
 [CAUTION]
@@ -255,7 +255,7 @@ For the `+ai:contexts+` permission values, see xref:#context-library-permissions
 [[all-plugin-features]]
 === All `+tinymceai+` plugin features
 
-This set covers Chat with web search, reasoning, and attachments, plus system and custom Quick Actions and reviews, with the Agent model. If a custom Quick Action or custom review uses a specific model, add the permission for that model. If the editor references xref:tinymceai-context-library.adoc[Context Library] contexts, add the xref:#context-library-permissions[Context Library permissions] as well.
+This set covers Chat with web search, reasoning, and attachments, plus system and custom Quick Actions and Reviews, with the Agent model. If a custom Quick Action or custom Review uses a specific model, add the permission for that model. If the editor references xref:tinymceai-context-library.adoc[Context Library] contexts, add the xref:#context-library-permissions[Context Library permissions] as well.
 
 [source,json]
 ----

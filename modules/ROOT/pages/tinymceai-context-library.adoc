@@ -8,7 +8,7 @@
 
 include::partial$misc/admon-requires-8.12v.adoc[]
 
-The Context Library stores named contexts in the {pluginname} service. A context holds two kinds of items:
+The Context Library stores named contexts in the {pluginname} service. A context can hold two kinds of items:
 
 * *Prompts*: instruction text, such as a tone-of-voice rule or an editorial standard.
 * *Files*: reference documents, such as a brand guidelines PDF or a product glossary.
@@ -50,7 +50,7 @@ The `+tinymceai+` plugin references contexts. It does not create, list, or manag
 
 * *{productname}*: 8.12 or later, for the plugin options that reference contexts.
 * *Deployment*: the {cloudname}-hosted AI service, or the xref:tinymceai-on-premises.adoc[on-premises AI service], image version 1.1.0 or later. Contexts are stored for the environment that the token identifies in its `+aud+` claim: the {cloudname} API key, or the on-premises Environment ID.
-* *User tokens*: the token that xref:tinymceai.adoc#tinymceai_token_provider[`+tinymceai_token_provider+`] returns must grant `+ai:contexts:<contextId>+` for each context the editor references. See <<permissions,Permissions>>.
+* *User tokens*: to enable users to use contexts, the token that xref:tinymceai.adoc#tinymceai_token_provider[`+tinymceai_token_provider+`] returns must grant `+ai:contexts:<contextId>+` for each context the editor references. See <<permissions,Permissions>>.
 * *Administration*: creating and managing contexts requires a token that grants `+ai:admin+`, signed and used only on a back end. See <<set-up-contexts,Set up contexts>>.
 
 [[set-up-contexts]]
@@ -156,16 +156,16 @@ tinymce.init({
 });
 ----
 
-When a user selects a context source, it appears in the prompt area at once, with a loading indicator while the plugin gets the context reference from xref:tinymceai.adoc#tinymceai_chat_fetch_source[`+tinymceai_chat_fetch_source+`]. Nothing is uploaded. Until the message is sent, the user can remove the context. After the message is sent, the context is locked to the conversation and cannot be removed, in the same way as an uploaded file. The AI service does not store the context with the conversation, so the plugin sends the reference again with every later message.
+When a user selects a context source, it appears in the prompt area at once, with a loading indicator while the plugin gets the context reference from xref:tinymceai.adoc#tinymceai_chat_fetch_source[`+tinymceai_chat_fetch_source+`]. Nothing is uploaded. Until the message is sent, the user can remove the context. After the message is sent, the context is locked to the conversation and cannot be removed, in the same way as an uploaded file.
 
-When a conversation is reopened from xref:tinymceai-chat.adoc#chat-history[Chat history], each context that was attached in the Chat sidebar appears with the label it had when it was attached. Contexts that the AI service added through <<apply-contexts-automatically,`+autoApply+`>> do not appear. If a context, or a prompt or file that a reference names, has been deleted since, its label still appears, but the next message fails with the error "The attachment couldn't be found. It may have been deleted. Start a new chat to continue."
+When a conversation is reopened from xref:tinymceai-chat.adoc#chat-history[Chat history], each context that was attached in the Chat sidebar appears with the label it had when it was attached. Contexts that the AI service added through <<apply-contexts-automatically,`+autoApply+`>> do not appear. If a context, or a prompt or file that a reference names, has been deleted since, its label still appears, but trying to send a new message in that conversation fails with the error "The attachment couldn't be found. It may have been deleted. Start a new chat to continue."
 
-A whole-context reference and a reference to one item of the same context are separate sources, and each appears as its own item.
+A whole-context reference and a reference to one item of the same context, when configured separately, are separate sources, and each appears as its own item.
 
 [[use-contexts-in-quick-actions-and-reviews]]
-== Use contexts in Quick Actions and reviews
+== Use contexts in Quick Actions and Reviews
 
-Custom Quick Actions of type `+action+` and integrator-defined reviews accept a `+contexts+` property: an array of <<context-references,context references>>. The plugin sends the references with the request, and the service adds the prompts and files of each context to the action or the review. The `+prompt+` property is still required.
+Custom Quick Actions of type `+action+` and integrator-defined Reviews accept a `+contexts+` property: an array of <<context-references,context references>>. The plugin sends the references with the request, and the service adds the prompts and files of each context to the action or the review. The `+prompt+` property is still required.
 
 [source,js]
 ----
@@ -216,7 +216,7 @@ Custom Quick Actions of type `+chat+`, built-in Quick Actions, and built-in revi
 [[context-references]]
 == Context references
 
-A context reference is an object with `+type: 'context'+` and the context `+id+`:
+A context reference is an object with `+type: 'context'+`, the context `+id+`, and an optional `+promptId+` or `+fileId+`:
 
 [cols="2,3",options="header"]
 |===
@@ -232,14 +232,14 @@ A context reference is an object with `+type: 'context'+` and the context `+id+`
 |One file from the context.
 |===
 
-`+promptId+` and `+fileId+` cannot be used together. The context ID is chosen when the context is created. Prompt IDs and file IDs are generated by the service: read them from the responses of the Context Admin API, or list them with https://tinymceai.api.tiny.cloud/v1/docs#tag/Context-Admin/operation/adminListContextPrompts[List the prompts of a context] and https://tinymceai.api.tiny.cloud/v1/docs#tag/Context-Admin/operation/adminListContextFiles[List the files of a context].
+`+promptId+` and `+fileId+` cannot be used together. The context ID is set by the integrator when the context is created. Prompt IDs and file IDs are generated by the service: read them from the responses of the Context Admin API when attaching them to the context, or list them with https://tinymceai.api.tiny.cloud/v1/docs#tag/Context-Admin/operation/adminListContextPrompts[List the prompts of a context] and https://tinymceai.api.tiny.cloud/v1/docs#tag/Context-Admin/operation/adminListContextFiles[List the files of a context].
 
-Each reference is authorized on its own: the token must grant the `+ai:contexts+` permission for every context that a request references. A reference to a context that does not exist, or that belongs to another environment, returns `+404 Not Found+` with the error code `+context-not-found+`.
+Each reference is authorized on its own: the token the user uses must grant the `+ai:contexts+` permission for every context that a request references. A reference to a context that does not exist, or that belongs to another environment, returns `+404 Not Found+` with the error code `+context-not-found+`.
 
 [[apply-contexts-automatically]]
 == Apply contexts automatically
 
-Set `+autoApply+` on a context to add it to every request of the listed features, without a reference in the editor configuration. Set it when creating the context, or with https://tinymceai.api.tiny.cloud/v1/docs#tag/Context-Admin/operation/adminUpdateContext[Update a context]:
+Set `+autoApply+` on a context through the API to add it to every request of the listed features, without a reference in the editor configuration. Set it when creating the context, or with https://tinymceai.api.tiny.cloud/v1/docs#tag/Context-Admin/operation/adminUpdateContext[Update a context]:
 
 [source,json]
 ----
@@ -364,7 +364,7 @@ A request that still references a deleted context fails with the error code `+co
 |The token does not grant `+ai:contexts+` for a referenced context.
 |===
 
-When a Chat message, a Quick Action, or a review fails with one of these errors, the plugin shows an error message to the user. For the full list of error codes, see https://tinymceai.api.tiny.cloud/v1/docs#section/Overview/Error-codes[Error codes] in the API reference.
+When a Chat message, a Quick Action, or a Review fails with one of these errors, the plugin shows an error message to the user. For the full list of error codes, see https://tinymceai.api.tiny.cloud/v1/docs#section/Overview/Error-codes[Error codes] in the API reference.
 
 [[context-library-api]]
 == Context Library API

@@ -6,7 +6,7 @@
 |`+storeDraft+` |None |Stores the editor content as a draft when the editor has finished loading, is not empty, and has unsaved changes. Fires the xref:autosave.adoc#events[`+StoreDraft+`] event. When browser storage cannot hold the draft, such as when it is full, the plugin logs a warning to the browser console and stores nothing.
 |`+restoreDraft+` |None |Replaces the editor content with the stored draft when the editor has finished loading and `+hasDraft+` returns `+true+`. Fires the xref:autosave.adoc#events[`+RestoreDraft+`] event.
 |`+removeDraft+` |`+fire+` (optional `+Boolean+`) |Removes the stored draft. Fires the xref:autosave.adoc#events[`+RemoveDraft+`] event when a draft was stored, unless `+fire+` is `+false+`.
-|`+isEmpty+` |`+html+` (optional `+String+`) |Returns `+true+` when the editor content is empty. When `+html+` is passed, returns whether that HTML is empty instead. The `+html+` argument is available in {productname} 8.12 and later.
+|`+isEmpty+` |`+html+` (optional `+String+`) |Returns `+true+` when the editor content is empty. When `+html+` is passed, returns whether that HTML is empty instead.
 |===
 
 .Examples

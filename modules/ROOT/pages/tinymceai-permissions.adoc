@@ -189,7 +189,7 @@ For the full set of system review names, see the **API review** column of xref:t
 [[context-library-permissions]]
 == Context Library permissions
 
-These permissions control which xref:tinymceai-context-library.adoc[Context Library] contexts a token can use. The service checks them for every context that a request references, in Chat messages, Quick Actions, reviews, and Document Processing requests, and for every context that the service applies automatically.
+These permissions control which xref:tinymceai-context-library.adoc[Context Library] contexts a user can use. The service checks them for every context that a request references, in Chat messages, Quick Actions, reviews, and Document Processing requests, and for every context that the service applies automatically.
 
 [cols="2,3"]
 |===
@@ -205,13 +205,13 @@ These permissions control which xref:tinymceai-context-library.adoc[Context Libr
 |Access to every context with an ID that matches a wildcard pattern. For example, `ai:contexts:team-*` matches every context with an ID that starts with `team-`.
 |===
 
-* A request that references a context the token does not cover fails with `403 Forbidden` and the error code `+missing-permissions+`.
-* An xref:tinymceai-context-library.adoc#apply-contexts-automatically[automatically applied context] reaches only the requests whose token covers it. Requests from other tokens run without the context.
+* If a user's token does not grant the permission for a context that a request references, the request fails with `403 Forbidden` and the error code `+missing-permissions+`.
+* An xref:tinymceai-context-library.adoc#apply-contexts-automatically[automatically applied context] reaches only the users whose token grants its permission. Requests from other users run without the context.
 * `ai:admin` covers every context. Creating, updating, and deleting contexts, prompts, and files requires `ai:admin`, which belongs only in back-end tokens.
 
 [IMPORTANT]
 ====
-Token endpoints written for {productname} 8.11 or earlier do not include `ai:contexts` permissions. Requests from the editor that reference a context fail until the token endpoint adds the `ai:contexts` permission for each context, or `ai:contexts:*`.
+Existing token endpoints do not include `+ai:contexts+` permissions. Until the token endpoint adds the `+ai:contexts+` permission for each context, or `+ai:contexts:*+`, requests from the editor that reference a context fail, and automatically applied contexts are skipped.
 ====
 
 [[document-processing-permissions]]

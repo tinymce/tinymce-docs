@@ -89,7 +89,7 @@ auth: {
 }
 ----
 
-When the editor references contexts from the xref:tinymceai-context-library.adoc[Context Library] ({productname} 8.12 or later), add the `+ai:contexts+` permission for each context. The following example adds the `+house-style+` context. See xref:tinymceai-permissions.adoc#context-library-permissions[Context Library permissions].
+When the editor references contexts from the xref:tinymceai-context-library.adoc[Context Library] ({productname} 8.12 or later), add the `+ai:contexts+` permission for each context, or `+ai:contexts:*+` to grant access to every context. The following example adds the `+house-style+` context. See xref:tinymceai-permissions.adoc#context-library-permissions[Context Library permissions].
 
 .Example
 [source,json]

@@ -287,7 +287,14 @@ Takes a function that returns a Promise resolving to either of the following:
 * An array of source groups.
 * An object with a `+menu+` property, holding the array of source groups, and a `+defaults+` property, holding an array of source identifiers.
 
-Each source group has `+label+`, optional `+icon+`, and `+sources+` array. Each source has `+id+`, `+label+`, and `+type+` (`+'web-resource'+`, `+'file'+`, or `+'context'+`). A source's `+id+` is used to fetch its content through xref:tinymceai.adoc#tinymceai_chat_fetch_source[`tinymceai_chat_fetch_source`].
+Each source group is an object with the following properties:
+
+* `+label+`: The label of the submenu.
+* `+icon+` (optional): The icon of the submenu.
+* `+sources+`: An array of sources. Each source has the following properties:
+** `+id+`: The source identifier, which the plugin passes to xref:tinymceai.adoc#tinymceai_chat_fetch_source[`+tinymceai_chat_fetch_source+`] to fetch the content of the source.
+** `+label+`: The label shown in the menu.
+** `+type+`: `+'web-resource'+`, `+'file'+`, or `+'context'+`.
 
 A source with `+type: 'context'+` refers to a context stored in the xref:tinymceai-context-library.adoc[Context Library]. When a user selects it, `+tinymceai_chat_fetch_source+` returns a reference to the context instead of file content, so nothing is uploaded. The plugin sends the reference with the next message, and the AI service attaches the prompts and files of the context. Context sources require {productname} 8.12 or later. See xref:tinymceai-context-library.adoc#use-contexts-in-chat[Use contexts in Chat].
 

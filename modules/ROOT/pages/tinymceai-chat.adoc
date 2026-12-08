@@ -73,7 +73,7 @@ Users can change the model with the same dropdown. Messages sent after a change 
 
 Model selection for AI chat can be configured using these options:
 
-* xref:tinymceai.adoc#tinymceai_default_model[`+tinymceai_default_model+`]: Sets the default model for new chat sessions. The value is a **model configuration id** (for example `+agent-1+`, `+gpt-5.4+`, or `+claude-4-5-haiku+`) that must be among the models allowed by the JWT and subscription. The xref:tinymceai-models.adoc#supported-models-table[Supported Models] table lists the documented names and ids. For the list the service returns for a given environment, use `GET /v1/models/\{version}` or the in-editor model selector when xref:tinymceai.adoc#tinymceai_allow_model_selection[+tinymceai_allow_model_selection+] is enabled; see xref:tinymceai-models.adoc#checking-compatibility[Checking compatibility].
+* xref:tinymceai.adoc#tinymceai_default_model[`+tinymceai_default_model+`]: Sets the default model for new chat sessions. The value is a **model configuration id** (for example `+agent-1+`, `+gpt-5.4+`, or `+claude-4-5-haiku+`) that must be among the models allowed by the JWT and subscription. The xref:tinymceai-models.adoc#supported-models-table[Supported Models] table lists the documented names and ids. For the list the service returns for a given environment, use `GET /v1/models/\{version}` or the in-editor model selector when xref:tinymceai.adoc#tinymceai_allow_model_selection[`+tinymceai_allow_model_selection+`] is enabled; see xref:tinymceai-models.adoc#checking-compatibility[Checking compatibility].
 * xref:tinymceai.adoc#tinymceai_allow_model_selection[`+tinymceai_allow_model_selection+`]: When `true`, users can pick from models the service exposes in the UI; when `false`, the default model is used without a selector (defaults to `true`).
 
 [source,js]
@@ -121,8 +121,8 @@ Each suggested action is a button that runs an editor command when selected. Com
 
 Welcome chat actions are configured using two options:
 
-* `tinymceai_chat_welcome_message`: Sets the welcome message displayed at the top of the Chat sidebar empty state.
-* `tinymceai_chat_welcome_actions`: Defines the descriptive text and suggested action buttons shown below the welcome message.
+* xref:tinymceai.adoc#tinymceai_chat_welcome_message[`+tinymceai_chat_welcome_message+`]: Sets the welcome message displayed at the top of the Chat sidebar empty state.
+* xref:tinymceai.adoc#tinymceai_chat_welcome_actions[`+tinymceai_chat_welcome_actions+`]: Defines the descriptive text and suggested action buttons shown below the welcome message.
 
 Full schemas, supported item types, and command examples are documented under xref:tinymceai.adoc#tinymceai_chat_welcome_message[tinymceai_chat_welcome_message] and xref:tinymceai.adoc#tinymceai_chat_welcome_actions[tinymceai_chat_welcome_actions].
 
@@ -172,7 +172,7 @@ Ask the AI about specific resources, for instance, _"Describe the attached image
 Integrators can also offer a list of sources for users to choose from, so users do not have to upload the same material each time. There are two kinds of sources:
 
 * *Custom sources*, which the integration loads from its own systems when a user selects one. They suit content that changes often or depends on the user or the session, such as details about the current user or recently opened documents. Custom sources work in Chat only. See <<context-configuration,Custom sources>>.
-* *Context Library contexts*, which an integrator creates once through the AI service API and the {pluginname} service stores. They suit evergreen content that many users share, such as AI instructions, a house style guide, or a product glossary. Contexts also work with custom Quick Actions and integrator-defined Reviews. Keep per-user content in custom sources, not in the Context Library. See <<context-library-sources,Context Library contexts>>.
+* *Context Library contexts*, which an integrator xref:tinymceai-context-library.adoc#set-up-contexts[creates once through the AI service API] and the {pluginname} service stores. They suit evergreen content that many users share, such as AI instructions, a house style guide, or a product glossary. Contexts also work with xref:tinymceai-actions.adoc#custom-actions-context-library[custom Quick Actions] of type `+action+` and xref:tinymceai-review.adoc#review-context-library[integrator-defined Reviews]. Keep per-user content in custom sources, not in the Context Library. See <<context-library-sources,Context Library contexts>>.
 
 For a side-by-side comparison, see xref:tinymceai-context-library.adoc#context-library-and-chat-context-sources[Context Library and other chat context sources].
 

@@ -204,7 +204,7 @@ The example below presents a complete token payload:
 
 Permissions are specified in the `auth.ai.permissions` array within the JWT token and control which AI features, models, and capabilities users can access.
 
-When the editor references contexts from the xref:tinymceai-context-library.adoc[Context Library] ({productname} 8.12 or later), the token must also grant `+ai:contexts:<contextId>+` for each context, or `+ai:contexts:*+`. For example, add `+"ai:contexts:house-style"+` to the permissions in the example payload above to enable access to the context with the ID `+house-style+`. Existing token endpoints do not include these permissions until they are updated. See xref:tinymceai-permissions.adoc#context-library-permissions[Context Library permissions].
+When the editor references contexts from the xref:tinymceai-context-library.adoc[Context Library] ({productname} 8.12 or later), the token must also grant `+ai:contexts:<contextId>+` for each context, or `+ai:contexts:*+`. For example, add `+"ai:contexts:house-style"+` to the permissions in the example payload above to enable access to the context with the ID `+house-style+`. Contexts in custom Quick Actions also require `+ai:actions:custom+`, and contexts in integrator-defined Reviews require `+ai:reviews:custom+`. Existing token endpoints do not include these permissions until they are updated. See xref:tinymceai-permissions.adoc#context-library-permissions[Context Library permissions].
 
 Never include `+ai:admin+` in a token returned to the editor. `+ai:admin+` is for back-end requests only, such as managing the Context Library. See xref:tinymceai-permissions.adoc#admin-permissions[Admin permissions].
 

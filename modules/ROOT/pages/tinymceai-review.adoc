@@ -9,7 +9,7 @@
 
 The Review feature provides AI-powered quality assurance for content by running checks for grammar, style, clarity, tone, and more. Review always analyzes the entire document. For AI shortcuts on a selection or range, see xref:tinymceai-actions.adoc[Quick Actions]. The editor enters read-only Review mode until the review completes or is dismissed. Suggestions appear in the Review sidebar and in the document; each change applies only after acceptance or rejection. The plugin introduces an intuitive interface for reviewing and managing AI-suggested edits directly within the document, ensuring content meets professional standards with minimal manual effort. The API offers the same functionality with flexible integration.
 
-The Review feature is available as a plugin UI and through the Reviews API. This page covers both:
+The Review feature is available as a plugin UI and through the https://tinymceai.api.tiny.cloud/v1/docs#tag/Reviews[Reviews API]. This page covers both:
 
 * Plugin sections describe user-facing features and configuration (xref:tinymceai.adoc#options-review[Review configuration]).
 * API sections cover REST API access (starting at xref:tinymceai-review.adoc#reviews-api[Reviews API]).
@@ -98,7 +98,7 @@ a|
 The Review sidebar includes a **Custom review** category by default. A natural-language prompt can be entered, and an AI model can be selected when xref:tinymceai.adoc#tinymceai_allow_model_selection[`tinymceai_allow_model_selection`] allows it; the review runs from **Run**. The document is analyzed with streaming suggestions like xref:tinymceai-review.adoc#review-sidebar-and-built-in-reviews[built-in reviews]; **Run** remains disabled until the prompt is entered and a model is selected. To hide Custom review, remove `+'ai-reviews-custom'+` from xref:tinymceai.adoc#tinymceai_reviews[`tinymceai_reviews`].
 
 [TIP]
-The backend uses the custom review call (`POST /v1/reviews/custom/calls`) with `content`, `prompt`, and `model` in the request body, and, for an integrator-defined review that sets them, `contexts`. If a review fails, the error message in the Review sidebar offers **Try again**, which re-runs the last review with the same parameters for both system and custom reviews.
+The plugin runs a custom review with https://tinymceai.api.tiny.cloud/v1/docs#tag/Reviews/operation/callCustomReview[Call a custom review] (`+POST /v1/reviews/custom/calls+`), with `content`, `prompt`, and `model` in the request body, and, for an integrator-defined review that sets them, `contexts`. If a review fails, the error message in the Review sidebar offers **Try again**, which re-runs the last review with the same parameters for both system and custom reviews.
 
 [[review-configuration]]
 == Configuration
@@ -110,7 +110,7 @@ Which built-in reviews appear in the Review sidebar can be configured using the 
 
 include::partial$misc/admon-requires-8.12v.adoc[]
 
-An xref:tinymceai.adoc#integrator-defined-reviews[integrator-defined review] can attach contexts from the xref:tinymceai-context-library.adoc[Context Library], such as a house style guide or a terminology list, through its `+contexts+` property. The service adds the prompts and files of each context to the review. The `+prompt+` property is still required.
+An xref:tinymceai.adoc#integrator-defined-reviews[integrator-defined review] can attach contexts from the xref:tinymceai-context-library.adoc[Context Library], such as a house style guide or a terminology list, through its `+contexts+` property. The service adds the prompts and files of each context to the review. The `+prompt+` property is still required. The token needs the `+ai:reviews:custom+` permission and an `+ai:contexts:<contextId>+` permission for each context. See xref:tinymceai-permissions.adoc#context-library-permissions[Context Library permissions].
 
 [source,js]
 ----
@@ -161,7 +161,7 @@ Built-in system reviews including API names, descriptions, and whether each type
 
 For the token scopes that each system review needs, see xref:tinymceai-permissions.adoc#reviews-permissions[Reviews permissions].
 
-The optional `+contexts+` array of a system review request references xref:tinymceai-context-library.adoc[Context Library] contexts. The built-in instructions stay in place, and the service adds the prompts and files of each context to them. Each referenced context requires the `+ai:contexts:<contextId>+` permission.
+The optional `+contexts+` array of a system review request references xref:tinymceai-context-library.adoc[Context Library] contexts. The built-in instructions stay in place, and the service adds the prompts and files of each context to them. Each referenced context requires the `+ai:contexts:<contextId>+` permission. See xref:tinymceai-permissions.adoc#context-library-permissions[Context Library permissions].
 
 For endpoint details, request and response schemas, authentication, and streaming behavior, see https://tinymceai.api.tiny.cloud/v1/docs#tag/Reviews[Reviews API].
 

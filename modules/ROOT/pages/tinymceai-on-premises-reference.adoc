@@ -185,8 +185,8 @@ For PostgreSQL, change `DATABASE_DRIVER` to `'postgres'` and add `-e DATABASE_SC
 |DELETE |`/v1/conversations/\{id}` |JWT |Delete a conversation.
 |POST |`/v1/actions/system/\{actionName}/calls` |JWT |Run a built-in quick action, for example `+fix-grammar+`. Body shape: `{"content":[{"type":"text","content":"..."}]}` with exactly one `+text+` part (no `modelId`). Returns an SSE stream.
 |POST |`/v1/reviews/system/\{reviewName}/calls` |JWT |Run a built-in review, for example `+correctness+`. Returns an SSE stream. For the content format, see the https://tinymceai.api.tiny.cloud/v1/docs#tag/Reviews/operation/callSystemReview[API reference].
-|POST |`/v1/actions/custom/calls` |JWT |Run a custom action with a prompt and a model. Returns an SSE stream.
-|POST |`/v1/reviews/custom/calls` |JWT |Run a custom review with a prompt and a model. Returns an SSE stream.
+|POST |`/v1/actions/custom/calls` |JWT |Run a custom action with a model and a prompt, context references, or both. Returns an SSE stream. See https://tinymceai.api.tiny.cloud/v1/docs#tag/Actions/operation/callCustomAction[Call a custom AI action] in the API reference.
+|POST |`/v1/reviews/custom/calls` |JWT |Run a custom review with a model and a prompt, context references, or both. Returns an SSE stream. See https://tinymceai.api.tiny.cloud/v1/docs#tag/Reviews/operation/callCustomReview[Call a custom review] in the API reference.
 |POST |`/v1/documents/process` |JWT |Apply a prompt to an HTML document, or to several documents in image version 1.1.0 and later. See xref:tinymceai-document-processing.adoc[Document Processing].
 |POST |`/v1/documents/process/stream` |JWT |Streaming variant of `/v1/documents/process`. Returns an SSE stream. Image version 1.1.0 and later. See xref:tinymceai-document-processing.adoc#streaming[Streaming].
 |GET |`/v1/mcp/oauth/status` |JWT |Connection status for all OAuth-enabled MCP servers. See xref:tinymceai-on-premises-mcp.adoc#mcp-oauth-endpoints[OAuth REST endpoints].
@@ -194,6 +194,8 @@ For PostgreSQL, change `DATABASE_DRIVER` to `'postgres'` and add `-e DATABASE_SC
 |POST |`/v1/mcp/oauth/\{serverName}/complete` |JWT |Complete the OAuth flow with the authorization code.
 |DELETE |`/v1/mcp/oauth/\{serverName}` |JWT |Revoke the OAuth connection for the calling user.
 |GET, POST, PUT, DELETE |`/v1/admin/mcp-servers` and `/v1/admin/mcp-servers/\{mcpServerName}` |JWT with `ai:admin` |List, register, read, update, and remove the MCP servers of the environment in the token. Image version 1.2.0 and later. See xref:tinymceai-on-premises-mcp.adoc#mcp-admin-api[MCP server admin API], and for each operation, see https://tinymceai.api.tiny.cloud/v1/docs#tag/MCP-Server-Admin[MCP Server Admin] in the API reference.
+|GET |`/v1/contexts` and `/v1/contexts/\{contextId}` |JWT with `ai:contexts:<contextId>` |List and read the contexts that the token can use. Image version 1.1.0 and later. See https://tinymceai.api.tiny.cloud/v1/docs#tag/Context[Context] in the API reference.
+|GET, POST, PATCH, DELETE |`/v1/admin/contexts` and the paths under it |JWT with `ai:admin` |Create, read, update, and delete the contexts, prompts, and files of the environment in the token. Image version 1.1.0 and later. See xref:tinymceai-context-library.adoc#set-up-contexts[Set up contexts], and for each operation, see https://tinymceai.api.tiny.cloud/v1/docs#tag/Context-Admin[Context Admin] in the API reference.
 |===
 
 NOTE: The OAuth endpoints work only for MCP servers that have an `oauth` block configured. For a server without one, the authorization request returns HTTP `422`. See xref:tinymceai-on-premises-mcp.adoc#mcp-oauth[OAuth 2.0 authentication], and for each operation, see https://tinymceai.api.tiny.cloud/v1/docs#tag/MCP-OAuth[MCP OAuth] in the API reference.
@@ -267,6 +269,7 @@ Every error response carries a `+traceId+`. See xref:tinymceai-on-premises-troub
 |`environment-not-found` |AI runtime |Same as `Environment not found`. The editor displays this error as `Invalid API key provided in JWT token (aud) claim`. |Recreate through Panel UI
 |`conversation in use` |Conversation runtime |Stream-abort left stale state |Start a new conversation
 |`conversation-not-found` (HTTP 404) |Conversation runtime |The conversation does not exist |Start a new conversation
+|`context-not-found` |Context Library |A request references a context that does not exist, or that belongs to another environment |Check the context ID and the Environment ID in the `aud` claim. See xref:tinymceai-context-library.adoc#error-codes[Context Library error codes]
 |`NoValidApiKeysFoundError` (HTTP 500) |Bedrock / Vertex adapter |No credentials that the service can use |See xref:tinymceai-on-premises-providers.adoc#aws-bedrock[AWS Bedrock] or xref:tinymceai-on-premises-providers.adoc#google-vertex-ai[Google Vertex AI]
 |`AccessDeniedException` |Bedrock |Missing model access or IAM permissions |Enable Bedrock model access; attach the IAM policy from xref:tinymceai-on-premises-providers.adoc[LLM providers]
 |`INVALID_PAYMENT_INSTRUMENT` |Bedrock |Anthropic on Bedrock without Marketplace subscription |Subscribe through AWS Marketplace
@@ -279,7 +282,7 @@ Every error response carries a `+traceId+`. See xref:tinymceai-on-premises-troub
 |`Wrong license key.` |AI service startup |Truncated or whitespace-padded license key |Re-paste as a single line
 |License error with a reason |License check |In image version 1.2.0 and later, a license error in an API response states its reason |Act on the stated reason, or contact Tiny support with it
 |`content-rejected` (HTTP 422) |Guardrails |A guardrail classified the content as an attack, such as prompt injection, or the content matched a blocklist phrase |Review the content, or adjust the guardrail configuration. See xref:tinymceai-on-premises-guardrails.adoc[Guardrails]
-|`unsafe-content-detected` (HTTP 422) |Content moderation |The moderation provider flagged the prompt, an image uploaded to a conversation, or a file uploaded to the context library. `data.flaggedCategories` lists the categories |Change the content, or adjust the moderation configuration. See xref:tinymceai-on-premises-moderation.adoc[Content moderation]
+|`unsafe-content-detected` (HTTP 422) |Content moderation |The moderation provider flagged the prompt, an image uploaded to a conversation, or a file uploaded to the xref:tinymceai-context-library.adoc[Context Library]. `data.flaggedCategories` lists the categories |Change the content, or adjust the moderation configuration. See xref:tinymceai-on-premises-moderation.adoc[Content moderation]
 |`hook-failed` (HTTP 502) |Hooks (image version 1.3.0 and later) |The configured hook endpoint did not complete successfully |Check the hook endpoint logs using the `requestId` value. See xref:tinymceai-on-premises-hooks.adoc[Hooks]
 |`hook-timeout` (HTTP 504) |Hooks (image version 1.3.0 and later) |The configured hook endpoint did not respond in time |Check the hook endpoint availability and the hook timeout settings. See xref:tinymceai-on-premises-hooks.adoc[Hooks]
 |===

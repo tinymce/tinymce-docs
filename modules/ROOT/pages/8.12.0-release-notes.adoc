@@ -100,7 +100,14 @@ For information on the **Suggested Edits** plugin, see: xref:suggestededits.adoc
 
 The {productname} {release-version} release includes an accompanying release of the **TinyMCE AI** premium plugin.
 
-**TinyMCE AI** includes the following improvement, fix and additions.
+**TinyMCE AI** includes the following improvement, fixes and additions.
+
+==== AI Chat and AI Review in decoupled mode were laid out left-to-right when the editor used a right-to-left language
+// #TINYMCE-15162
+
+Previously, with the xref:ui-localization.adoc#language[`+language+`] option set to a right-to-left language, such as Arabic, AI Chat and AI Review in xref:tinymceai.adoc#decoupled-mode[decoupled mode] were laid out left-to-right. The text was translated, but the elements and text were aligned as for a left-to-right language, such as English. The layout of both apps was incorrect for users of right-to-left languages.
+
+In {productname} {release-version}, AI Chat and AI Review in decoupled mode follow the direction of the editor language. With a right-to-left language, both apps are laid out right-to-left, with the close button on the left and the text aligned to the right.
 
 ==== The AI assistant now takes enabled features into account
 // #TINYMCE-14989

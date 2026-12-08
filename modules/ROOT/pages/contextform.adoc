@@ -17,7 +17,7 @@ A context form is registered by calling the `+addContextForm+` API in the regist
 
 === Launch
 
-The button strings for launching a context form is `+form:${name}+` where name is the registered name of the context form (e.g. form:link).
+The button identifier for launching a context form is `+form:${name}+`, where `+name+` is the identifier of the context form (for example, `+form:link+`).
 
 NOTE: These buttons will only be present if the `+launch+` setting of the context form is specified.
 
@@ -31,7 +31,7 @@ The Launch specification. This relates to what the button that launches this for
 
 ==== Launching context forms from a context toolbar
 
-If a registered context form has a `+launch+` setting, then it can be launched from a context toolbar. The name of item will be `+form:${name}+` (e.g. 'form:link'). When the user presses this button, the toolbar will change into the specified context form. If you the user presses `+Esc+` in a context form that was launched through a context toolbar, they will be returned to the original context toolbar.
+If a registered context form has a `+launch+` setting, then it can be launched from a context toolbar. The identifier of the item is `+form:${name}+` (for example, `+form:link+`). When the user presses this button, the toolbar will change into the specified context form. If the user presses `+Esc+` in a context form that was launched through a context toolbar, they will be returned to the original context toolbar.
 
 ==== Launching a context form programmatically
 
@@ -54,16 +54,16 @@ This relates to the form itself. The form specifications are:
 |`+commands+` |This is a list of the items to show in the context form. They can be either `+contextformbutton+` or `+contextformtogglebutton+`.
 |`+onSetup+`
 a|
-`+(ContextFormApi) => (ContextFormApi) => void+` 
+`+(ContextFormApi) => (ContextFormApi) => void+`
 
-Optional default: `+() => () => {}+` - Function that's  executed when the form is rendered. Once rendered, it returns a function that is executed when the context form is closed.
+Optional default: `+() => () => {}+` - Function that is executed when the form is rendered. Once rendered, it returns a function that is executed when the context form is closed.
 |===
 
 include::partial$context/positioning.adoc[leveloffset=+1]
 
 == Context form buttons
 
-Unlike normal context toolbar buttons, Context form buttons are not registered beforehand. Instead, you need to define each button completely in the `+commands+` section.
+Unlike normal context toolbar buttons, Context form buttons are not registered beforehand. Instead, define each button completely in the `+commands+` section.
 
 === Context form button
 
@@ -78,11 +78,12 @@ The definition of a context form button is very similar to the definition of a n
 |onAction |`+(formApi, togglebuttonApi) => void+` |Required |This decides what happens when the user clicks the button.
 |active |boolean |Optional |default: `false`
 |enabled |boolean |Optional |default: `true` - Represents button state. Is toggled by the button's API
+|context |string |Optional |default: `mode:design` - The context property dynamically enables or disables the button based on the editor's current state. For details, see: xref:context.adoc[Context].
 |tooltip |string |Optional |Text for button tooltip.
-|text |string |Optional |Text to display if no icon is found.
+|text |string |Optional |Text to display on the button. When `+icon+` is also set, the button shows both.
 |icon |string |Optional |
 include::partial$misc/admon-predefined-icons-only.adoc[]
-|onSetup |`+(togglebuttonApi) => (togglebuttonApi) => void+` |Optional |default: `+() => () => {}+` - Function that's invoked when the button is rendered.
+|onSetup |`+(togglebuttonApi) => (togglebuttonApi) => void+` |Optional |default: `+() => () => {}+` - Function that is invoked when the button is rendered.
 |===
 
 Where the `+buttonApi+` is the same as a regular toolbar button and `+FormApi+` has `+(getValue: () => string, hide: () => void)+`
@@ -100,11 +101,12 @@ The context form toggle button is very similar to the a normal toolbar toggle bu
 |onAction |`+(formApi, togglebuttonApi) => void+` |Required |This decides what happens when the user clicks the button.
 |active |boolean |Optional |default: `false`
 |enabled |boolean |Optional |default: `true` - Represents button state. Is toggled by the button's API
+|context |string |Optional |default: `mode:design` - The context property dynamically enables or disables the button based on the editor's current state. For details, see: xref:context.adoc[Context].
 |tooltip |string |Optional |Text for button tooltip.
-|text |string |Optional |Text to display if no icon is found.
+|text |string |Optional |Text to display on the button. When `+icon+` is also set, the button shows both.
 |icon |string |Optional |
 include::partial$misc/admon-predefined-icons-only.adoc[]
-|onSetup |`+(togglebuttonApi) => (togglebuttonApi) => void+` |Optional |default: `+() => () => {}+` - Function that's invoked when the button is rendered.
+|onSetup |`+(togglebuttonApi) => (togglebuttonApi) => void+` |Optional |default: `+() => () => {}+` - Function that is invoked when the button is rendered.
 |===
 
 Where the `+toggleButtonApi+` is the same as a regular toolbar toggle button.
@@ -117,7 +119,7 @@ Both `+contextformbutton+` and `+contextformtogglebutton+` are passed `+formApi+
 |===
 |Functions |Description
 |`+hide+` |This will hide the form. By default, no button hides the form. It is the responsibility of the developer to hide the form in the `+onAction+` handler of buttons that require that the context form close after the action.
-|`+back+` |This will restore the previous toolbar. This is useful when you want to go back to the previous toolbar when you press back in the toolbar.
+|`+back+` |This will restore the previous toolbar. This is useful for a button that returns the user to the previous toolbar.
 |`+getValue+` |This will retrieve the value current typed in the input field.
 |===
 

@@ -10,7 +10,7 @@ A split button contains a basic button and a menu button, wrapped up into one to
 [cols="1,2,1,1,3",options="header"]
 |===
 |Name |Value |Target component |Requirement |Description
-|text |string |Primary button |optional |Text displayed if no icon is found.
+|text |string |Primary button |optional |Text to display on the button. When `+icon+` is also set, the button shows both.
 |icon |string |Primary button |optional |
 include::partial$misc/admon-predefined-icons-only.adoc[]
 |tooltip |string |Primary button |optional |Text displayed when hovering over the main button.

@@ -544,6 +544,7 @@ A *dropzone* is a composite component that catches drag and drops items or lets 
 |buttonLabel |string |optional |default: `+'Browse for an image'+` - Text label for the browse button.
 |allowedFileTypes |string |optional |default: `+'image/*'+` - MIME type pattern that specifies allowed file types (for example, `+'image/*'+`, `+'application/pdf'+`).
 |allowedFileExtensions |array |optional |default: xref:file-image-upload.adoc#images_file_types[`+images_file_types+`] - Array of allowed file extensions, without the dot (for example, `+['jpg', 'png', 'pdf']+`).
+|onInvalidFiles |function |optional |Runs when none of the files that the user drops or chooses is allowed, for example to show a message. The function must return a Promise, otherwise {productname} throws an error. When the Promise settles, focus returns to the dropzone.
 |context |string |optional |Context condition for when the dropzone is active (for example, `+'mode:design'+`). Only effective when `+enabled+` is `+true+`.
 |===
 

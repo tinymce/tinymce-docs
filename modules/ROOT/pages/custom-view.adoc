@@ -30,7 +30,7 @@ This is the syntax for the `addView` function: `+editor.ui.registry.addView(name
 |===
 | Property | Type | Description
 
-| `+buttons+` | `+Array+` | The `+buttons+` property specifies an array of buttons to be displayed in the top right corner of the view.
+| `+buttons+` | `+Array+` | The `+buttons+` property specifies an array of buttons to be displayed in the top right corner of the view. Each button can have a `+context+` property, which dynamically enables or disables the button based on the editor's current state. The default is `mode:design`. A group of buttons has no `+context+` of its own: set it on each button in the group. For details, see: xref:context.adoc[Context].
 
 | `+onShow+` | `+Function+` | The `+onShow+` property specifies a function to be called when the view is displayed. It receives an API object.
 

@@ -3,7 +3,7 @@
 :description: Customize {productname} with skins, icon packs, custom plugins, custom UI, and keyboard shortcuts, and look up the available commands, events, and icons.
 :keywords: customize, skin, icon pack, custom plugins, custom ui, keyboard shortcuts, commands, events, icons
 
-Extend {productname} with your own styles, plugins, UI components, and keyboard shortcuts. Use the reference pages to look up the commands, events, and icons that your code can use.
+Extend {productname} with custom styles, plugins, UI components, and keyboard shortcuts. Use the reference pages to look up the commands, events, and icons available to custom code.
 
 [[build-your-own]]
 == Build your own
@@ -55,13 +55,13 @@ a|
 [.lead]
 xref:editor-command-identifiers.adoc[Available commands]
 
-The editor commands that you can run with `+editor.execCommand()+`.
+The editor commands to run with `+editor.execCommand()+`.
 
 a|
 [.lead]
 xref:events.adoc[Available events]
 
-The editor and plugin events that you can listen for with `+editor.on()+`.
+The editor and plugin events to listen for with `+editor.on()+`.
 
 a|
 [.lead]

@@ -12,7 +12,7 @@
 
 * *Roles*: menu items have the role `+menuitem+`. Menu items that can be on or off have the role `+menuitemcheckbox+`. Dialogs have the role `+dialog+` and `+aria-modal="true"+`.
 * *States*: toolbar buttons that can be on or off, such as toggle toolbar buttons, use `+aria-pressed+`. Menu items that can be on or off use `+aria-checked+`. Disabled components get the `+disabled+` attribute or `+aria-disabled="true"+`.
-* *Names*: each component's accessible name comes from an option you set.
+* *Names*: each component's accessible name comes from one of the component's options, shown in the following table.
 
 [cols="1,2"]
 |===
@@ -37,7 +37,7 @@
 |The dialog's `+title+`.
 |===
 
-Parts of the UI that you cannot configure, such as the close button of a dialog or notification, have their own translated names.
+Parts of the UI that are not configurable, such as the close button of a dialog or notification, have built-in translated names.
 
 [[keyboard-navigation]]
 == Keyboard navigation
@@ -68,14 +68,14 @@ For more information about keyboard navigation in {productname}, see xref:tinymc
 
 Custom components use the same CSS classes as the editor's own UI. For example, all toolbar buttons have the class `+tox-tbtn+`. So the editor's skin styles custom components in the same way as built-in ones.
 
-To change how the editor's UI looks, including custom components, use a different skin or create your own. See xref:customize-ui.adoc#skins[Skins] and xref:creating-a-skin.adoc[Create a skin].
+To change how the editor's UI looks, including custom components, use a different skin or create a custom skin. See xref:customize-ui.adoc#skins[Skins] and xref:creating-a-skin.adoc[Create a skin].
 
-[[what-you-still-need-to-do]]
-== What you still need to do
+[[what-integrators-need-to-do]]
+== What integrators need to do
 
-{productname} handles the parts above, but some things depend on the options you set and the content you add:
+{productname} handles the parts above. Some things depend on the options and content that the integrator adds:
 
 * Set a `+tooltip+` on toolbar buttons that only show an icon. {productname} does not set an accessible name for an icon-only button without a tooltip.
 * Write clear `+text+`, `+tooltip+`, and `+label+` values, and add translations for them. See xref:ui-concepts-text.adoc[Text, tooltips, and translation].
 * Register keyboard shortcuts with xref:apis/tinymce.editor.adoc#addShortcut[`+editor.addShortcut()+`]. The `+shortcut+` option only shows a shortcut label. See xref:shortcuts.adoc[Custom keyboard shortcuts].
-* Make any HTML that you provide accessible. {productname} shows it as you wrote it. For example, this includes the content of an xref:dialog-components.adoc#htmlpanel[`+htmlpanel+`] dialog component and the page loaded in a xref:urldialog.adoc[URL dialog].
+* Make any custom HTML accessible. {productname} shows it as written. For example, this includes the content of an xref:dialog-components.adoc#htmlpanel[`+htmlpanel+`] dialog component and the page loaded in a xref:urldialog.adoc[URL dialog].

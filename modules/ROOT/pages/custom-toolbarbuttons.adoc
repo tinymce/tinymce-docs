@@ -3,7 +3,7 @@
 :description: Create custom toolbar buttons in {productname}: basic, toggle, menu, split, and group buttons, registered with editor.ui.registry.
 :keywords: toolbar, toolbarbuttons, buttons, toolbarbuttonsapi, custom button, addButton, editor.ui.registry, setup callback, onAction
 
-Toolbar buttons are used in the {productname} toolbar and context toolbars. Use custom toolbar buttons to add shortcuts for custom behaviors required by your application or to simplify a series of actions users do repeatedly.
+Toolbar buttons are used in the {productname} toolbar and context toolbars. Use custom toolbar buttons to add shortcuts for custom behaviors that an application requires, or to simplify a series of actions users do repeatedly.
 
 Register a custom toolbar button with the UI registry API, `+editor.ui.registry+`, in the `+setup+` callback option or a custom plugin. See xref:ui-concepts-registering.adoc[Registering components].
 

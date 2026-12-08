@@ -3,7 +3,7 @@
 :description: Create custom menu items in {productname}: basic, nested, and toggle menu items, registered with editor.ui.registry.
 :keywords: menu, menuitem, menuitems
 
-Menu items are used in {productname} menubar menus and the context menu. Use custom menu items to support custom behaviors required by your application or to simplify a series of actions users do repeatedly.
+Menu items are used in {productname} menubar menus and the context menu. Use custom menu items to support custom behaviors that an application requires, or to simplify a series of actions users do repeatedly.
 
 Register a custom menu item with the UI registry API, `+editor.ui.registry+`, in the `+setup+` callback option or a custom plugin. See xref:ui-concepts-registering.adoc[Registering components].
 

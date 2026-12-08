@@ -1,0 +1,77 @@
+= Customize
+:navtitle: Customize
+:description: Customize {productname} with skins, icon packs, custom plugins, custom UI, and keyboard shortcuts, and look up the available commands, events, and icons.
+:keywords: customize, skin, icon pack, custom plugins, custom ui, keyboard shortcuts, commands, events, icons
+
+// Intro and cards written with AI assistance (Claude). Review before merging.
+
+Extend {productname} with your own styles, plugins, UI components, and keyboard shortcuts. Use the reference pages to look up the commands, events, and icons that your code can use.
+
+[[build-your-own]]
+== Build your own
+
+[cols="1,1"]
+|===
+
+a|
+[.lead]
+xref:creating-a-plugin.adoc[Create a custom plugin]
+
+Package custom functionality, such as toolbar buttons and commands, as a {productname} plugin.
+
+a|
+[.lead]
+xref:ui-components.adoc[Create custom UI]
+
+Add toolbar buttons, menu items, dialogs, contextual UI, and other UI components.
+
+a|
+[.lead]
+xref:creating-a-skin.adoc[Create a skin]
+
+Change how the editor UI looks by creating a custom skin.
+
+a|
+[.lead]
+xref:creating-an-icon-pack.adoc[Create an icon pack]
+
+Replace the editor's icons with a custom icon pack.
+
+a|
+[.lead]
+xref:shortcuts.adoc[Create custom keyboard shortcuts]
+
+Add keyboard shortcuts with `+editor.addShortcut()+` or `+tinymce.Shortcuts.add()+`.
+
+a|
+
+|===
+
+[[building-blocks]]
+== Building blocks
+
+[cols="1,1"]
+|===
+
+a|
+[.lead]
+xref:editor-command-identifiers.adoc[Available commands]
+
+The editor commands that you can run with `+editor.execCommand()+`.
+
+a|
+[.lead]
+xref:events.adoc[Available events]
+
+The editor and plugin events that you can listen for with `+editor.on()+`.
+
+a|
+[.lead]
+xref:editor-icon-identifiers.adoc[Available icons]
+
+The icon identifiers in the default icon pack, for a component's `+icon+` option.
+
+a|
+// Empty cell to even out the two-column grid.
+
+|===

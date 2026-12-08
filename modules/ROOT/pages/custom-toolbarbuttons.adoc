@@ -3,94 +3,68 @@
 :description: Create custom toolbar buttons in {productname}: basic, toggle, menu, split, and group buttons, registered with editor.ui.registry.
 :keywords: toolbar, toolbarbuttons, buttons, toolbarbuttonsapi, custom button, addButton, editor.ui.registry, setup callback, onAction
 
-Toolbar buttons are used in the {productname} toolbar and context toolbars. Register a custom toolbar button with the UI registry API, `+editor.ui.registry+`, in the `+setup+` callback option or a custom plugin. See xref:ui-concepts-registering.adoc[Registering components].
+Toolbar buttons are used in the {productname} toolbar and context toolbars. Use custom toolbar buttons to add shortcuts for custom behaviours required by your application or to simplify a series of actions users do repeatedly.
 
-Then add it to the editor by:
+Register a custom toolbar button with the UI registry API, `+editor.ui.registry+`, in the `+setup+` callback option or a custom plugin. See xref:ui-concepts-registering.adoc[Registering components].
 
-* Including its identifier in the `+toolbar+` option.
-* Adding it to a custom context toolbar((link)) or one of the ready-made context toolbars in the xref:quickbars.adoc[Quick Toolbars] plugin.
+Then add it to the editor by including its identifier in the `+toolbar+` option, adding it to a custom xref:contexttoolbar.adoc[context toolbar], or adding it to one of the ready-made context toolbars in the xref:quickbars.adoc[Quick Toolbars] plugin.
 
-Use custom toolbar buttons to: 
+== Interactive example
 
-* Create a button for custom behavior required for your application.
-* Create a shortcut for an action or a series of actions that the user repeatedly does.
+This example creates a basic, toggle, split, and menu toolbar button that insert and format dates, and a context toolbar with two more buttons for an existing date. Follow the instructions in the editor to try each one.
 
+liveDemo::toolbar-button[height="500"]
+
+[[types-of-toolbar-buttons]]
 == Types of toolbar buttons
 
-[cols="1,1"]
-|===
+Each type of toolbar button has its own registry method and instance API. For how instance APIs work, see xref:ui-concepts-setup-and-api.adoc#instance-api[Instance API].
 
-a|
-[.lead]
-xref:custom-basic-toolbar-button.adoc[Basic toolbar button]
+[[basic-toolbar-button]]
+=== Basic toolbar button
 
 A button that runs a function when clicked.
 
-a|
-[.lead]
-xref:custom-toggle-toolbar-button.adoc[Toggle toolbar button]
+* Registry method: xref:apis/tinymce.editor.ui.registry.adoc#addButton[`+editor.ui.registry.addButton(identifier, configuration)+`]
+* Instance API: `+isEnabled+`, `+setEnabled+`, `+setText+`, `+setIcon+`
+* Details: xref:custom-basic-toolbar-button.adoc[Basic toolbar button]
 
-A button with an on and off state, which changes its look. Such as the *Bold* button, which is highlighted when the cursor is in bold text.
+[[toggle-toolbar-button]]
+=== Toggle toolbar button
 
-a|
-[.lead]
-xref:custom-menu-toolbar-button.adoc[Menu toolbar button]
+A button with an on and off state, which is highlighted when on. For example the *Bold* button, which is highlighted when the cursor is in bold text.
+
+* Registry method: xref:apis/tinymce.editor.ui.registry.adoc#addToggleButton[`+editor.ui.registry.addToggleButton(identifier, configuration)+`]
+* Instance API: `+isEnabled+`, `+setEnabled+`, `+setText+`, `+setIcon+`, `+isActive+`, `+setActive+`
+* Details: xref:custom-toggle-toolbar-button.adoc[Toggle toolbar button]
+
+[[menu-toolbar-button]]
+=== Menu toolbar button
 
 A button that opens a menu, which can contain submenus. Use it to group related actions and save toolbar space.
 
-a|
-[.lead]
-xref:custom-split-toolbar-button.adoc[Split toolbar button]
+* Registry method: xref:apis/tinymce.editor.ui.registry.adoc#addMenuButton[`+editor.ui.registry.addMenuButton(identifier, configuration)+`]
+* Instance API: `+isEnabled+`, `+setEnabled+`, `+setText+`, `+setIcon+`, `+isActive+`, `+setActive+`, `+setTooltip+`
+* Details: xref:custom-menu-toolbar-button.adoc[Menu toolbar button]
+
+[[split-toolbar-button]]
+=== Split toolbar button
 
 A button with two parts: a basic button, and a menu section that opens a dropdown list. Each part can run a different action.
 
-a|
-[.lead]
-xref:custom-group-toolbar-button.adoc[Group toolbar button]
+* Registry method: xref:apis/tinymce.editor.ui.registry.adoc#addSplitButton[`+editor.ui.registry.addSplitButton(identifier, configuration)+`]
+* Instance API: `+isEnabled+`, `+setEnabled+`, `+setText+`, `+setIcon+`, `+isActive+`, `+setActive+`, `+setTooltip+`, `+setIconFill+`
+* Details: xref:custom-split-toolbar-button.adoc[Split toolbar button]
+
+[[group-toolbar-button]]
+=== Group toolbar button
 
 A button that opens a pop-up of other toolbar buttons. Only works when `+toolbar_mode+` is set to `+floating+`.
 
-a|
-// Empty cell to even out the two-column grid.
+* Registry method: xref:apis/tinymce.editor.ui.registry.adoc#addGroupToolbarButton[`+editor.ui.registry.addGroupToolbarButton(identifier, configuration)+`]
+* Instance API: `+isEnabled+`, `+setEnabled+`, `+setText+`, `+setIcon+`
+* Details: xref:custom-group-toolbar-button.adoc[Group toolbar button]
 
-|===
-
-[[comparing-toolbar-button-types]]
-== Comparing toolbar button types
-
-Each type of toolbar button has a different instance API. Use this table to choose a type. For what each method does, see the page for each type. For how instance APIs work, see xref:ui-concepts-setup-and-api.adoc#instance-api[Instance API].
-
-[cols="2,1,1,1,1,1"]
-|===
-|Type |`+isEnabled+`, `+setEnabled+` |`+setText+`, `+setIcon+` |`+isActive+`, `+setActive+` |`+setTooltip+` |`+setIconFill+`
-
-|xref:custom-basic-toolbar-button.adoc[Basic] |Yes |Yes |No |No |No
-|xref:custom-toggle-toolbar-button.adoc[Toggle] |Yes |Yes |Yes |No |No
-|xref:custom-menu-toolbar-button.adoc[Menu] |Yes |Yes |Yes |Yes |No
-|xref:custom-split-toolbar-button.adoc[Split] |Yes |Yes |Yes |Yes |Yes
-|xref:custom-group-toolbar-button.adoc[Group] |Yes |Yes |No |No |No
-|===
-
-
-[[how-to-create-custom-toolbar-buttons]]
-== How to create custom toolbar buttons
-
-The methods for adding custom toolbar buttons are in the UI Registry part of the editor API `+editor.ui.registry+`. The API has five methods for adding toolbar buttons, one for each type of toolbar button:
-
-* `+editor.ui.registry.addButton+`(identifier, configuration)
-* `+editor.ui.registry.addToggleButton+`(identifier, configuration)
-* `+editor.ui.registry.addSplitButton+`(identifier, configuration)
-* `+editor.ui.registry.addMenuButton+`(identifier, configuration)
-* `+editor.ui.registry.addGroupToolbarButton+`(identifier, configuration)
-
-The two arguments these methods take are:
-
-* `+identifier+` - a unique name for the button
-* `+configuration+` - an object containing your configuration for that button.
-
-NOTE: Some configuration options are common to all types of toolbar buttons, but some toolbar button types also have custom configuration options. Review the relevant documentation for each type of button for more information.
-
-To create a custom toolbar button, define and register the button within the `+setup+` callback of the {productname} configuration. This callback is invoked automatically for every initialized editor instance. UI components must be defined within the `+setup+` callback because the callback receives a reference to the editor instance as its argument, which is used to access the UI registry API. Once registered, the button can be added to the editor by adding the identifier string it was registered with to the `+toolbar+` configuration option.
 
 == Example of adding a basic button that triggers an alert when clicked
 
@@ -108,8 +82,3 @@ tinymce.init({
 });
 ----
 
-== Toolbar Buttons Example
-
-The following example creates different types of toolbar buttons.
-
-liveDemo::toolbar-button[height="400"]

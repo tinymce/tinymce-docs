@@ -8,12 +8,12 @@
 
 The body of a dialog must be either a `+panel+` (a single panel) or a `+tabpanel+` (a collection of panels). Each panel can contain panel components, which are either xref:layout-components[layout components] or xref:basic-components[basic components] such as inputs, buttons and text.
 
-Dynamically changing a panel's components is done using the redial API((link)).
+Dynamically changing a panel's components is done using the xref:dialog-apis.adoc#redial[redial API].
 
 [[panel]]
 === panel
 
-A panel is a container for xref:panel-components[interactive panel components]. A panel type dialog only has one panel.
+A panel is a container for xref:layout-components[layout components] and xref:basic-components[basic components]. A panel type dialog only has one panel.
 
 [source,js]
 ----
@@ -26,7 +26,7 @@ body: {
 [[tabpanel]]
 === tabpanel
 
-A *tabpanel* dialog contains multiple panels, and a tab navigation menu on the left-hand side of the dialog to allow for switching between panels. Each panel can contain different xref:panel-components[panel components], allowing for complex dialogs.
+A *tabpanel* dialog contains multiple panels, and a tab navigation menu on the left-hand side of the dialog to allow for switching between panels. Each panel can contain different xref:layout-components[layout] and xref:basic-components[basic components], allowing for complex dialogs.
 
 Each tab panel is defined using the following configuration options:
 
@@ -35,7 +35,7 @@ Each tab panel is defined using the following configuration options:
 |Name |Type |Requirement |Description
 |name |string |optional |A identifier for the tab. If not specified, the tab will be assigned a randomly generated name.
 |title |string |required |The title of the tab for the navigation menu.
-|items |array |required |An array of xref:panel-components[panel components] to display inside the panel.
+|items |array |required |An array of xref:layout-components[layout] and xref:basic-components[basic components] to display inside the panel.
 |===
 
 
@@ -151,7 +151,7 @@ A *collection* creates a panel containing a collection of small buttons in the d
 }
 ----
 
-To populate the collection with collection items, specify an array of items in the dialog's xref:dialog-apis.adoc#dialog-data-and-state[`+initialData+`] property. To update the items in the collection, use the xref:dialog-components.adoc#dialog-instance-api-methods[dialog API's] `+setData()+` method. Each item should contain a `+text+`, `+value+`, and `+icon+` property. For example:
+To populate the collection with collection items, specify an array of items in the dialog's xref:dialog-apis.adoc#dialog-data-and-state[`+initialData+`] property. To update the items in the collection, use the xref:dialog-apis.adoc#dialog-api-methods[dialog API's] `+setData()+` method. Each item should contain a `+text+`, `+value+`, and `+icon+` property. For example:
 
 [source,js]
 ----

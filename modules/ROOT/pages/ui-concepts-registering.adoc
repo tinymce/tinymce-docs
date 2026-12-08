@@ -100,7 +100,7 @@ For how to load a custom plugin, see xref:creating-a-plugin.adoc[Creating custom
 [[using-registered-components]]
 == Using registered components
 
-Registering a component doesn't always add it to the editor UI. This is how each kind of registered component is used:
+Registering a component does not always add it to the editor UI. This is how each kind of registered component is used:
 
 * *Toolbar buttons*: add the identifier to the xref:toolbar-configuration-options.adoc#toolbar[`+toolbar+`] option or the `+items+` of a xref:contexttoolbar.adoc[context toolbar].
 * *Menu items*: add the identifier to the xref:menus-configuration-options.adoc#menu[`+menu+`] option for menubar menus, or the xref:contextmenu.adoc[`+contextmenu+`] option.
@@ -111,8 +111,8 @@ Registering a component doesn't always add it to the editor UI. This is how each
 * *Sidebars*: registering a sidebar also creates a toolbar button with the same identifier, which opens and closes the sidebar. Add that button to the toolbar. See xref:customsidebar.adoc[Sidebars].
 * *Views*: shown and hidden with the `+ToggleView+` command. See xref:custom-view.adoc[Views].
 
-[[components-that-arent-registered]]
-== Components that aren't registered
+[[non-registry components]]
+== Non-registry components
 
 Some custom UI is opened with an API call instead of being registered:
 

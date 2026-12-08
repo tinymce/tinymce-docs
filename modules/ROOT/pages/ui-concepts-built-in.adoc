@@ -3,7 +3,7 @@
 :description: Custom UI components get the same accessibility, keyboard navigation, translation, and state handling as the editor's own UI.
 :keywords: accessibility, aria, keyboard navigation, screen reader, translation, rtl, custom ui, built-in
 
-{productname}'s own UI is built with the same UI registry API as custom UI components. For example, the core *Bold*, *Italic*, and *Underline* toolbar buttons are registered with `+editor.ui.registry.addToggleButton()+`, and their menu items with `+editor.ui.registry.addMenuItem()+`. This means that custom components are rendered by the same code as the editor's own UI, and get the same built-in functionality. 
+{productname}'s own UI is built with the same UI registry API as custom UI components. For example, the core *Bold*, *Italic*, and *Underline* toolbar buttons are registered with `+editor.ui.registry.addToggleButton()+`, and their menu items with `+editor.ui.registry.addMenuItem()+`. This means that custom components are rendered by the same code as the editor's own UI, and get the same built-in functionality.
 
 [[accessibility]]
 == Accessibility
@@ -19,7 +19,7 @@
 |Component |Accessible name
 
 |Toolbar buttons
-|The `+tooltip+`. If there is no tooltip, {productname} doesn't set an accessible name, so a button with `+text+` is named by its visible text.
+|The `+tooltip+`. If there is no tooltip, {productname} does not set an accessible name, so a button with `+text+` is named by its visible text.
 
 |Menu items and autocompleter items
 |The `+text+`.
@@ -37,7 +37,7 @@
 |The dialog's `+title+`.
 |===
 
-Parts of the UI that you can't configure, such as the close button of a dialog or notification, have their own translated names.
+Parts of the UI that you cannot configure, such as the close button of a dialog or notification, have their own translated names.
 
 [[keyboard-navigation]]
 == Keyboard navigation
@@ -75,7 +75,7 @@ To change how the editor's UI looks, including custom components, use a differen
 
 {productname} handles the parts above, but some things depend on the options you set and the content you add:
 
-* Set a `+tooltip+` on toolbar buttons that only show an icon. {productname} doesn't set an accessible name for an icon-only button without a tooltip.
+* Set a `+tooltip+` on toolbar buttons that only show an icon. {productname} does not set an accessible name for an icon-only button without a tooltip.
 * Write clear `+text+`, `+tooltip+`, and `+label+` values, and add translations for them. See xref:ui-concepts-text.adoc[Text, tooltips, and translation].
 * Register keyboard shortcuts with xref:apis/tinymce.editor.adoc#addShortcut[`+editor.addShortcut()+`]. The `+shortcut+` option only shows a shortcut label. See xref:shortcuts.adoc[Custom keyboard shortcuts].
 * Make any HTML that you provide accessible. {productname} shows it as you wrote it. For example, this includes the content of an xref:dialog-components.adoc#htmlpanel[`+htmlpanel+`] dialog component and the page loaded in a xref:urldialog.adoc[URL dialog].

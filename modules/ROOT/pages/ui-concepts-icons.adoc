@@ -40,6 +40,6 @@ tinymce.init({
 [[how-icon-identifiers-are-matched]]
 == How icon identifiers are matched
 
-* Icon identifiers aren't case-sensitive. For example, `+'triangleUp'+` and `+'triangleup'+` match the same icon.
+* Icon identifiers are not case-sensitive. For example, `+'triangleUp'+` and `+'triangleup'+` match the same icon.
 * In right-to-left languages, if an icon with the identifier `+<identifier>-rtl+` exists, it is used instead of `+<identifier>+`.
 * If no icon matches the identifier, a placeholder icon is shown.

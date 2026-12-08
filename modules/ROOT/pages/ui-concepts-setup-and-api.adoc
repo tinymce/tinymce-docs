@@ -30,10 +30,10 @@ onSetup: (api) => {
 };
 ----
 
-To bind a callback function to an xref:events.adoc[editor event] use xref:apis/tinymce.editor.adoc#on[`+editor.on(eventName, callback)+`]. To unbind an event listener use xref:apis/tinymce.editor.adoc#off[`+editor.off(eventName, callback)+`]. Any event listeners _should_ be unbound in the teardown callback. The only editor event which does not need to be unbound is `+init+` e.g. `+editor.on('init', callback)+`.
+To bind a callback function to an xref:events.adoc[editor event] use xref:apis/tinymce.editor.adoc#on[`+editor.on(eventName, callback)+`]. To unbind an event listener use xref:apis/tinymce.editor.adoc#off[`+editor.off(eventName, callback)+`]. Any event listeners _should_ be unbound in the teardown callback. The only editor event which does not need to be unbound is `+init+`. For example: `+editor.on('init', callback)+`.
 
-* The callback function passed to `+editor.off()+` should be the same function passed to `+editor.on()+`. 
-* If `+onSetup+` does not register any event listeners or only listens to the `+init+` event, `+onSetup+` can return an empty function e.g. `+return () => {};+`.
+* The callback function passed to `+editor.off()+` should be the same function passed to `+editor.on()+`.
+* If `+onSetup+` does not register any event listeners or only listens to the `+init+` event, `+onSetup+` can return an empty function. For example: `+return () => {};+`.
 
 
 .Example: binding and unbinding an editor event

@@ -5,7 +5,7 @@
 
 Custom UI components can have text elements such as button labels, tooltips, and keyboard shortcut labels. {productname} translates this text into the editor's UI language when a translation is available.
 
-A component's `+text+` or `+tooltip+` is often also used for its accessible name. 
+A component's `+text+` or `+tooltip+` is often also used for its accessible name.
 See xref:ui-concepts-built-in.adoc#accessibility[Built-in functionality] for more information.
 
 [[text]]
@@ -33,7 +33,7 @@ Some components can change their tooltip later with `+api.setTooltip()+`. See th
 [[shortcut-labels]]
 == Shortcut labels
 
-Some components, such as menu items and toolbar button tooltips, can include a keyboard shortcut hint in their UI. Use the `+shortcut+` option to add the shortcut text. 
+Some components, such as menu items and toolbar button tooltips, can include a keyboard shortcut hint in their UI. Use the `+shortcut+` option to add the shortcut text.
 
 The shortcut must be registered separately. To register a shortcut, use `+editor.addShortcut()+`. See xref:shortcuts.adoc[Custom keyboard shortcuts].
 

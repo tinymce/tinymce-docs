@@ -3,7 +3,7 @@
 :description: Adding the context property to UI components for {productname} {productmajorversion}
 :keywords: context, context property, context property for UI components, context property for buttons, context property for menu items, context property for UI components in {productname}
 
-Many of {productname}'s UI components can take a `+context+` property. A component with a `+context+` is enabled when its condition is met, and disabled when it isn't. Use a built-in context, such as the editor mode, or register a custom one, for use cases like custom elements or application states like user roles.
+Many of {productname}'s UI components can take a `+context+` property. A component with a `+context+` is enabled when its condition is met, and disabled when it is not. Use a built-in context, such as the editor mode, or register a custom one, for use cases like custom elements or application states like user roles.
 
 The property is available on toolbar buttons, menu items, dialog components, and other UI components. For the full list, see xref:where-to-use-context[Where to use the context property].
 
@@ -119,7 +119,7 @@ setup: (editor) => {
 }
 ----
 
-If a UI component doesn't set `+context+`, it uses `+mode:design+`. This means it is enabled when the editor is in design mode, which is the default mode. If the context identifier can't be understood, such as if the identifier is misspelled, the component falls back to `+mode:design+`.
+If a UI component does not set `+context+`, it uses `+mode:design+`. This means it is enabled when the editor is in design mode, which is the default mode. If the context identifier cannot be understood, such as if the identifier is misspelled, the component falls back to `+mode:design+`.
 
 The `+enabled+` option on a UI component also affects this. A component with `+enabled: false+` is disabled when it is first shown, even if its context is met.
 

@@ -6,6 +6,11 @@
 
 A context form consists of an input field, and a series of related buttons. Context forms can be shown wherever a context toolbar can be shown. Also, when a context form is registered containing a `+launch+` configuration, a special context toolbar button with name `+form:${name}+` is registered which will launch that particular context form. Context forms are a generalization of the `+Insert Link+` form that existed in the original link:https://www.tiny.cloud/docs-4x/themes/inlite/#quicklink[inlite] theme from {productname} 4.
 
+[[interactive-example]]
+== Interactive example
+
+liveDemo::context-form[height="350"]
+
 == Registering a context form
 
 A context form is registered by calling the `+addContextForm+` API in the registry. The specification of a context form is separated into two parts:
@@ -115,11 +120,5 @@ Both `+contextformbutton+` and `+contextformtogglebutton+` are passed `+formApi+
 |`+back+` |This will restore the previous toolbar. This is useful when you want to go back to the previous toolbar when you press back in the toolbar.
 |`+getValue+` |This will retrieve the value current typed in the input field.
 |===
-
-== Example configuration
-
-This example shows how the link plugin adds the standard link context form. The context form will show whenever any content is selected.
-
-liveDemo::context-form[height="400", tab="js"]
 
 include::partial$context/priority.adoc[]

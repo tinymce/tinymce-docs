@@ -24,6 +24,7 @@ A modal dialog in the center of the page, with a gray backdrop to hide the page 
 * Open with: xref:apis/tinymce.windowmanager.adoc#open[`+editor.windowManager.open(config)+`]
 * Can have a single xref:dialog-components.adoc#panel[panel] or multiple xref:dialog-components.adoc#tabpanel[tabbed panels].
 * Details: xref:dialog-configuration.adoc[Basic configuration], xref:dialog-components.adoc[Body components], and xref:dialog-footer-buttons.adoc[Footer buttons]
+* Example: xref:dialog-examples.adoc#standard-dialog-insert-a-note[Insert a note]
 
 [[inline-dialogs]]
 === Inline dialogs
@@ -33,6 +34,7 @@ A dialog shown next to the toolbar or at the bottom of the editor, instead of in
 * Open with: `+editor.windowManager.open(config, { inline: 'toolbar' })+` or `+editor.windowManager.open(config, { inline: 'bottom' })+`
 * Can have a single xref:dialog-components.adoc#panel[panel] or multiple xref:dialog-components.adoc#tabpanel[tabbed panels].
 * Details: xref:dialog-configuration.adoc#inline[Dialog position]
+* Examples: xref:dialog-examples.adoc#inline-dialog-at-the-toolbar-feedback[Feedback] (at the toolbar) and xref:dialog-examples.adoc#inline-dialog-at-the-bottom-quick-replies[Quick replies] (at the bottom)
 
 [[url-dialogs]]
 === URL dialogs
@@ -41,6 +43,7 @@ A modal dialog that loads a separate web page. Use it for complex UI that standa
 
 * Open with: xref:apis/tinymce.windowmanager.adoc#openUrl[`+editor.windowManager.openUrl(config)+`]
 * Details: xref:urldialog.adoc[URL dialogs]
+* Example: xref:dialog-examples.adoc#url-dialog-link-library[Link library]
 
 [[configuring-custom-dialogs]]
 == Configuring custom dialogs

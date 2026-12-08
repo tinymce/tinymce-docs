@@ -14,12 +14,30 @@ To change a panel's components while the dialog is open, use the xref:dialog-api
 
 A panel is a container for xref:layout-components[layout components] and xref:basic-components[basic components]. A panel type dialog only has one panel.
 
+[cols="1,1,1,3",options="header"]
+|===
+|Name |Type |Requirement |Description
+|type |`+'panel'+` |required |The body type. Must be `+'panel'+`.
+|items |array |required |An array of xref:layout-components[layout components] and xref:basic-components[basic components] to display in the panel.
+|===
+
 [source,js]
 ----
-body: {
-  type: 'panel',
-  items: [ ... ] // array of panel components
-}
+tinymce.activeEditor.windowManager.open({
+  title: 'Panel example',
+  body: {
+    type: 'panel', // body type
+    items: [ // array of panel components
+      {
+        type: 'htmlpanel',
+        html: '<p>A panel with one component.</p>'
+      }
+    ]
+  },
+  buttons: [
+    { type: 'cancel', text: 'Close' }
+  ]
+});
 ----
 
 [[tabpanel]]
@@ -32,7 +50,7 @@ Each tab panel is defined using the following configuration options:
 [cols="1,1,1,3",options="header"]
 |===
 |Name |Type |Requirement |Description
-|name |string |optional |A identifier for the tab. If not specified, the tab will be assigned a randomly generated name.
+|name |string |optional |An identifier for the tab. If not specified, the tab will be assigned a randomly generated name.
 |title |string |required |The title of the tab for the navigation menu.
 |items |array |required |An array of xref:layout-components[layout] and xref:basic-components[basic components] to display inside the panel.
 |===
@@ -40,17 +58,31 @@ Each tab panel is defined using the following configuration options:
 
 [source,js]
 ----
-body: {
-  type: 'tabpanel',
-  tabs: [ // array of tab panel configurations
-    {
-      name: 'mytab',
-      title: 'My Tab',
-      items: [ ... ] // array of panel components
-    },
-    ... // more panel configurations
+tinymce.activeEditor.windowManager.open({
+  title: 'Tab panel example',
+  body: {
+    type: 'tabpanel', // body type
+    tabs: [ // array of tab panel configurations
+      {
+        name: 'general', // identifier for the tab
+        title: 'General', // title for the navigation menu
+        items: [ // array of panel components
+          { type: 'input', name: 'title', label: 'Title' }
+        ]
+      },
+      {
+        name: 'advanced',
+        title: 'Advanced',
+        items: [
+          { type: 'checkbox', name: 'newwindow', label: 'Open in a new window' }
+        ]
+      }
+    ]
+  },
+  buttons: [
+    { type: 'cancel', text: 'Close' }
   ]
-}
+});
 ----
 
 ==== Tabpanel names
@@ -65,26 +97,40 @@ A dialog can be configured with an xref:dialog-configuration.adoc#options[`+onTa
 
 As an example of when this is useful, the `+charmap+` and `+emoticons+` plugin dialogs use `+newTabName+` to change search results to match the character or emoticon category represented by the current tab.
 
-Below is a trivial example of how to use `+onTabChange+` and `+showTab()+`.
+The following example logs the identifiers of the new tab and the old tab each time the user changes tabs.
 
 [source,js]
 ----
-const dialogConfig = {
+tinymce.activeEditor.windowManager.open({
   title: 'Example Dialog',
   body: {
     type: 'tabpanel',
-    tabs: [ ... ] // array of panel configurations
+    tabs: [ // array of panel configurations
+      {
+        name: 'first',
+        title: 'First tab',
+        items: [
+          { type: 'htmlpanel', html: '<p>First tab content.</p>' }
+        ]
+      },
+      {
+        name: 'second',
+        title: 'Second tab',
+        items: [
+          { type: 'htmlpanel', html: '<p>Second tab content.</p>' }
+        ]
+      }
+    ]
   },
-  buttons: [],
+  buttons: [
+    { type: 'cancel', text: 'Close' }
+  ],
   onTabChange: (dialogApi, details) => {
     // log the contents of details
     console.log(details.newTabName);
     console.log(details.oldTabName);
-
-    // switch back to the old tab
-    dialogApi.showTab(details.oldTabName);
   }
-};
+});
 ----
 
 [[layout-components]]
@@ -97,12 +143,35 @@ Layout components enable basic components to be arranged within the dialog.
 
 A *bar* arranges basic components into a single row of items in the dialog body.
 
+For an interactive example, see: xref:dialog-examples.adoc#bar-insert-a-banner[Bar: insert a banner].
+
+[cols="1,1,1,3",options="header"]
+|===
+|Name |Type |Requirement |Description
+|type |`+'bar'+` |required |The component type. Must be `+'bar'+`.
+|items |array |required |An array of components to display in one row.
+|===
+
 [source,js]
 ----
-{
-  type: 'bar', // component type
-  items: [ ... ] // array of panel components
-}
+tinymce.activeEditor.windowManager.open({
+  title: 'Bar example',
+  body: {
+    type: 'panel',
+    items: [
+      {
+        type: 'bar', // component type
+        items: [ // array of panel components
+          { type: 'input', name: 'width', label: 'Width' },
+          { type: 'input', name: 'height', label: 'Height' }
+        ]
+      }
+    ]
+  },
+  buttons: [
+    { type: 'cancel', text: 'Close' }
+  ]
+});
 ----
 
 
@@ -111,13 +180,39 @@ A *bar* arranges basic components into a single row of items in the dialog body.
 
 A *grid* creates columns in the dialog body.
 
+For an interactive example, see: xref:dialog-examples.adoc#grid-add-a-contact[Grid: add a contact].
+
+[cols="1,1,1,3",options="header"]
+|===
+|Name |Type |Requirement |Description
+|type |`+'grid'+` |required |The component type. Must be `+'grid'+`.
+|columns |number |required |The number of columns.
+|items |array |required |An array of components to place in the columns, filling each row in turn.
+|===
+
 [source,js]
 ----
-{
-  type: 'grid', // component type
-  columns: 2, // number of columns
-  items: [ ... ] // array of panel components
-}
+tinymce.activeEditor.windowManager.open({
+  title: 'Grid example',
+  body: {
+    type: 'panel',
+    items: [
+      {
+        type: 'grid', // component type
+        columns: 2, // number of columns
+        items: [ // array of panel components
+          { type: 'input', name: 'firstname', label: 'First name' },
+          { type: 'input', name: 'lastname', label: 'Last name' },
+          { type: 'input', name: 'email', label: 'Email' },
+          { type: 'input', name: 'phone', label: 'Phone' }
+        ]
+      }
+    ]
+  },
+  buttons: [
+    { type: 'cancel', text: 'Close' }
+  ]
+});
 ----
 
 [[label]]
@@ -125,14 +220,38 @@ A *grid* creates columns in the dialog body.
 
 A *label* wraps a group of components and adds a label above them.
 
+For an interactive example, see: xref:dialog-examples.adoc#label-find-a-word[Label: find a word].
+
+[cols="1,1,1,3",options="header"]
+|===
+|Name |Type |Requirement |Description
+|type |`+'label'+` |required |The component type. Must be `+'label'+`.
+|label |string |required |Text for the label, shown above the components.
+|for |string |optional |The identifier (`+name+`) of the component that the label is for. The label becomes the accessible name of that component.
+|items |array |required |An array of components to group under the label.
+|===
+
 [source,js]
 ----
-{
-  type: 'label', // component type
-  label: 'Caption', // text for the group label
-  for: 'findtext', // identifier of the dialog label component
-  items: [ ... ] // array of panel components
-}
+tinymce.activeEditor.windowManager.open({
+  title: 'Label example',
+  body: {
+    type: 'panel',
+    items: [
+      {
+        type: 'label', // component type
+        label: 'Find', // text for the group label
+        for: 'findtext', // identifier of the component that the label is for
+        items: [ // array of panel components
+          { type: 'input', name: 'findtext' }
+        ]
+      }
+    ]
+  },
+  buttons: [
+    { type: 'cancel', text: 'Close' }
+  ]
+});
 ----
 
 
@@ -141,33 +260,72 @@ A *label* wraps a group of components and adds a label above them.
 
 A *collection* creates a panel containing a collection of small buttons in the dialog body. For example, this component is used in the dialogs for the xref:charmap.adoc[`+charmap+`] and xref:emoticons.adoc[`+emoticons+`] plugins.
 
+For an interactive example, see: xref:dialog-examples.adoc#collection-insert-a-symbol[Collection: insert a symbol].
+
+[cols="1,1,1,3",options="header"]
+|===
+|Name |Type |Requirement |Description
+|type |`+'collection'+` |required |The component type. Must be `+'collection'+`.
+|name |string |required |An identifier for the collection.
+|label |string |optional |Text for the label.
+|context |string |optional |default: `mode:design` - The context property dynamically enables or disables the collection based on the editor's current state. For details, see: xref:context.adoc[Context].
+|===
+
 [source,js]
 ----
-{
-  type: 'collection', // component type
-  name: 'collection-1', // identifier
-  label: 'Collection Label'
-}
+tinymce.activeEditor.windowManager.open({
+  title: 'Collection example',
+  body: {
+    type: 'panel',
+    items: [
+      {
+        type: 'collection', // component type
+        name: 'collection-1', // identifier
+        label: 'Collection Label'
+      }
+    ]
+  },
+  buttons: [
+    { type: 'cancel', text: 'Close' }
+  ]
+});
 ----
 
 To populate the collection with collection items, specify an array of items in the dialog's xref:dialog-apis.adoc#dialog-data-and-state[`+initialData+`] property. To update the items in the collection, use the xref:dialog-apis.adoc#dialog-api-methods[dialog API's] `+setData()+` method. Each item should contain a `+text+`, `+value+`, and `+icon+` property. For example:
 
 [source,js]
 ----
-[
-  {
-    text: 'Bold',
-    value: 'bold',
-    icon: 'bold'
+tinymce.activeEditor.windowManager.open({
+  title: 'Collection example',
+  body: {
+    type: 'panel',
+    items: [
+      {
+        type: 'collection',
+        name: 'collection-1',
+        label: 'Collection Label'
+      }
+    ]
   },
-  ... // more item configurations
-]
+  initialData: {
+    'collection-1': [ // array of collection items
+      { text: 'Bold', value: 'bold', icon: 'bold' },
+      { text: 'Italic', value: 'italic', icon: 'italic' },
+      { text: 'Underline', value: 'underline', icon: 'underline' }
+    ]
+  },
+  buttons: [
+    { type: 'cancel', text: 'Close' }
+  ]
+});
 ----
 
 [[basic-components]]
 == Basic components
 
 These panel components are used either to display information or to allow for user interaction and input.
+
+For an interactive example with every basic component, see: xref:dialog-examples.adoc#example-of-all-basic-components[Example of all basic components].
 
 [[alertbanner]]
 === alertbanner
@@ -194,13 +352,24 @@ include::partial$misc/admon-predefined-icons-only.adoc[]
 
 [source,js]
 ----
-{
-  type: 'alertbanner', // component type
-  level: 'info',
-  text: 'An <strong>informative</strong> message to the user',
-  url: 'http://my.url',
-  icon: 'question'
-}
+tinymce.activeEditor.windowManager.open({
+  title: 'Alert banner example',
+  body: {
+    type: 'panel',
+    items: [
+      {
+        type: 'alertbanner', // component type
+        level: 'info',
+        text: 'An <strong>informative</strong> message to the user',
+        url: 'http://my.url',
+        icon: 'question'
+      }
+    ]
+  },
+  buttons: [
+    { type: 'cancel', text: 'Close' }
+  ]
+});
 ----
 
 [[button]]
@@ -217,11 +386,12 @@ NOTE: Panel buttons are different to xref:dialog-footer-buttons.adoc[dialog foot
 |Name |Type |Requirement |Description
 |type |`+'button'+` |required |The component type. Must be `+'button'+`.
 |text |string |required |Text to display in the button *if icon is not specified*. Also used for the button's `+title+` attribute.
-|name |string |optional |A identifier for the button. If not specified, the button will be assigned a randomly generated name.
+|name |string |optional |An identifier for the button. If not specified, the button will be assigned a randomly generated name.
 |icon |string |optional |
 include::partial$misc/admon-predefined-icons-only.adoc[]
 *When configured, the button will display the icon instead of text.*
 |buttonType |`+'primary'+`, `+'secondary'+`, or `+'toolbar'+` |optional |default: `+'secondary'+` - Whether to style the button as a primary, secondary, or toolbar button.
+|enabled |boolean |optional |default: `+true+` - Whether the button is enabled when the dialog opens.
 |borderless |boolean |optional |default: `+false+` - Whether to style the button without a border and background color.
 |context |string |optional |default: `mode:design` - The context property dynamically enables or disables the button based on the editor's current state. Only effective when `+enabled+` is true. For details, see: xref:context.adoc[Context].
 |===
@@ -230,15 +400,26 @@ NOTE: Buttons do not support mixing icons and text at the moment.
 
 [source,js]
 ----
-{
-  type: 'button', // component type
-  text: 'Alpha',
-  buttonType: 'primary',
-  name: 'alpha-button',
-  enabled: true,
-  borderless: false,
-  context: 'mode:design'
-}
+tinymce.activeEditor.windowManager.open({
+  title: 'Button example',
+  body: {
+    type: 'panel',
+    items: [
+      {
+        type: 'button', // component type
+        text: 'Alpha',
+        buttonType: 'primary',
+        name: 'alpha-button',
+        enabled: true,
+        borderless: false,
+        context: 'mode:design'
+      }
+    ]
+  },
+  buttons: [
+    { type: 'cancel', text: 'Close' }
+  ]
+});
 ----
 
 [[checkbox]]
@@ -248,15 +429,36 @@ A *checkbox* is a composite component with a checkbox and a label, and with `+on
 
 *Events:* Interacting with a *checkbox* component will fire the `+onChange+` function in the dialog's configuration.
 
+[cols="1,1,1,3",options="header"]
+|===
+|Name |Type |Requirement |Description
+|type |`+'checkbox'+` |required |The component type. Must be `+'checkbox'+`.
+|name |string |required |An identifier for the checkbox.
+|label |string |required |Text for the label.
+|enabled |boolean |optional |default: `+true+` - Whether the component is enabled when the dialog opens.
+|context |string |optional |default: `mode:design` - The context property dynamically enables or disables the checkbox based on the editor's current state. For details, see: xref:context.adoc[Context].
+|===
+
 [source,js]
 ----
-{
-  type: 'checkbox', // component type
-  name: 'checkbox-1', // identifier
-  label: 'Checkbox Label', // text for the label
-  enabled: true, // enabled state
-  context: 'mode:design' // checkbox is active when the editor is in design mode, only effective when enabled is true
-}
+tinymce.activeEditor.windowManager.open({
+  title: 'Checkbox example',
+  body: {
+    type: 'panel',
+    items: [
+      {
+        type: 'checkbox', // component type
+        name: 'checkbox-1', // identifier
+        label: 'Checkbox Label', // text for the label
+        enabled: true, // enabled state
+        context: 'mode:design' // checkbox is active when the editor is in design mode, only effective when enabled is true
+      }
+    ]
+  },
+  buttons: [
+    { type: 'cancel', text: 'Close' }
+  ]
+});
 ----
 
 [[colorinput]]
@@ -264,14 +466,34 @@ A *checkbox* is a composite component with a checkbox and a label, and with `+on
 
 A *colorinput* is a specialized composite component with a label, an input field and button which opens a color swatch popup on click. Users can either type a hex color code into the input, or use the color swatch to choose a color. The color swatch button will change color to reflect the selected color.
 
+[cols="1,1,1,3",options="header"]
+|===
+|Name |Type |Requirement |Description
+|type |`+'colorinput'+` |required |The component type. Must be `+'colorinput'+`.
+|name |string |required |An identifier for the colorinput.
+|label |string |optional |Text for the label.
+|context |string |optional |default: `mode:design` - The context property dynamically enables or disables the colorinput based on the editor's current state. For details, see: xref:context.adoc[Context].
+|===
+
 [source,js]
 ----
-{
-  type: 'colorinput', // component type
-  name: 'colorinput', // identifier
-  label: 'Color Label', // text for the label
-  context: 'mode:design' // colorinput is active when the editor is in design mode, only effective when enabled is true
-}
+tinymce.activeEditor.windowManager.open({
+  title: 'Color input example',
+  body: {
+    type: 'panel',
+    items: [
+      {
+        type: 'colorinput', // component type
+        name: 'colorinput', // identifier
+        label: 'Color Label', // text for the label
+        context: 'mode:design' // colorinput is active when the editor is in design mode, only effective when enabled is true
+      }
+    ]
+  },
+  buttons: [
+    { type: 'cancel', text: 'Close' }
+  ]
+});
 ----
 
 [[colorpicker]]
@@ -279,12 +501,30 @@ A *colorinput* is a specialized composite component with a label, an input field
 
 A *colorpicker* component is an intuitive color picker tool similar to that found in modern image editors. It allows for a color to be chosen using a RGB color slider, or for a color to be entered as either an RGB or hex color value.
 
+[cols="1,1,1,3",options="header"]
+|===
+|Name |Type |Requirement |Description
+|type |`+'colorpicker'+` |required |The component type. Must be `+'colorpicker'+`.
+|name |string |required |An identifier for the colorpicker.
+|===
+
 [source,js]
 ----
-{
-  type: 'colorpicker', // component type
-  name: 'colorpicker', // identifier
-}
+tinymce.activeEditor.windowManager.open({
+  title: 'Color picker example',
+  body: {
+    type: 'panel',
+    items: [
+      {
+        type: 'colorpicker', // component type
+        name: 'colorpicker', // identifier
+      }
+    ]
+  },
+  buttons: [
+    { type: 'cancel', text: 'Close' }
+  ]
+});
 ----
 
 [[dropzone]]
@@ -303,22 +543,33 @@ A *dropzone* is a composite component that catches drag and drops items or lets 
 |dropAreaLabel |string |optional |default: `+'Drop an image here'+` - Text label for the drop area where files can be dragged.
 |buttonLabel |string |optional |default: `+'Browse for an image'+` - Text label for the browse button.
 |allowedFileTypes |string |optional |default: `+'image/*'+` - MIME type pattern that specifies allowed file types (for example, `+'image/*'+`, `+'application/pdf'+`).
-|allowedFileExtensions |array |optional |default: xref:file-image-upload.adoc#images_file_types[`+images_file_types+`] - Array of allowed file extensions (for example, `+['.jpg', '.png', '.pdf']+`).
+|allowedFileExtensions |array |optional |default: xref:file-image-upload.adoc#images_file_types[`+images_file_types+`] - Array of allowed file extensions, without the dot (for example, `+['jpg', 'png', 'pdf']+`).
 |context |string |optional |Context condition for when the dropzone is active (for example, `+'mode:design'+`). Only effective when `+enabled+` is `+true+`.
 |===
 
 [source,js]
 ----
-{
-  type: 'dropzone', // component type
-  name: 'dropzone', // identifier
-  label: 'Dropzone', // text for the label
-  dropAreaLabel: 'Drag and drop files here', // text for the drop area (default: 'Drop an image here')
-  buttonLabel: 'Browse files', // text for the browse button (default: 'Browse for an image')
-  allowedFileTypes: 'image/*', // MIME type pattern (default: 'image/*')
-  allowedFileExtensions: ['.jpg', '.png', '.pdf'], // allowed file extensions (default: images_file_types)
-  context: 'mode:design' // dropzone is active when the editor is in design mode
-}
+tinymce.activeEditor.windowManager.open({
+  title: 'Dropzone example',
+  body: {
+    type: 'panel',
+    items: [
+      {
+        type: 'dropzone', // component type
+        name: 'dropzone', // identifier
+        label: 'Dropzone', // text for the label
+        dropAreaLabel: 'Drag and drop files here', // text for the drop area (default: 'Drop an image here')
+        buttonLabel: 'Browse files', // text for the browse button (default: 'Browse for an image')
+        allowedFileTypes: 'image/*', // MIME type pattern (default: 'image/*')
+        allowedFileExtensions: ['jpg', 'png', 'pdf'], // allowed file extensions, without the dot (default: images_file_types)
+        context: 'mode:design' // dropzone is active when the editor is in design mode
+      }
+    ]
+  },
+  buttons: [
+    { type: 'cancel', text: 'Close' }
+  ]
+});
 ----
 
 [[htmlpanel]]
@@ -328,12 +579,30 @@ A *htmlpanel* component takes any valid HTML and renders it in the dialog.
 
 NOTE: Despite the name an HTMLpanel can not be used as a body component like `+panel+` and `+tabpanel+`.
 
+[cols="1,1,1,3",options="header"]
+|===
+|Name |Type |Requirement |Description
+|type |`+'htmlpanel'+` |required |The component type. Must be `+'htmlpanel'+`.
+|html |string |required |The HTML to render.
+|===
+
 [source,js]
 ----
-{
-  type: 'htmlpanel', // component type
-  html: '<div>Html goes here</div>'
-}
+tinymce.activeEditor.windowManager.open({
+  title: 'HTML panel example',
+  body: {
+    type: 'panel',
+    items: [
+      {
+        type: 'htmlpanel', // component type
+        html: '<div>Html goes here</div>'
+      }
+    ]
+  },
+  buttons: [
+    { type: 'cancel', text: 'Close' }
+  ]
+});
 ----
 
 [[iframe]]
@@ -347,7 +616,7 @@ NOTE: To replace the entire dialog body with an iframe that loads its content fr
 |===
 |Name |Type |Requirement |Description
 |type |`+'iframe'+` |required |The component type. Must be `+'iframe'+`.
-|name |string |required |A identifier for the button.
+|name |string |required |An identifier for the iframe.
 |label |string |optional |String to use for the iframe's `+title+` attribute.
 |sandboxed |boolean |optional |default: `+true+` - When true, sets the iframe's `+sandbox+` attribute to `+"allow-scripts allow-same-origin"+`.
 |transparent |boolean |optional |default: `+true+` - When true, sets the iframe's background to transparent instead of opaque.
@@ -355,26 +624,65 @@ NOTE: To replace the entire dialog body with an iframe that loads its content fr
 
 [source,js]
 ----
-{
-  type: 'iframe', // component type
-  name: 'iframe', // identifier
-  label: 'Description of iframe', // text for the iframe's title attribute
-  sandboxed: true,
-  transparent: true
-}
+tinymce.activeEditor.windowManager.open({
+  title: 'Iframe example',
+  body: {
+    type: 'panel',
+    items: [
+      {
+        type: 'iframe', // component type
+        name: 'iframe', // identifier
+        label: 'Description of iframe', // text for the iframe's title attribute
+        sandboxed: true,
+        transparent: true
+      }
+    ]
+  },
+  buttons: [
+    { type: 'cancel', text: 'Close' }
+  ]
+});
 ----
 
 To set the iframe's content on dialog open, specify document HTML as a string in the dialog's xref:dialog-apis.adoc#dialog-data-and-state[`+initialData+`] property. To update the iframe's content, use the xref:dialog-apis.adoc#dialog-api-methods[dialog API's] `+setData()+` method. For example:
 
 [source,js]
 ----
-dialogApi.setData({
-  iframe: '<!DOCTYPE html>' +
-          '<html>' +
-          '<head></head>' +
-          '<body><p>Content here.</p></body>' +
-          '</html>'
-})
+tinymce.activeEditor.windowManager.open({
+  title: 'Iframe example',
+  body: {
+    type: 'panel',
+    items: [
+      {
+        type: 'iframe',
+        name: 'iframe',
+        label: 'Preview of the content'
+      },
+      {
+        type: 'button',
+        name: 'update',
+        text: 'Update content'
+      }
+    ]
+  },
+  initialData: {
+    iframe: '<!DOCTYPE html><html><head></head><body><p>Initial content.</p></body></html>'
+  },
+  onAction: (dialogApi, details) => {
+    if (details.name === 'update') {
+      dialogApi.setData({
+        iframe: '<!DOCTYPE html>' +
+                '<html>' +
+                '<head></head>' +
+                '<body><p>Content here.</p></body>' +
+                '</html>'
+      });
+    }
+  },
+  buttons: [
+    { type: 'cancel', text: 'Close' }
+  ]
+});
 ----
 
 [[imagepreview]]
@@ -382,23 +690,67 @@ dialogApi.setData({
 
 An *imagepreview* is a specialized component that allows for any image to be previewed and zoomed.
 
+[cols="1,1,1,3",options="header"]
+|===
+|Name |Type |Requirement |Description
+|type |`+'imagepreview'+` |required |The component type. Must be `+'imagepreview'+`.
+|name |string |required |An identifier for the imagepreview.
+|height |string |optional |A CSS height for the preview, such as `+'100px'+`.
+|===
+
 [source,js]
 ----
-{
-  type: 'imagepreview', // component type
-  name: 'preview', // identifier
-  height: '100px', // optional CSS height to constrain the image preview to
-}
+tinymce.activeEditor.windowManager.open({
+  title: 'Image preview example',
+  body: {
+    type: 'panel',
+    items: [
+      {
+        type: 'imagepreview', // component type
+        name: 'preview', // identifier
+        height: '100px', // optional CSS height to constrain the image preview to
+      }
+    ]
+  },
+  buttons: [
+    { type: 'cancel', text: 'Close' }
+  ]
+});
 ----
 
 The dialog data for the *imagepreview* component consists of a URL and an optional zoom factor.
 
+[cols="1,1,1,3",options="header"]
+|===
+|Name |Type |Requirement |Description
+|url |string |required |The URL of the image.
+|zoom |number |optional |The zoom factor, where `+1+` is the image's actual size. If it is not set, the image is zoomed to fit the preview.
+|===
+
 [source,js]
 ----
-{
-  url: 'https://www.example.com/image.png', // image URL
-  zoom: 1.5 // optional zoom factor
-}
+tinymce.activeEditor.windowManager.open({
+  title: 'Image preview example',
+  body: {
+    type: 'panel',
+    items: [
+      {
+        type: 'imagepreview',
+        name: 'preview',
+        height: '100px'
+      }
+    ]
+  },
+  initialData: {
+    preview: {
+      url: 'https://www.example.com/image.png', // image URL
+      zoom: 1.5 // optional zoom factor
+    }
+  },
+  buttons: [
+    { type: 'cancel', text: 'Close' }
+  ]
+});
 ----
 
 [[input]]
@@ -410,28 +762,40 @@ An *input* is a composite component that renders a label and a single line text 
 
 [cols="1,1,1,3",options="header"]
 |===
-|Property |Type |Requirement |Description
+|Name |Type |Requirement |Description
 |type |'`+input+`' |required |The component type. Must be `+'input'+`.
-|name |string |required |A identifier for the input.
+|name |string |required |An identifier for the input.
 |label |string |optional |String to use for the input's `+title+` attribute.
 |placeholder |string |optional |String of placeholder text for the input field.
-|enabled |boolean |optional |Allows the field to be disabled. Default is `+true+`.
+|enabled |boolean |optional |default: `+true+` - Whether the component is enabled when the dialog opens.
+|maximized |boolean |optional |default: `+false+` - When `+true+`, the input grows to take as much space as possible.
 |inputMode |string |optional |Allows for the specification of input type for displaying contextual onscreen keyboards on mobile devices.
 |context |string |optional |default: `mode:design` - The context property dynamically enables or disables the input based on the editor's current state. For details, see: xref:context.adoc[Context].
 |===
 
 [source,js]
 ----
-{
-  type: 'input', // component type
-  name: 'inputA', // identifier
-  inputMode: 'text',
-  label: 'Input Label', // text for the label
-  placeholder: 'example', // placeholder text for the input
-  enabled: true, // enabled state
-  maximized: false, // grow width to take as much space as possible
-  context: 'mode:design' // input is active when the editor is in design mode, only effective when enabled is true
-}
+tinymce.activeEditor.windowManager.open({
+  title: 'Input example',
+  body: {
+    type: 'panel',
+    items: [
+      {
+        type: 'input', // component type
+        name: 'inputA', // identifier
+        inputMode: 'text',
+        label: 'Input Label', // text for the label
+        placeholder: 'example', // placeholder text for the input
+        enabled: true, // enabled state
+        maximized: false, // grow width to take as much space as possible
+        context: 'mode:design' // input is active when the editor is in design mode, only effective when enabled is true
+      }
+    ]
+  },
+  buttons: [
+    { type: 'cancel', text: 'Close' }
+  ]
+});
 ----
 
 [[inputmode]]
@@ -450,22 +814,44 @@ A *listbox* is a composite component with a label and a dropdown list of options
 
 *Events:* Interacting with a *listbox* component will fire the `+onChange+` function in the dialog's configuration.
 
+[cols="1,1,1,3",options="header"]
+|===
+|Name |Type |Requirement |Description
+|type |`+'listbox'+` |required |The component type. Must be `+'listbox'+`.
+|name |string |required |An identifier for the listbox.
+|label |string |optional |Text for the label.
+|enabled |boolean |optional |default: `+true+` - Whether the component is enabled when the dialog opens.
+|items |array |required |An array of items. Each item has a `+text+` and a `+value+`, or a `+text+` and an `+items+` array for a submenu.
+|context |string |optional |default: `mode:design` - The context property dynamically enables or disables the listbox based on the editor's current state. For details, see: xref:context.adoc[Context].
+|===
+
 [source,js]
 ----
-{
-  type: 'listbox', // component type
-  name: 'ListBoxA', // identifier
-  label: 'ListBox Label',
-  enabled: true, // enabled state
-  items: [
-    { text: 'One', value: 'one' },
-    { text: 'Two', value: 'two' },
-    { text: 'Submenu', items: [
-      { text: 'Three', value: 'three' }
-    ]}
-  ],
-  context: 'mode:design' // listbox is active when the editor is in design mode, only effective when enabled is true
-}
+tinymce.activeEditor.windowManager.open({
+  title: 'List box example',
+  body: {
+    type: 'panel',
+    items: [
+      {
+        type: 'listbox', // component type
+        name: 'ListBoxA', // identifier
+        label: 'ListBox Label',
+        enabled: true, // enabled state
+        items: [
+          { text: 'One', value: 'one' },
+          { text: 'Two', value: 'two' },
+          { text: 'Submenu', items: [
+            { text: 'Three', value: 'three' }
+          ]}
+        ],
+        context: 'mode:design' // listbox is active when the editor is in design mode, only effective when enabled is true
+      }
+    ]
+  },
+  buttons: [
+    { type: 'cancel', text: 'Close' }
+  ]
+});
 ----
 
 
@@ -476,20 +862,43 @@ A *selectbox* is a composite component with a label and a single dropdown list o
 
 *Events:* Interacting with a *selectbox* component will fire the `+onChange+` function in the dialog's configuration.
 
+[cols="1,1,1,3",options="header"]
+|===
+|Name |Type |Requirement |Description
+|type |`+'selectbox'+` |required |The component type. Must be `+'selectbox'+`.
+|name |string |required |An identifier for the selectbox.
+|label |string |optional |Text for the label.
+|enabled |boolean |optional |default: `+true+` - Whether the component is enabled when the dialog opens.
+|size |number |optional |default: `+1+` - The number of options that are visible at once.
+|items |array |required |An array of items. Each item has a `+text+` and a `+value+`.
+|context |string |optional |default: `mode:design` - The context property dynamically enables or disables the selectbox based on the editor's current state. For details, see: xref:context.adoc[Context].
+|===
+
 [source,js]
 ----
-{
-  type: 'selectbox', // component type
-  name: 'SelectA', // identifier
-  label: 'Select Label',
-  enabled: true, // enabled state
-  size: 1, // number of visible values (optional)
-  items: [
-    { value: 'one', text: 'One' },
-    { value: 'two', text: 'Two' }
-  ],
-  context: 'mode:design' // selectbox is active when the editor is in design mode, only effective when enabled is true
-}
+tinymce.activeEditor.windowManager.open({
+  title: 'Select box example',
+  body: {
+    type: 'panel',
+    items: [
+      {
+        type: 'selectbox', // component type
+        name: 'SelectA', // identifier
+        label: 'Select Label',
+        enabled: true, // enabled state
+        size: 1, // number of visible values (optional)
+        items: [
+          { value: 'one', text: 'One' },
+          { value: 'two', text: 'Two' }
+        ],
+        context: 'mode:design' // selectbox is active when the editor is in design mode, only effective when enabled is true
+      }
+    ]
+  },
+  buttons: [
+    { type: 'cancel', text: 'Close' }
+  ]
+});
 ----
 
 [[sizeinput]]
@@ -499,15 +908,36 @@ A *sizeinput* is a specialized composite component with two input fields labelle
 
 *Events:* Interacting with the input fields of a *sizeinput* component will fire the `+onChange+` function in the dialog's configuration *when the user clicks away from the component*.
 
+[cols="1,1,1,3",options="header"]
+|===
+|Name |Type |Requirement |Description
+|type |`+'sizeinput'+` |required |The component type. Must be `+'sizeinput'+`.
+|name |string |required |An identifier for the sizeinput.
+|label |string |optional |Text for the label.
+|enabled |boolean |optional |default: `+true+` - Whether the component is enabled when the dialog opens.
+|context |string |optional |default: `mode:design` - The context property dynamically enables or disables the sizeinput based on the editor's current state. For details, see: xref:context.adoc[Context].
+|===
+
 [source,js]
 ----
-{
-  type: 'sizeinput', // component type
-  name: 'size', // identifier
-  label: 'Dimensions',
-  enabled: true, // enabled state
-  context: 'mode:design' // sizeinput is active when the editor is in design mode, only effective when enabled is true
-}
+tinymce.activeEditor.windowManager.open({
+  title: 'Size input example',
+  body: {
+    type: 'panel',
+    items: [
+      {
+        type: 'sizeinput', // component type
+        name: 'size', // identifier
+        label: 'Dimensions',
+        enabled: true, // enabled state
+        context: 'mode:design' // sizeinput is active when the editor is in design mode, only effective when enabled is true
+      }
+    ]
+  },
+  buttons: [
+    { type: 'cancel', text: 'Close' }
+  ]
+});
 ----
 
 [[slider]]
@@ -517,32 +947,72 @@ A *slider* is a specialized component with a label and a horizontal sliding bar.
 
 *Events:* Interacting with the *slider* component will fire the `+onChange+` function in the dialog's configuration *when the user releases the slider thumb*.
 
+[cols="1,1,1,3",options="header"]
+|===
+|Name |Type |Requirement |Description
+|type |`+'slider'+` |required |The component type. Must be `+'slider'+`.
+|name |string |required |An identifier for the slider.
+|label |string |required |Text for the label.
+|min |number |optional |default: `+0+` - The minimum value.
+|max |number |optional |default: `+0+` - The maximum value. Set it, because the default is the same as the default minimum.
+|===
+
 [source,js]
 ----
-{
-  type: 'slider', // component type
-  name: 'vol', // identifier
-  label: 'Volume',
-  min: 0, // minimum value
-  max: 100 // maximum value
-}
+tinymce.activeEditor.windowManager.open({
+  title: 'Slider example',
+  body: {
+    type: 'panel',
+    items: [
+      {
+        type: 'slider', // component type
+        name: 'vol', // identifier
+        label: 'Volume',
+        min: 0, // minimum value
+        max: 100 // maximum value
+      }
+    ]
+  },
+  buttons: [
+    { type: 'cancel', text: 'Close' }
+  ]
+});
 ----
 
 [[table]]
 === table
 
-A *table* is a layout component that renders a simple table.
+A *table* enables text to be laid out in a simple table.
+
+[cols="1,1,1,3",options="header"]
+|===
+|Name |Type |Requirement |Description
+|type |`+'table'+` |required |The component type. Must be `+'table'+`.
+|header |array of strings |required |The column headings.
+|cells |array of arrays of strings |required |The rows of the table. Each row is an array of cell text.
+|===
 
 [source,js]
 ----
-{
-  type: 'table', // component type
-  header: [ 'Heading 1', 'Heading 2', 'Heading 3' ],
-  cells: [
-    [ 'Cell 1', 'Cell 2', 'Cell 3' ],
-    [ 'Cell 4', 'Cell 5', 'Cell 6' ]
+tinymce.activeEditor.windowManager.open({
+  title: 'Table example',
+  body: {
+    type: 'panel',
+    items: [
+      {
+        type: 'table', // component type
+        header: [ 'Heading 1', 'Heading 2', 'Heading 3' ],
+        cells: [
+          [ 'Cell 1', 'Cell 2', 'Cell 3' ],
+          [ 'Cell 4', 'Cell 5', 'Cell 6' ]
+        ]
+      }
+    ]
+  },
+  buttons: [
+    { type: 'cancel', text: 'Close' }
   ]
-}
+});
 ----
 
 [[textarea]]
@@ -552,17 +1022,40 @@ A *textarea* is a multiline text field.
 
 *Events:* Interacting with a *textbox* component will fire the `+onChange+` function in the dialog's configuration.
 
+[cols="1,1,1,3",options="header"]
+|===
+|Name |Type |Requirement |Description
+|type |`+'textarea'+` |required |The component type. Must be `+'textarea'+`.
+|name |string |required |An identifier for the textarea.
+|label |string |optional |Text for the label.
+|placeholder |string |optional |Placeholder text for the text area.
+|enabled |boolean |optional |default: `+true+` - Whether the component is enabled when the dialog opens.
+|maximized |boolean |optional |default: `+false+` - When `+true+`, the text area grows to take as much space as possible.
+|context |string |optional |default: `mode:design` - The context property dynamically enables or disables the textarea based on the editor's current state. For details, see: xref:context.adoc[Context].
+|===
+
 [source,js]
 ----
-{
-  type: 'textarea', // component type
-  name: 'text-a', // identifier
-  label: 'Text: ',
-  placeholder: 'example',
-  enabled: true, // enabled state
-  maximized: false, // grow width to take as much space as possible
-  context: 'mode:design' // textarea is active when the editor is in design mode, only effective when enabled is true
-}
+tinymce.activeEditor.windowManager.open({
+  title: 'Text area example',
+  body: {
+    type: 'panel',
+    items: [
+      {
+        type: 'textarea', // component type
+        name: 'text-a', // identifier
+        label: 'Text: ',
+        placeholder: 'example',
+        enabled: true, // enabled state
+        maximized: false, // grow width to take as much space as possible
+        context: 'mode:design' // textarea is active when the editor is in design mode, only effective when enabled is true
+      }
+    ]
+  },
+  buttons: [
+    { type: 'cancel', text: 'Close' }
+  ]
+});
 ----
 
 [[tree]]
@@ -578,6 +1071,26 @@ A *tree* can include two different items:
 A directory item can contain other directory items and leaf items.
 
 As well, *tree* items can be set to `+fetch+` other {productname} menus.
+
+[cols="1,1,1,3",options="header"]
+|===
+|Name |Type |Requirement |Description
+|type |`+'tree'+` |required |The component type. Must be `+'tree'+`.
+|items |array |required |An array of tree items. See the next table.
+|onLeafAction |function |optional |Runs when the user activates a leaf item. It is passed the `+id+` of the item.
+|===
+
+Each tree item takes these options:
+
+[cols="1,1,1,3",options="header"]
+|===
+|Name |Type |Requirement |Description
+|type |`+'directory'+` or `+'leaf'+` |required |The item type. A directory can contain other items. A leaf cannot.
+|title |string |required |Text for the item.
+|id |string |required |An identifier for the item. It is passed to `+onLeafAction+`.
+|children |array |required for directories |An array of the tree items inside the directory.
+|menu |object |optional |A menu button for the item, with `+type: 'menubutton'+`, an `+icon+` and a `+fetch+` callback. It works the same way as a xref:custom-menu-toolbar-button.adoc[toolbar menu button].
+|===
 
 ==== Activating items in a tree
 
@@ -597,93 +1110,41 @@ Items are activated by clicking, pressing or by using keyboard-navigation.
 
 [source,js]
 ----
-tinymce.init({
-  selector: "textarea",
-  toolbar: "tree",
-  setup: (ed) => {
-    ed.ui.registry.addButton('tree', {
-      text: 'Tree toolbar button',
-      onAction: () => {
-        ed.windowManager.open({
-          title: 'Tree dialog',
-          buttons: [{
-	    type: 'cancel',
-	    text: 'Cancel'
-	  }],
-          body : {
-            type: 'panel',
-            items: [{
-              type: 'tree',
-              onLeafAction: (id) => {
-                console.log('clicked on item with id', id);
-              },
-              items: [
-                {
-                  type: 'directory',
-                  id: 'dir',
-                  title: 'Directory',
-                  menu: {
-                    icon: 'image-options',
-                    type: 'menubutton',
-                    fetch: (success) => success([
-                      'bold',
-                      'italic',
-                      'underline',
-                      {
-                          type: 'menuitem',
-                          text: 'Menu item',
-                          onAction: () => {
-                            console.log('dir menu item');
-                          }
-                      }
-                    ])
-                  },
-                  children: [
-                    {
-                      type: 'leaf',
-                      title: 'Leaf 3',
-                      id: '3'
-                    },
-                    {
-                      type: 'leaf',
-                      title: 'Leaf 4',
-                      id: '4',
-                      menu: {
-                        icon: 'image-options',
-                        type: 'menubutton',
-                        fetch: (success) => success([
-                          'blocks',
-                          'fontfamily',
-                          'fontsize',
-                          {
-                            type: 'menuitem',
-                            text: 'Menu item',
-                            onAction: () => {
-                              console.log('leaf menu item'); // for demo purposes
-                            }
-                          }
-                        ])
-                      }
-                    },
-                  ]
-                },
-                {
-                  type: 'leaf',
-                  title: 'Leaf 5',
-                  id: '5'
-                },
-                {
-                  type: 'leaf',
-                  title: 'Leaf 6',
-                  id: '6'
-                },
-              ]
-            }]
-          }
-        });
+tinymce.activeEditor.windowManager.open({
+  title: 'Tree example',
+  body: {
+    type: 'panel',
+    items: [
+      {
+        type: 'tree', // component type
+        onLeafAction: (id) => {
+          console.log('Clicked the item with id', id);
+        },
+        items: [
+          {
+            type: 'directory',
+            id: 'docs',
+            title: 'Docs',
+            menu: { // a menu button for this item
+              type: 'menubutton',
+              icon: 'image-options',
+              fetch: (success) => success([
+                { type: 'menuitem', text: 'Rename', onAction: () => console.log('Rename Docs') }
+              ])
+            },
+            children: [
+              { type: 'leaf', id: 'intro', title: 'Introduction' },
+              { type: 'leaf', id: 'setup', title: 'Setup' }
+            ]
+          },
+          { type: 'leaf', id: 'readme', title: 'Read me' }
+        ]
       }
-    });
+    ]
   },
+  buttons: [
+    { type: 'cancel', text: 'Close' }
+  ]
 });
 ----
 
@@ -760,15 +1221,26 @@ The filepicker will accept any file type; the typeahead will include 5 previousl
 
 [source,js]
 ----
-{
-  type: 'urlinput', // component type
-  name: 'url', // identifier
-  filetype: 'file', // allow any file types
-  label: 'Url', // text for component label
-  enabled: true, // enabled state
-  picker_text: 'Find local files', // set a custom tooltip for the filepicker button
-  context: 'mode:design' // urlinput is active when the editor is in design mode, only effective when enabled is true
-}
+tinymce.activeEditor.windowManager.open({
+  title: 'URL input example',
+  body: {
+    type: 'panel',
+    items: [
+      {
+        type: 'urlinput', // component type
+        name: 'url', // identifier
+        filetype: 'file', // allow any file types
+        label: 'Url', // text for component label
+        enabled: true, // enabled state
+        picker_text: 'Find local files', // set a custom tooltip for the filepicker button
+        context: 'mode:design' // urlinput is active when the editor is in design mode, only effective when enabled is true
+      }
+    ]
+  },
+  buttons: [
+    { type: 'cancel', text: 'Close' }
+  ]
+});
 ----
 
 *urlinput for image upload*
@@ -777,12 +1249,23 @@ The filepicker will only accept images and the typeahead will include 5 previous
 
 [source,js]
 ----
-{
-  type: 'urlinput', // component type
-  name: 'src', // identifier
-  filetype: 'image', // restrict file types to image types
-  label: 'Source', // text for component label
-  enabled: true, // enabled state
-  context: 'mode:design' // urlinput is active when the editor is in design mode, only effective when enabled is true
-}
+tinymce.activeEditor.windowManager.open({
+  title: 'Image URL input example',
+  body: {
+    type: 'panel',
+    items: [
+      {
+        type: 'urlinput', // component type
+        name: 'src', // identifier
+        filetype: 'image', // restrict file types to image types
+        label: 'Source', // text for component label
+        enabled: true, // enabled state
+        context: 'mode:design' // urlinput is active when the editor is in design mode, only effective when enabled is true
+      }
+    ]
+  },
+  buttons: [
+    { type: 'cancel', text: 'Close' }
+  ]
+});
 ----

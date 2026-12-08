@@ -5,7 +5,7 @@
 
 A URL dialog is a special {productname} UI component which loads an external web page inside a dialog (sometimes referred to as `+modals+`). URL dialogs are useful for very complex use cases, where the supported components for {productname}'s standard dialogs cannot be used. For example, a custom file manager that is loaded inside a {productname} dialog would probably require a URL dialog.
 
-NOTE: xref:dialog.adoc[Standard {productname} dialogs] should suffice for most use cases, and may be simpler to configure.
+xref:dialog.adoc[Standard {productname} dialogs] should suffice for most use cases, and may be simpler to configure.
 
 == Basic example
 
@@ -135,10 +135,10 @@ This action inserts content into the editor at the current selection. The `+cont
 
 [source,js]
 ----
-{
- mceAction: 'setContent',
- content: 'My custom content'
-}
+window.parent.postMessage({
+  mceAction: 'insertContent',
+  content: 'My custom content'
+}, '*');
 ----
 
 [[setcontent]]
@@ -148,10 +148,10 @@ This action is used to set the editors content. The `+content+` property specifi
 
 [source,js]
 ----
-{
+window.parent.postMessage({
   mceAction: 'setContent',
   content: 'My custom content'
-}
+}, '*');
 ----
 
 [[execcommand]]
@@ -165,11 +165,11 @@ This action executes a command inside the editor. The options available for this
 
 [source,js]
 ----
-{
+window.parent.postMessage({
   mceAction: 'execCommand',
   cmd: 'mceInsertLink',
   value: 'https://www.tiny.cloud'
-}
+}, '*');
 ----
 
 [[close]]
@@ -179,9 +179,9 @@ This action closes the open URL dialog. This is the same as using the `+api.clos
 
 [source,js]
 ----
-{
+window.parent.postMessage({
   mceAction: 'close'
-}
+}, '*');
 ----
 
 [[block]]
@@ -191,10 +191,10 @@ This action disables the entire dialog window and shows a loading image. This is
 
 [source,js]
 ----
-{
+window.parent.postMessage({
   mceAction: 'block',
   message: 'Loading…'
-}
+}, '*');
 ----
 
 [[unblock]]
@@ -204,9 +204,9 @@ This action unblocks the window/dialog. This is the same as using the `+api.unbl
 
 [source,js]
 ----
-{
+window.parent.postMessage({
   mceAction: 'unblock'
-}
+}, '*');
 ----
 
 === Custom message actions
@@ -215,12 +215,12 @@ A custom message is one that contains a `+mceAction+` that is not in the support
 
 [source,js]
 ----
-{
+window.parent.postMessage({
   mceAction: 'customAction',
   data: {
     customField: 'custom value'
   }
-}
+}, '*');
 ----
 
 NOTE: {productname} will ignore all messages received that do not contain a `+mceAction+` property.

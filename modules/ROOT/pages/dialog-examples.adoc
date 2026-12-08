@@ -6,7 +6,7 @@
 [[basic-interactive-dialog]]
 == Basic interactive dialog
 
-This example shows how data flows through a dialog, and how its footer buttons work. The dialog inserts a sentence about a pet into the editor.
+This example shows how data flows through a dialog, and how the dialog's footer buttons work. The dialog inserts a sentence about a pet into the editor.
 
 liveDemo::dialog-pet-machine[height="300"]
 
@@ -103,3 +103,56 @@ window.parent.postMessage({ mceAction: 'insertContent', content: '<a href="...">
 window.parent.postMessage({ mceAction: 'close' }, window.location.origin);
 ----
 * `+insertContent+` inserts the link at the cursor, and `+close+` closes the dialog. For all the supported messages, see xref:urldialog.adoc#insertcontent[Supported message actions].
+
+[[examples-of-layout-components]]
+== Examples of layout components
+
+Each of these examples shows one xref:dialog-components.adoc#layout-components[layout component] in a small dialog.
+
+[[bar-insert-a-banner]]
+=== Bar: insert a banner
+
+liveDemo::dialog-layout-bar[height="300"]
+
+* The xref:dialog-components.adoc#bar[`+bar+`] holds two xref:dialog-components.adoc#input[`+input+`] components, `+width+` and `+height+`, so they sit in one row.
+* `+onSubmit+` reads both values with `+getData()+`. It then builds the image element with `+editor.dom.createHTML()+` and inserts it at that size.
+
+[[grid-add-a-contact]]
+=== Grid: add a contact
+
+liveDemo::dialog-layout-grid[height="300"]
+
+* The xref:dialog-components.adoc#grid[`+grid+`] has `+columns: 2+`, so the grid's four inputs are placed in two rows of two.
+* `+onSubmit+` encodes each value with `+editor.dom.encode()+` so that it is inserted as plain text, then inserts the contact details.
+
+[[label-find-a-word]]
+=== Label: find a word
+
+liveDemo::dialog-layout-label[height="300"]
+
+* The xref:dialog-components.adoc#label[`+label+`] adds the caption _Search for_ above a `+bar+`. The bar holds the input and a xref:dialog-components.adoc#button[`+button+`], so they sit in one row under the caption.
+* The label's `+for+` property is `+findtext+`, the identifier of the input. This connects the caption to the input, so it is the input's accessible name.
+* Clicking the button runs `+onAction+`, with `+details.name+` set to `+find+`. The callback selects the first match in the content and closes the dialog. If there is no match, it shows a notification instead.
+
+[[collection-insert-a-symbol]]
+=== Collection: insert a symbol
+
+liveDemo::dialog-layout-collection[height="300"]
+
+* The xref:dialog-components.adoc#collection[`+collection+`] is named `+symbols+`. The collection's items are set in `+initialData+`. Each item has a `+text+` (the symbol's name, used as its accessible name), a `+value+` (what is inserted), and an `+icon+` (what is shown).
+* Clicking an item runs `+onAction+`, with `+details.name+` set to `+symbols+` and `+details.value+` set to the item's value. The callback inserts the value and closes the dialog.
+
+[[example-of-all-basic-components]]
+== Example of all basic components
+
+This dialog has every xref:dialog-components.adoc#basic-components[basic component], grouped into four tabs.
+
+liveDemo::dialog-basic-components[height="300"]
+
+* The body is a xref:dialog-components.adoc#tabpanel[`+tabpanel+`] with four tabs: _Text_, _Choices_, _Media_, and _Display_. `+size: 'medium'+` makes the dialog wide enough for the color picker.
+* Most components have a `+label+` option. The color picker's `+label+` option is optional, so the demo sets it. The image preview, alert banner, HTML panel, table, tree, and button have no `+label+` option, so each one is wrapped in a xref:dialog-components.adoc#label[`+label+`] component to give each component a caption.
+* `+initialData+` sets a starting value for each component that holds data. The alert banner, HTML panel, table, and tree only display content, so they have no value in `+initialData+`.
+* The URL input shows a file picker button, because the editor has a xref:file-image-upload.adoc#file_picker_callback[`+file_picker_callback+`] option. In this example, the callback always returns `+https://www.tiny.cloud/+`.
+* The image preview's value in `+initialData+` includes `+zoom+`, `+cachedWidth+`, and `+cachedHeight+`. The image is on a hidden tab, so it does not load until the user opens that tab. Without these values, `+setData()+` fails until the image loads.
+* The *Restore the starting values* button runs `+onAction+`, which calls `+setData(initialData)+`.
+* *Insert values* calls `+getData()+` and inserts the result as formatted JSON. This shows the value that each component returns.

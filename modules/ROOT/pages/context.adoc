@@ -121,6 +121,8 @@ setup: (editor) => {
 
 If a UI component doesn't set `+context+`, it uses `+mode:design+`. This means it is enabled when the editor is in design mode, which is the default mode. If the context identifier can't be understood, such as if the identifier is misspelled, the component falls back to `+mode:design+`.
 
+The `+enabled+` option on a UI component also affects this. A component with `+enabled: false+` is disabled when it is first shown, even if its context is met.
+
 When the editor is disabled due to the xref:editor-important-options.adoc#disabled[`+disabled+`] option being set to `+true+`, all UI components that use `+context+` are disabled, including components set to `+any+`.
 
 [[where-to-use-context]]

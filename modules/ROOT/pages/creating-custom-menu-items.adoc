@@ -1,51 +1,48 @@
-= Creating custom menu items
-:navtitle: Creating custom menu items
-:description: This section demonstrates different types of menu items.
+= Menu items
+:navtitle: Menu items
+:description: Create custom menu items in {productname}: basic, nested, and toggle menu items, registered with editor.ui.registry.
 :keywords: menu, menuitem, menuitems
 
-== Use Cases
+Menu items are used in {productname} menubar menus and the context menu. Use custom menu items to support custom behaviors required by your application or to simplify a series of actions users do repeatedly.
 
-* Create a shortcut for an action or a series of actions that the user repeatedly does.
-* Create a button for custom behavior.
+Register a custom menu item with the UI registry API, `+editor.ui.registry+`, in the `+setup+` callback option or a custom plugin. See xref:ui-concepts-registering.adoc[Registering components].
 
-== How to create custom menu items
-
-The methods for adding custom menu items are in the UI Registry part of the editor API editor.ui.registry. The API has three methods for adding menu items:
-
-* `+editor.ui.registry.addMenuItem(identifier, configuration)+`
-* `+editor.ui.registry.addNestedMenuItem(identifier, configuration)+`
-* `+editor.ui.registry.addToggleMenuItem(identifier, configuration)+`
-
-The two arguments these methods take are:
-
-* `+identifier+` - a unique name for the button
-* `+configuration+` - an object containing your configuration for that button.
-
-Define the custom toolbar button with the `+setup+` callback of the {productname} configuration to add it to the editor. This callback is invoked automatically for every initialized editor instance. Access to the UI registry API occurs when the callback receives a reference to the editor instance as its argument.
-
-=== Example of adding a custom menu item
-
-[source,js]
-----
-tinymce.init({
-  selector: '#editor',
-  menu: {
-    custom: { title: 'Custom Menu', items: 'undo redo myCustomMenuItem' }
-  },
-  menubar: 'file edit custom',
-  setup: (editor) => {
-    editor.ui.registry.addMenuItem('myCustomMenuItem', {
-      text: 'My Custom Menu Item',
-      onAction: () => alert('Menu item clicked')
-    });
-  }
-});
-----
-
-NOTE: The identifier used to create the menu item must be included in the xref:menus-configuration-options.adoc#menu[`+menu+`] option in the {productname} configuration for it to be added to the menubar's menus. It will not be added to the menubar's menus if `+menu+` is not configured correctly.
+Then add it to the editor by including its identifier in the xref:menus-configuration-options.adoc#menu[`+menu+`] option for menubar menus, or in the xref:contextmenu.adoc[`+contextmenu+`] option for the context menu.
 
 == Interactive example
 
-This example shows you how to add some simple menu items to a new "custom" menu.
+This example adds a basic, nested, and toggle menu item to a Tasks menu in the menubar, and to the context menu. The menu items set and style task status labels. Follow the instructions in the editor to try each one.
 
-liveDemo::custom-menu-item[]
+liveDemo::custom-menu-item[height="500"]
+
+[[types-of-menu-items]]
+== Types of menu items
+
+Each type of menu item has its own registry method and instance API. For how instance APIs work, see xref:ui-concepts-setup-and-api.adoc#instance-api[Instance API].
+
+[[basic-menu-item]]
+=== Basic menu item
+
+A menu item that runs a function when clicked.
+
+* Registry method: xref:apis/tinymce.editor.ui.registry.adoc#addMenuItem[`+editor.ui.registry.addMenuItem(identifier, configuration)+`]
+* Instance API: `+isEnabled+`, `+setEnabled+`
+* Details: xref:custom-basic-menu-items.adoc[Basic menu item]
+
+[[toggle-menu-item]]
+=== Toggle menu item
+
+A menu item with an on and off state. A checkmark shows when it is on.
+
+* Registry method: xref:apis/tinymce.editor.ui.registry.adoc#addToggleMenuItem[`+editor.ui.registry.addToggleMenuItem(identifier, configuration)+`]
+* Instance API: `+isEnabled+`, `+setEnabled+`, `+isActive+`, `+setActive+`
+* Details: xref:custom-toggle-menu-items.adoc[Toggle menu item]
+
+[[nested-menu-item]]
+=== Nested menu item
+
+A menu item that opens a submenu. Register the submenu once, then reuse it in any menubar, context menu, or toolbar button menu.
+
+* Registry method: xref:apis/tinymce.editor.ui.registry.adoc#addNestedMenuItem[`+editor.ui.registry.addNestedMenuItem(identifier, configuration)+`]
+* Instance API: `+isEnabled+`, `+setEnabled+`, `+setTooltip+`, `+setIconFill+`
+* Details: xref:custom-nested-menu-items.adoc[Nested menu item]

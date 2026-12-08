@@ -64,21 +64,3 @@ A button that opens a pop-up of other toolbar buttons. Only works when `+toolbar
 * Registry method: xref:apis/tinymce.editor.ui.registry.adoc#addGroupToolbarButton[`+editor.ui.registry.addGroupToolbarButton(identifier, configuration)+`]
 * Instance API: `+isEnabled+`, `+setEnabled+`, `+setText+`, `+setIcon+`
 * Details: xref:custom-group-toolbar-button.adoc[Group toolbar button]
-
-
-== Example of adding a basic button that triggers an alert when clicked
-
-[source,js]
-----
-tinymce.init({
-  selector: '#editor',
-  toolbar: 'myCustomToolbarButton',
-  setup: (editor) => {
-    editor.ui.registry.addButton('myCustomToolbarButton', {
-      text: 'My Custom Button',
-      onAction: () => alert('Button clicked!')
-    });
-  }
-});
-----
-

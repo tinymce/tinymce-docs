@@ -15,6 +15,7 @@ include::partial$misc/admon-releasenotes-for-stable.adoc[]
 
 // Remove sections and section boilerplates as necessary.
 // Pluralise as necessary or remove the placeholder plural marker.
+* xref:premium-plugins-composer[Premium plugins now available via Composer]
 * xref:new-premium-plugin<s>[New Premium plugin<s>]
 * xref:new-open-source-plugin<s>[New Open Source plugin<s>]
 * xref:accompanying-premium-plugin-changes[Accompanying Premium plugin changes]
@@ -28,6 +29,15 @@ include::partial$misc/admon-releasenotes-for-stable.adoc[]
 * xref:security-fixes[Security fixes]
 * xref:deprecated[Deprecated]
 * xref:known-issues[Known issues]
+
+
+[[premium-plugins-composer]]
+== Premium plugins now available via Composer
+// #TINYMCE-15028
+
+{productname} {release-version} introduces the `+tinymce/tinymce-premium+` Composer package, which gives commercial customers the premium plugins, skins, icons, and language packs directly from Packagist. The package is available for download at link:https://packagist.org/packages/tinymce/tinymce-premium[https://packagist.org/packages/tinymce/tinymce-premium].
+
+To get started with premium plugins in a PHP project, see: xref:php-projects.adoc#install-premium-plugins[Installing {productname} with Composer].
 
 
 [[new-premium-plugin<s>]]
@@ -70,6 +80,79 @@ The {productname} {release-version} release includes an accompanying release of 
 // CCFR here.
 
 For information on the **<Premium plugin name 1>** plugin, see: xref:<plugincode>.adoc[<Premium plugin name 1>].
+
+=== Suggested Edits
+
+The {productname} {release-version} release includes an accompanying release of the **Suggested Edits** premium plugin.
+
+**Suggested Edits** includes the following improvement.
+
+==== Edits made to another user's pending suggestion are now kept as a separate suggestion attributed to the editing user, instead of being merged into the original suggestion
+// #TINYMCE-15239
+
+Previously, an edit made inside another user's pending suggestion did not stay separate. Typing inside a suggested insertion split the original suggestion into several pieces, and some edits merged into it and were credited to its author. Reviews of content edited by more than one user were hard to follow. One suggestion could appear as several unrelated cards, and changes could be credited to the wrong user.
+
+In {productname} {release-version}, an edit made inside another user's pending suggestion is recorded as a separate suggestion. The new suggestion is attributed to the user who made the edit and is placed within the original suggestion, which stays whole. In the Review edits view, each change keeps its own card and its correct author, so a review shows who changed what.
+
+For information on the **Suggested Edits** plugin, see: xref:suggestededits.adoc[Suggested Edits].
+
+=== TinyMCE AI
+
+The {productname} {release-version} release includes an accompanying release of the **TinyMCE AI** premium plugin.
+
+**TinyMCE AI** includes the following improvement, fixes and additions.
+
+==== AI Chat and AI Review in decoupled mode were laid out left-to-right when the editor used a right-to-left language
+// #TINYMCE-15162
+
+Previously, with the xref:ui-localization.adoc#language[`+language+`] option set to a right-to-left language, such as Arabic, AI Chat and AI Review in xref:tinymceai.adoc#decoupled-mode[decoupled mode] were laid out left-to-right. The text was translated, but the elements and text were aligned as for a left-to-right language, such as English. The layout of both apps was incorrect for users of right-to-left languages.
+
+In {productname} {release-version}, AI Chat and AI Review in decoupled mode follow the direction of the editor language. With a right-to-left language, both apps are laid out right-to-left, with the close button on the left and the text aligned to the right.
+
+==== The AI assistant now takes enabled features into account
+// #TINYMCE-14989
+
+Previously, the AI service did not know which plugins the editor loaded or how those plugins were configured. AI Chat did not always create, change, or remove content for plugins such as Checklist, Footnotes, Comments, Lists, and Table of Contents in the format those plugins use.
+
+In {productname} {release-version}, AI Chat uses built-in skills for features such as checklists, footnotes, lists, and tables of contents. A skill describes the markup that a feature uses, so AI Chat creates, changes, and removes content for that feature in the format {productname} expects. To enable the skills, the **TinyMCE AI** plugin sends the editor configuration to the AI service with each Chat message that includes the current document. The editor configuration lists which of these features the editor loads, the values of some of their options, and the {productname} version. Built-in skills are available with the {cloudname}-hosted AI service.
+
+For information on the **TinyMCE AI** plugin, see: xref:tinymceai-skills.adoc[Skills].
+
+==== New Context Library support in Chat, custom Quick Actions, and integrator-defined Reviews
+// #TINYMCE-15060, #TINYMCE-15073, #TINYMCE-15074, #TINYMCE-15075, #TINYMCE-15076
+
+An earlier release of the AI service added the Context Library, which stores reusable prompts and reference files, such as a house style guide, as named contexts. A context keeps instructions and reference material in one place, so the same guidance can reach many requests without being repeated in each prompt or conversation.
+
+{productname} {release-version} integrates the Context Library with the **TinyMCE AI** plugin. The editor configuration can now reference contexts in Chat, custom Quick Actions, and integrator-defined Reviews, and the AI service attaches the prompts and files of each referenced context to the request:
+
+* **Chat**: xref:tinymceai.adoc#tinymceai_chat_fetch_sources[`+tinymceai_chat_fetch_sources+`] accepts sources with `+type: 'context'+`, and xref:tinymceai.adoc#tinymceai_chat_fetch_source[`+tinymceai_chat_fetch_source+`] can return a context reference. A context source can also be listed in `+defaults+` to attach it to every new conversation. Contexts used in a conversation appear with their labels when the conversation is reopened from Chat history.
+* **Custom Quick Actions**: actions of type `+action+` in xref:tinymceai.adoc#tinymceai_quickactions_custom[`+tinymceai_quickactions_custom+`], and the `+TinyMCEAIQuickActionCustom+` command, accept a `+contexts+` property.
+* **Integrator-defined reviews**: reviews of type `+simple+`, `+list+`, and `+input+` in xref:tinymceai.adoc#integrator-defined-reviews[`+tinymceai_reviews+`] accept a `+contexts+` property.
+
+A reference can attach a whole context, or one prompt or one file from it. Contexts are created and managed from a back end through the Context Admin API.
+
+[IMPORTANT]
+====
+Each context that the editor references requires the `+ai:contexts:<contextId>+` permission, or `+ai:contexts:*+`, in the JWT that the token endpoint returns. Existing token endpoints do not include these permissions, so requests that reference a context fail until the token endpoint adds them. Managing contexts requires `+ai:admin+`. A token returned to the editor must never include this permission.
+====
+
+For information on the Context Library, see xref:tinymceai-context-library.adoc[Context Library]. For the permissions, see xref:tinymceai-permissions.adoc#context-library-permissions[Context Library permissions].
+
+==== The AI sidebar could not be closed in grouped editors when the `+sidebar_show+` option was set, as every editor in the group opened a sidebar of its own
+// #TINYMCE-15103
+
+Previously, in a xref:tinymceai-multi-editor.adoc[multi-editor group], every editor opened a sidebar of its own when the xref:customsidebar.adoc#sidebar_show[`+sidebar_show+`] option named a **TinyMCE AI** sidebar, such as `+tinymceai-chat+`. Closing the sidebar did not close the sidebars opened by the other editors, so a sidebar always stayed open.
+
+In {productname} {release-version}, only the first editor of the group opens the shared sidebar set by `+sidebar_show+`. The other editors of the group no longer open separate sidebars, so the group shows one sidebar, and closing it works as expected.
+
+==== Pressing `+Esc+` while a tooltip was open in the TinyMCE AI sidebar moved focus away instead of only closing the tooltip
+// #TINYMCE-14659
+
+Previously, when focus was in a **TinyMCE AI** sidebar, such as in the AI Chat prompt input, pressing *Esc* while a tooltip was open closed the tooltip and also moved focus away. This happened for tooltips in the sidebar and for tooltips on editor toolbar buttons. Keyboard users then had to move focus back before they could continue.
+
+In {productname} {release-version}, pressing *Esc* while a tooltip is open closes only the tooltip, and focus stays where it was. When no tooltip is open, pressing *Esc* works as before.
+
+For information on the **TinyMCE AI** plugin, see: xref:tinymceai.adoc[TinyMCE AI].
 
 
 [[accompanying-premium-plugin-end-of-life-announcement]]
@@ -116,6 +199,13 @@ For information on using Enhanced Skins & Icon Packs, see: xref:enhanced-skins-a
 
 // CCFR here.
 
+=== Screen readers now announce how many suggestions a dialog URL field has, or that there are none
+// #TINYMCE-10975
+
+Previously, screen readers did not announce the number of suggestions for a URL field in a dialog, such as the *URL* field in the Link dialog. Screen reader users could not tell how many suggestions were available, or that no suggestion matched the typed value.
+
+In {productname} {release-version}, when a user types in a dialog URL field or opens its list of suggestions, screen readers announce the number of suggestions, such as "3 suggestions are available", or announce "No suggestions" when no suggestion matches the typed value. The announcement applies to the Link, Image, Media, and Page Embed dialogs, and to custom dialogs that use the xref:dialog-components.adoc#urlinput[`+urlinput+`] component. Screen readers announce the number of suggestions only when the xref:content-behavior-options.adoc#typeahead_urls[`+typeahead_urls+`] option is `+true+`, which is the default.
+
 
 [[additions]]
 == Additions
@@ -131,6 +221,39 @@ For information on using Enhanced Skins & Icon Packs, see: xref:enhanced-skins-a
 // #TINYMCE-9866
 
 In {productname} {release-version}, the xref:dialog-components.adoc#sizeinput[`+sizeinput+`] dialog component has a new optional xref:dialog-components.adoc#sizeinput-ratio[`+ratio+`] option. Custom dialogs can use it to keep proportions when the width or height field is empty, in the same way as the image dialog.
+
+=== New `+tags+` property for registered options and new `+editor.options.getTaggedOptions()+` API that returns the tagged options with their current values, optionally filtered by their tags
+// #TINYMCE-14989
+
+Previously, options registered with `+editor.options.register()+` could not be grouped. There was no way to get a set of related options and their current values in a single call.
+
+In {productname} {release-version}, the option specification passed to xref:apis/tinymce.editoroptions.adoc#register[`+editor.options.register()+`] accepts an optional `+tags+` array of strings. The new xref:apis/tinymce.editoroptions.adoc#getTaggedOptions[`+editor.options.getTaggedOptions()+`] method returns every registered option that has at least one tag, as an object with the option `+name+`, its current `+value+`, and its `+tags+`. To return only some options, pass a filter object with a `+tags+` array. The method then returns only the options that have at least one of the listed tags.
+
+[source,js]
+----
+tinymce.init({
+  selector: 'textarea',  // change this value according to your HTML
+  setup: (editor) => {
+    editor.options.register('custom_tagged_option', {
+      processor: 'string',
+      default: 'value',
+      tags: [ 'custom_feature', 'content' ]
+    });
+
+    editor.on('init', () => {
+      // Logs [ { name: 'custom_tagged_option', value: 'value', tags: [ 'custom_feature', 'content' ] } ]
+      console.log(editor.options.getTaggedOptions({ tags: [ 'custom_feature' ] }));
+    });
+  }
+});
+----
+
+=== New `+numlist+` and `+bullist+` menu items in the `+lists+` plugin, added to the default `+Format+` menu
+// #TINYMCE-15329
+
+Previously, the Lists plugin provided `+numlist+` and `+bullist+` toolbar buttons but no matching menu items. Integrators could not add numbered list or bullet list controls to a menu, and the default *Format* menu had no list items.
+
+In {productname} {release-version}, the Lists plugin provides the xref:lists.adoc#menu-items[`+numlist+` and `+bullist+`] menu items, labeled *Numbered list* and *Bullet list*, and the default *Format* menu includes them. Each menu item formats the selection as a list, or removes the list when the selection is already in a list of that type. With the List Styles plugin, each menu item opens a grid of the list styles set by the xref:advlist.adoc#advlist_number_styles[`+advlist_number_styles+`] or xref:advlist.adoc#advlist_bullet_styles[`+advlist_bullet_styles+`] option. Selecting the style of the current list removes the list. When the option sets only one style, the menu item applies that style directly, without a grid.
 
 
 [[changes]]
@@ -171,6 +294,55 @@ In {productname} {release-version}, the xref:dialog-components.adoc#sizeinput[`+
 Previously, the constrain proportions lock in the image dialog had no effect when the image had no width or height, or when one of the two size fields was cleared. Typing a size into the empty field left the other field unchanged. As a result, users could not resize these images while keeping the proportions, and had to work out the matching size by hand.
 
 In {productname} {release-version}, the constrain proportions lock uses the original proportions of the image when one of the size fields is empty. Opening and saving the dialog does not add a width or height to the image, and entering a single size still leaves the other field empty so the image scales naturally.
+
+=== The autosave plugin threw an error when another editor on the page had not finished initializing, so no editor on the page stored a draft or showed the unsaved changes warning when navigating away
+// #TINYMCE-15158
+
+Previously, when a page had more than one editor with the Autosave plugin, and one of those editors had not finished loading when the user left the page, the plugin threw an error. No editor on the page stored a draft or showed the warning about unsaved changes, so users could lose their work.
+
+In {productname} {release-version}, the Autosave plugin skips editors that have not finished loading or have been removed. The other editors on the page store their drafts and show the xref:autosave.adoc#autosave_ask_before_unload[unsaved changes warning] as expected.
+
+=== The `+hasDraft+` API reported a draft when only its timestamp was stored, so `+restoreDraft+` could replace the editor content with an empty string
+// #TINYMCE-15158
+
+Previously, the xref:autosave.adoc#apis[`+hasDraft()+`] method of the Autosave plugin returned `+true+` when browser storage held the timestamp of a draft but not the draft itself. The *Restore last draft* toolbar button and menu item were enabled, and restoring the draft replaced the editor content with an empty string.
+
+In {productname} {release-version}, `+hasDraft()+` returns `+true+` only when a draft is stored, and `+restoreDraft()+` changes the editor content only when there is a draft to restore.
+
+=== The `+storeDraft+` API threw an error when the draft could not be written, such as when browser storage was full, and could leave a partly written draft behind
+// #TINYMCE-15158
+
+Previously, when the Autosave plugin could not write a draft to browser storage, such as when the storage was full, the xref:autosave.adoc#apis[`+storeDraft()+`] method threw an error. When the plugin wrote the draft but not its timestamp, the incomplete draft stayed in browser storage.
+
+In {productname} {release-version}, `+storeDraft()+` logs a warning to the browser console instead of throwing an error, and removes any partly written draft.
+
+=== The `+autosave_interval+` and `+autosave_retention+` options misread unsupported values, such as reading `+1h+` as 1 millisecond
+// #TINYMCE-15158
+
+Previously, the xref:autosave.adoc#autosave_interval[`+autosave_interval+`] and xref:autosave.adoc#autosave_retention[`+autosave_retention+`] options accepted any string, and misread values in an unsupported format. For example, the plugin read `+'1h'+` as 1 millisecond, so `+autosave_interval: '1h'+` checked for a draft to store every millisecond, and `+autosave_retention: '1h'+` expired each draft as soon as it was stored.
+
+In {productname} {release-version}, both options accept only a whole number of milliseconds, optionally followed by `+s+` for seconds or `+m+` for minutes, such as `+'30s'+`. For any other value, {productname} logs a warning to the browser console and uses the default value: `+'30s'+` for `+autosave_interval+` and `+'20m'+` for `+autosave_retention+`.
+
+=== The `+RemoveDraft+` event fired even when there was no draft to remove, and the `+StoreDraft+`, `+RestoreDraft+`, and `+RemoveDraft+` events were missing from the editor event types
+// #TINYMCE-15158
+
+Previously, the Autosave plugin fired the `+RemoveDraft+` event each time it removed a draft, even when no draft was stored. The xref:autosave.adoc#events[Autosave events] were also missing from the editor event types in the {productname} TypeScript definitions, so TypeScript did not check event handlers for these events.
+
+In {productname} {release-version}, the `+RemoveDraft+` event fires only when a stored draft is removed, and the `+StoreDraft+`, `+RestoreDraft+`, and `+RemoveDraft+` events are part of the editor event types.
+
+=== Screen readers now announce dialog URL field suggestions as a list box of options, with the highlighted option selected
+// #TINYMCE-15100
+
+Previously, screen readers announced the list of suggestions for a URL field in a dialog, such as the *URL* field in the Link dialog, as a menu. Screen reader users heard the wrong type of control, and the highlighted suggestion was not marked as selected.
+
+In {productname} {release-version}, screen readers announce the suggestions as a list box of options, and announce the highlighted option as selected. The list takes its name from the label of the field, such as *URL*. The visible list of suggestions does not change. The fix applies to the Link, Image, Media, and Page Embed dialogs, and to custom dialogs that use the xref:dialog-components.adoc#urlinput[`+urlinput+`] component.
+
+=== Screen readers now announce dialog URL fields as plain text fields when URL suggestions are turned off
+// #TINYMCE-10975
+
+Previously, screen readers announced URL fields in dialogs as combo boxes even when the xref:content-behavior-options.adoc#typeahead_urls[`+typeahead_urls+`] option was set to `+false+`, which turns off URL suggestions. Screen reader users expected a list of suggestions that the field did not have.
+
+In {productname} {release-version}, when `+typeahead_urls+` is `+false+`, screen readers announce dialog URL fields as plain text fields. The fix applies to the Link, Image, Media, and Page Embed dialogs, and to custom dialogs that use the xref:dialog-components.adoc#urlinput[`+urlinput+`] component.
 
 
 [[security-fixes]]

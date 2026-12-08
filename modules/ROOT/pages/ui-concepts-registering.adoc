@@ -1,0 +1,117 @@
+= Registering UI components
+:navtitle: Registering components
+:description: Register custom toolbar buttons, menu items, and other UI components with the editor's UI registry, in the setup callback option or a custom plugin.
+:keywords: editor.ui.registry, ui registry, register, setup, custom plugin, addButton, addMenuItem
+
+Most custom UI components are registered with the editor's UI registry, xref:apis/tinymce.editor.ui.registry.adoc[`+editor.ui.registry+`]. Each `+add+` method takes an identifier and a configuration object. After a component is registered, use its identifier to place it in the editor's configuration. For example, add a toolbar button's identifier to the `+toolbar+` option.
+
+[[registering-components]]
+== Registering components
+
+There are two options for registering custom UI components. Both give access to the editor instance.
+
+* The xref:editor-important-options.adoc#setup[`+setup+`] callback option. Its function runs before the editor is rendered, and receives the editor.
+* A xref:creating-a-plugin.adoc[custom plugin]. The function passed to `+tinymce.PluginManager.add()+` receives the editor.
+
+.Example: registering a toolbar button in the `+setup+` callback option
+[source,js]
+----
+tinymce.init({
+  selector: 'textarea',
+  toolbar: 'myButton',
+  setup: (editor) => {
+    editor.ui.registry.addButton('myButton', {
+      text: 'My button',
+      onAction: () => editor.insertContent('Hello')
+    });
+  }
+});
+----
+
+.Example: registering the same button in a custom plugin
+[source,js]
+----
+tinymce.PluginManager.add('myplugin', (editor) => {
+  editor.ui.registry.addButton('myButton', {
+    text: 'My button',
+    onAction: () => editor.insertContent('Hello')
+  });
+});
+----
+
+For how to load a custom plugin, see xref:creating-a-plugin.adoc[Creating custom plugins].
+
+[[registry-methods]]
+== Registry methods
+
+[cols="1,2"]
+|===
+|Method |Registers
+
+|xref:apis/tinymce.editor.ui.registry.adoc#addButton[`+addButton+`]
+|A xref:custom-basic-toolbar-button.adoc[basic toolbar button].
+
+|xref:apis/tinymce.editor.ui.registry.adoc#addToggleButton[`+addToggleButton+`]
+|A xref:custom-toggle-toolbar-button.adoc[toggle toolbar button].
+
+|xref:apis/tinymce.editor.ui.registry.adoc#addMenuButton[`+addMenuButton+`]
+|A xref:custom-menu-toolbar-button.adoc[menu toolbar button].
+
+|xref:apis/tinymce.editor.ui.registry.adoc#addSplitButton[`+addSplitButton+`]
+|A xref:custom-split-toolbar-button.adoc[split toolbar button].
+
+|xref:apis/tinymce.editor.ui.registry.adoc#addGroupToolbarButton[`+addGroupToolbarButton+`]
+|A xref:custom-group-toolbar-button.adoc[group toolbar button].
+
+|xref:apis/tinymce.editor.ui.registry.adoc#addMenuItem[`+addMenuItem+`]
+|A xref:custom-basic-menu-items.adoc[basic menu item].
+
+|xref:apis/tinymce.editor.ui.registry.adoc#addNestedMenuItem[`+addNestedMenuItem+`]
+|A xref:custom-nested-menu-items.adoc[nested menu item].
+
+|xref:apis/tinymce.editor.ui.registry.adoc#addToggleMenuItem[`+addToggleMenuItem+`]
+|A xref:custom-toggle-menu-items.adoc[toggle menu item].
+
+|xref:apis/tinymce.editor.ui.registry.adoc#addContextToolbar[`+addContextToolbar+`]
+|A xref:contexttoolbar.adoc[context toolbar].
+
+|xref:apis/tinymce.editor.ui.registry.adoc#addContextForm[`+addContextForm+`]
+|A xref:contextform.adoc[context form].
+
+|xref:apis/tinymce.editor.ui.registry.adoc#addContextMenu[`+addContextMenu+`]
+|A xref:contextmenu.adoc[context menu] section.
+
+|xref:apis/tinymce.editor.ui.registry.adoc#addAutocompleter[`+addAutocompleter+`]
+|An xref:autocompleter.adoc[autocompleter].
+
+|xref:apis/tinymce.editor.ui.registry.adoc#addSidebar[`+addSidebar+`]
+|A xref:customsidebar.adoc[sidebar].
+
+|xref:apis/tinymce.editor.ui.registry.adoc#addView[`+addView+`]
+|A xref:custom-view.adoc[view].
+
+|xref:apis/tinymce.editor.ui.registry.adoc#addIcon[`+addIcon+`]
+|An xref:ui-concepts-icons.adoc[icon].
+
+|xref:apis/tinymce.editor.ui.registry.adoc#addContext[`+addContext+`]
+|A custom xref:context.adoc[context] to control when UI components are enabled and disabled.
+|===
+
+[[using-registered-components]]
+== Using registered components
+
+Registering a toolbar button or menu item doesn't add it to the editor. To use it in the editor UI, add its identifier to an option:
+
+* Toolbar buttons: the xref:toolbar-configuration-options.adoc#toolbar[`+toolbar+`] or the `+items+` of a xref:contexttoolbar.adoc[context toolbar].
+* Menu items: the xref:menus-configuration-options.adoc#menu[`+menu+`] option for menubar menus, or the xref:contextmenu.adoc[`+contextmenu+`] option.
+
+Other components, such as context toolbars and sidebars, have their own rules for when they appear. See the page for each one.
+
+[[components-that-arent-registered]]
+== Components that aren't registered
+
+Some custom UI is opened with an API call instead of being registered:
+
+* Dialogs: `+editor.windowManager.open()+`. See xref:dialog.adoc[Creating custom dialogs].
+* Notifications: `+editor.notificationManager.open()+`. See xref:creating-custom-notifications.adoc[Notifications].
+* Annotations: `+editor.annotator.register()+`. See xref:annotations.adoc[Annotations].

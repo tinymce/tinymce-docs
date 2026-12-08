@@ -75,7 +75,7 @@ For information on the **<Premium plugin name 1>** plugin, see: xref:<plugincode
 
 The {productname} {release-version} release includes an accompanying release of the **TinyMCE AI** premium plugin.
 
-**TinyMCE AI** includes the following fix and additions.
+**TinyMCE AI** includes the following addition, improvement, and fixes.
 
 ==== New Context Library support in Chat, custom Quick Actions, and integrator-defined Reviews
 // #TINYMCE-15060, #TINYMCE-15073, #TINYMCE-15074, #TINYMCE-15075, #TINYMCE-15076
@@ -84,11 +84,30 @@ An earlier release of the AI service added the Context Library, which stores reu
 
 {productname} {release-version} integrates the Context Library with the **TinyMCE AI** plugin. The editor configuration can now reference contexts in Chat, custom Quick Actions, and integrator-defined Reviews, and the AI service attaches the prompts and files of each referenced context to the request:
 
-* **Chat**: xref:tinymceai.adoc#tinymceai_chat_fetch_sources[`+tinymceai_chat_fetch_sources+`] accepts sources with `+type: 'context'+`, and xref:tinymceai.adoc#tinymceai_chat_fetch_source[`+tinymceai_chat_fetch_source+`] can return a context reference. A context source can also be listed in `+defaults+` to attach it to every new conversation. Contexts used in a conversation appear with their labels when the conversation is reopened from Chat history.
+* **Chat**: xref:tinymceai.adoc#tinymceai_chat_fetch_sources[`+tinymceai_chat_fetch_sources+`] accepts sources with `+type: 'context'+`, and xref:tinymceai.adoc#tinymceai_chat_fetch_source[`+tinymceai_chat_fetch_source+`] can return a context reference. A context source can also be listed in `+defaults+` to attach it to every new conversation. Contexts used in a conversation, other than hidden default sources, appear with their labels when the conversation is reopened from Chat history.
 * **Custom Quick Actions**: actions of type `+action+` in xref:tinymceai.adoc#tinymceai_quickactions_custom[`+tinymceai_quickactions_custom+`], and the `+TinyMCEAIQuickActionCustom+` command, accept a `+contexts+` property.
 * **Integrator-defined reviews**: reviews of type `+simple+`, `+list+`, and `+input+` in xref:tinymceai.adoc#integrator-defined-reviews[`+tinymceai_reviews+`] accept a `+contexts+` property.
 
 A reference can attach a whole context, or one prompt or one file from it. Contexts are created and managed from a back end through the Context Admin API.
+
+==== Chat default sources can now be hidden, made non-removable, or added without a sources menu entry
+// #TINYMCE-15292, #TINYMCE-15298, #TINYMCE-15360, #TINYMCE-15361
+
+Previously, each default source that xref:tinymceai.adoc#tinymceai_chat_fetch_sources[`+tinymceai_chat_fetch_sources+`] listed in `+defaults+` had to be a source in the sources menu. Every default source appeared as a tag in the Chat sidebar, and users could remove it from the conversation.
+
+In {productname} {release-version}, an item in `+defaults+` can also be an object:
+
+* A xref:tinymceai.adoc#sources-menu-default-sources[sources menu default source] sets `+hidden+` or `+removable+` for a source listed in the sources menu.
+* A xref:tinymceai.adoc#standalone-default-sources[standalone default source] adds a source, with its own `+label+` and `+type+`, that the sources menu does not list.
+
+With `+hidden: true+`, the plugin still sends the source to the AI service, but shows no tag in the Chat sidebar or in xref:tinymceai-chat.adoc#chat-history[Chat history]. With `+removable: false+`, users cannot remove the source from the conversation. Both properties work for files, web resources, and xref:tinymceai-context-library.adoc[Context Library] contexts.
+
+[IMPORTANT]
+====
+Each context that the editor references requires the `+ai:contexts:<contextId>+` permission, or `+ai:contexts:*+`, in the JWT that the token endpoint returns. Existing token endpoints do not include these permissions, so requests that reference a context fail until the token endpoint adds them. Managing contexts requires `+ai:admin+`. A token returned to the editor must never include this permission.
+====
+
+For information on the Context Library, see xref:tinymceai-context-library.adoc[Context Library]. For the permissions, see xref:tinymceai-permissions.adoc#context-library-permissions[Context Library permissions].
 
 [IMPORTANT]
 ====

@@ -3,7 +3,7 @@
 :description: Custom UI components get the same accessibility, keyboard navigation, translation, and state handling as the editor's own UI.
 :keywords: accessibility, aria, keyboard navigation, screen reader, translation, rtl, custom ui, built-in
 
-{productname}'s own UI is built with the same UI registry API as custom UI components. For example, the core *Bold*, *Italic*, and *Underline* toolbar buttons are registered with `+editor.ui.registry.addToggleButton()+`, and their menu items with `+editor.ui.registry.addMenuItem()+`. This means that custom components are rendered by the same code as the editor's own UI, and get the same built-in functionality.
+{productname}'s own UI is built with the same UI registry API as custom UI components. For example, the core *Bold*, *Italic*, and *Underline* toolbar buttons are registered with `+editor.ui.registry.addToggleButton()+`, and the matching menu items with `+editor.ui.registry.addMenuItem()+`. This means that custom components are rendered by the same code as the editor's own UI, and get the same built-in functionality.
 
 [[accessibility]]
 == Accessibility
@@ -19,7 +19,7 @@
 |Component |Accessible name
 
 |Toolbar buttons
-|The `+tooltip+`. If there is no tooltip, {productname} does not set an accessible name, so a button with `+text+` is named by its visible text.
+|The `+tooltip+`. If there is no tooltip, {productname} does not set an accessible name, so a button with `+text+` is named by the visible text.
 
 |Menu items and autocompleter items
 |The `+text+`.
@@ -61,7 +61,7 @@ For more information about keyboard navigation in {productname}, see xref:tinymc
 [[enabled-state]]
 == Enabled state
 
-{productname} enables and disables custom components as the editor's state changes, based on their `+context+` property. For example, by default a custom toolbar button is disabled when the editor is in readonly mode. All components are disabled when the editor is disabled with the xref:editor-important-options.adoc#disabled[`+disabled+`] option. See xref:context.adoc[Enabling and disabling components].
+{productname} enables and disables custom components as the editor's state changes, based on the `+context+` property of each component. For example, by default a custom toolbar button is disabled when the editor is in readonly mode. All components are disabled when the editor is disabled with the xref:editor-important-options.adoc#disabled[`+disabled+`] option. See xref:context.adoc[Enabling and disabling components].
 
 [[styling]]
 == Styling

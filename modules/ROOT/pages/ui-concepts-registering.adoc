@@ -3,14 +3,14 @@
 :description: Register custom toolbar buttons, menu items, and other UI components with the editor's UI registry, in the setup callback option or a custom plugin.
 :keywords: editor.ui.registry, ui registry, register, setup, custom plugin, addButton, addMenuItem
 
-Most custom UI components are registered with the editor's UI registry, xref:apis/tinymce.editor.ui.registry.adoc[`+editor.ui.registry+`]. Each `+add+` method takes an identifier and a configuration object. After a component is registered, use its identifier to place it in the editor's configuration. For example, add a toolbar button's identifier to the `+toolbar+` option.
+Most custom UI components are registered with the editor's UI registry, xref:apis/tinymce.editor.ui.registry.adoc[`+editor.ui.registry+`]. Each `+add+` method takes an identifier and a configuration object. After a component is registered, use the component identifier to place it in the editor's configuration. For example, add a toolbar button's identifier to the `+toolbar+` option.
 
 [[registering-components]]
 == Registering components
 
 There are two options for registering custom UI components. Both give access to the editor instance.
 
-* The xref:editor-important-options.adoc#setup[`+setup+`] callback option. Its function runs before the editor is rendered, and receives the editor.
+* The xref:editor-important-options.adoc#setup[`+setup+`] callback option. The `+setup+` function runs before the editor is rendered, and receives the editor.
 * A xref:creating-a-plugin.adoc[custom plugin]. The function passed to `+tinymce.PluginManager.add()+` receives the editor.
 
 .Example: registering a toolbar button in the `+setup+` callback option
@@ -104,8 +104,8 @@ Registering a component does not always add it to the editor UI. This is how eac
 
 * *Toolbar buttons*: add the identifier to the xref:toolbar-configuration-options.adoc#toolbar[`+toolbar+`] option or the `+items+` of a xref:contexttoolbar.adoc[context toolbar].
 * *Menu items*: add the identifier to the xref:menus-configuration-options.adoc#menu[`+menu+`] option for menubar menus, or the xref:contextmenu.adoc[`+contextmenu+`] option.
-* *Context toolbars*: shown when their `+predicate+` matches. See xref:contexttoolbar.adoc[Context toolbar].
-* *Context forms*: shown when their `+predicate+` matches. A context form with a `+launch+` button can also be opened from a context toolbar, using the button `+form:<identifier>+`. See xref:contextform.adoc[Context forms].
+* *Context toolbars*: shown when the `+predicate+` matches. See xref:contexttoolbar.adoc[Context toolbar].
+* *Context forms*: shown when the `+predicate+` matches. A context form with a `+launch+` button can also be opened from a context toolbar, using the button `+form:<identifier>+`. See xref:contextform.adoc[Context forms].
 * *Context menu sections*: add the identifier to the xref:contextmenu.adoc[`+contextmenu+`] option.
 * *Autocompleters*: shown when the user types the autocompleter's `+trigger+` string. See xref:autocompleter.adoc[Autocompleter].
 * *Sidebars*: registering a sidebar also creates a toolbar button with the same identifier, which opens and closes the sidebar. Add that button to the toolbar. See xref:customsidebar.adoc[Sidebars].

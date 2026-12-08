@@ -7,7 +7,7 @@ Toolbar buttons are used in the {productname} toolbar and context toolbars. Use 
 
 Register a custom toolbar button with the UI registry API, `+editor.ui.registry+`, in the `+setup+` callback option or a custom plugin. See xref:ui-concepts-registering.adoc[Registering components].
 
-Then add it to the editor by including its identifier in the `+toolbar+` option, adding it to a custom xref:contexttoolbar.adoc[context toolbar], or adding it to one of the ready-made context toolbars in the xref:quickbars.adoc[Quick Toolbars] plugin.
+Then add it to the editor by including the button identifier in the `+toolbar+` option, adding it to a custom xref:contexttoolbar.adoc[context toolbar], or adding it to one of the ready-made context toolbars in the xref:quickbars.adoc[Quick Toolbars] plugin.
 
 == Interactive example
 
@@ -18,7 +18,7 @@ liveDemo::toolbar-button[height="500"]
 [[types-of-toolbar-buttons]]
 == Types of toolbar buttons
 
-Each type of toolbar button has its own registry method and instance API. For how instance APIs work, see xref:ui-concepts-setup-and-api.adoc#instance-api[Instance API].
+Each type of toolbar button has a separate registry method and instance API. For how instance APIs work, see xref:ui-concepts-setup-and-api.adoc#instance-api[Instance API].
 
 [[basic-toolbar-button]]
 === Basic toolbar button

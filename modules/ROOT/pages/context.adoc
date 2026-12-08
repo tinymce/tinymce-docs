@@ -3,7 +3,7 @@
 :description: Adding the context property to UI components for {productname} {productmajorversion}
 :keywords: context, context property, context property for UI components, context property for buttons, context property for menu items, context property for UI components in {productname}
 
-Many of {productname}'s UI components can take a `+context+` property. A component with a `+context+` is enabled when its condition is met, and disabled when it is not. Use a built-in context, such as the editor mode, or register a custom one, for use cases like custom elements or application states like user roles.
+Many of {productname}'s UI components can take a `+context+` property. A component with a `+context+` is enabled when the context condition is met, and disabled when it is not. Use a built-in context, such as the editor mode, or register a custom one, for use cases like custom elements or application states like user roles.
 
 The property is available on toolbar buttons, menu items, dialog components, and other UI components. For the full list, see xref:where-to-use-context[Where to use the context property].
 
@@ -15,7 +15,7 @@ Contexts are referenced using the syntax: `+<identifier>:<value>+`.
 * `+identifier+` - the name of the context, used to look up registered contexts.
 * `+value+` - the condition passed to the context's xref:registering-a-context[predicate function] for evaluation.
 
-Some identifiers, such as `+any+` and `+editable+`, take no value. Use the identifier on its own.
+Some identifiers, such as `+any+` and `+editable+`, do not take a value. Use the identifier without a value.
 
 [NOTE]
 To negate any context, place `!` before the value, using the format: `+<identifier>:!<value>+`.
@@ -31,7 +31,7 @@ To negate any context, place `!` before the value, using the format: `+<identifi
 
 |`+any+`
 a|Always enabled, unless the editor is disabled with the xref:editor-important-options.adoc#disabled[`+disabled+`] option.
-a|None. Use `+any+` on its own.
+a|None. Use `+any+` without a value.
 
 |`+mode+`
 a|Enabled when the editor is in the given mode.
@@ -58,7 +58,7 @@ Example:
 
 |`+editable+`
 a|Enabled when the current selection is editable. Uses xref:apis/tinymce.dom.selection.adoc#isEditable[`+editor.selection.isEditable+`] to check.
-a|None. Use `+editable+` on its own.
+a|None. Use `+editable+` without a value.
 |===
 
 [[registering-a-context]]
@@ -121,7 +121,7 @@ setup: (editor) => {
 
 If a UI component does not set `+context+`, it uses `+mode:design+`. This means it is enabled when the editor is in design mode, which is the default mode. If the context identifier cannot be understood, such as if the identifier is misspelled, the component falls back to `+mode:design+`.
 
-The `+enabled+` option on a UI component also affects this. A component with `+enabled: false+` is disabled when it is first shown, even if its context is met.
+The `+enabled+` option on a UI component also affects this. A component with `+enabled: false+` is disabled when it is first shown, even if the component's context is met.
 
 When the editor is disabled due to the xref:editor-important-options.adoc#disabled[`+disabled+`] option being set to `+true+`, all UI components that use `+context+` are disabled, including components set to `+any+`.
 
@@ -144,7 +144,7 @@ a|xref:custom-basic-menu-items.adoc[Basic], xref:custom-nested-menu-items.adoc[n
 a|The `+launch+` button of a xref:contexttoolbar.adoc[context toolbar]. The buttons, toggle buttons, and `+launch+` button of a xref:contextform.adoc[context form].
 
 |Views
-a|The buttons and toggle buttons of a xref:custom-view.adoc[view]. A button group has no `+context+` of its own. Set it on each button in the group.
+a|The buttons and toggle buttons of a xref:custom-view.adoc[view]. A button group does not have a `+context+` property. Set `+context+` on each button in the group.
 
 |Dialog body components
 a|`+button+`, `+checkbox+`, `+collection+`, `+colorinput+`, `+dropzone+`, `+input+`, `+listbox+`, `+selectbox+`, `+sizeinput+`, `+textarea+`, and `+urlinput+`. See xref:dialog-components.adoc[Body components].
@@ -158,7 +158,7 @@ a|xref:autocompleter.adoc[Autocompleter] items, including card menu items, alway
 
 [[state-updates]]
 == State updates
-The following events trigger state updates for UI components. During these updates, UI components re-evaluate their contexts and adjust their enabled or disabled state as needed:
+The following events trigger state updates for UI components. During these updates, UI components re-evaluate the `+context+` property and are enabled or disabled as needed:
 
 . `NodeChange`: Triggered when the selected node within the editor content changes.
 * Affects: All contexts except mode, including formatting, editable, insert, and custom contexts.

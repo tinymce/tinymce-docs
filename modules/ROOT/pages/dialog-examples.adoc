@@ -35,12 +35,12 @@ liveDemo::redial-demo[height="300"]
 
 The code has two dialog configurations, `+page1Config+` and `+page2Config+`. The *Adopt a pet* toolbar button calls `+editor.windowManager.open(page1Config)+` to open the first page.
 
-Page 1 shows the adoption terms and a checkbox named `+agreeterms+`. Its *Next* button, named `+next+`, starts disabled.
+Page 1 shows the adoption terms and a checkbox named `+agreeterms+`. The *Next* button on page 1, named `+next+`, starts disabled.
 
 * The `+onChange+` callback runs when the checkbox changes. It calls `+getData()+` to get the checkbox's value, then calls `+setEnabled('next', value)+` to enable or disable *Next*.
 * The `+onAction+` callback runs when a custom footer button is clicked. It receives the instance API and a `+details+` object that contains the `+name+` of the button. When the name is `+next+`, it calls `+redial(page2Config)+` to show page 2.
 
-Page 2 has a `+selectbox+` named `+pettype+`, with the options _Cat_, _Dog_, and _Rabbit_. Its `+onAction+` callback handles two custom buttons:
+Page 2 has a `+selectbox+` named `+pettype+`, with the options _Cat_, _Dog_, and _Rabbit_. The `+onAction+` callback of page 2 handles two custom buttons:
 
 * *Back* calls `+redial(page1Config)+` to show page 1 again.
 * *Done* calls `+getData()+` to get the chosen pet, inserts a sentence such as _You chose to adopt a cat._ into the editor, and calls `+close()+`.
@@ -95,7 +95,7 @@ This URL dialog loads a separate web page. The page sends messages to the editor
 liveDemo::dialog-example-linklibrary[height="300"]
 
 * The dialog is opened with `+editor.windowManager.openUrl()+`, with the page's `+url+`, `+width+`, and `+height+`. See xref:urldialog.adoc[URL dialogs].
-* The page is a normal HTML page. Its *Insert* buttons send two messages to the editor with `+window.parent.postMessage()+`:
+* The page is a normal HTML page. The *Insert* buttons on the page send two messages to the editor with `+window.parent.postMessage()+`:
 +
 [source,js]
 ----
@@ -139,7 +139,7 @@ liveDemo::dialog-layout-label[height="300"]
 
 liveDemo::dialog-layout-collection[height="300"]
 
-* The xref:dialog-components.adoc#collection[`+collection+`] is named `+symbols+`. The collection's items are set in `+initialData+`. Each item has a `+text+` (the symbol's name, used as its accessible name), a `+value+` (what is inserted), and an `+icon+` (what is shown).
+* The xref:dialog-components.adoc#collection[`+collection+`] is named `+symbols+`. The collection's items are set in `+initialData+`. Each item has a `+text+` (the symbol's name, used as the item's accessible name), a `+value+` (what is inserted), and an `+icon+` (what is shown).
 * Clicking an item runs `+onAction+`, with `+details.name+` set to `+symbols+` and `+details.value+` set to the item's value. The callback inserts the value and closes the dialog.
 
 [[example-of-all-basic-components]]

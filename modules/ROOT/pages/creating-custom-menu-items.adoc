@@ -7,7 +7,7 @@ Menu items are used in {productname} menubar menus and the context menu. Use cus
 
 Register a custom menu item with the UI registry API, `+editor.ui.registry+`, in the `+setup+` callback option or a custom plugin. See xref:ui-concepts-registering.adoc[Registering components].
 
-Then add it to the editor by including its identifier in the xref:menus-configuration-options.adoc#menu[`+menu+`] option for menubar menus, or in the xref:contextmenu.adoc[`+contextmenu+`] option for the context menu.
+Then add it to the editor by including the menu item identifier in the xref:menus-configuration-options.adoc#menu[`+menu+`] option for menubar menus, or in the xref:contextmenu.adoc[`+contextmenu+`] option for the context menu.
 
 == Interactive example
 
@@ -18,7 +18,7 @@ liveDemo::custom-menu-item[height="500"]
 [[types-of-menu-items]]
 == Types of menu items
 
-Each type of menu item has its own registry method and instance API. For how instance APIs work, see xref:ui-concepts-setup-and-api.adoc#instance-api[Instance API].
+Each type of menu item has a separate registry method and instance API. For how instance APIs work, see xref:ui-concepts-setup-and-api.adoc#instance-api[Instance API].
 
 [[basic-menu-item]]
 === Basic menu item

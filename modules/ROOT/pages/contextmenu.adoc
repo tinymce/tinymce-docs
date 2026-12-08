@@ -75,4 +75,4 @@ When creating a dynamic menu, the structure `+type+` properties are used in orde
 
 == Defining a context menu section
 
-The xref:interactive-example[interactive example] at the top of this page has a custom `+quote+` section. Its `+update+` function returns `+removequote+` when the user right-clicks inside a quote, and an empty string anywhere else, so the section is empty outside quotes.
+The xref:interactive-example[interactive example] at the top of this page has a custom `+quote+` section. The section's `+update+` function returns `+removequote+` when the user right-clicks inside a quote, and an empty string anywhere else, so the section is empty outside quotes.

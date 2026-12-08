@@ -1,6 +1,6 @@
 = Setup and instance API
 :navtitle: Setup and instance API
-:description: Use onSetup to set up a custom UI component when it is rendered and clean up when it is removed. Use the component's instance API to change its state.
+:description: Use onSetup to set up a custom UI component when it is rendered and clean up when it is removed. Use the component's instance API to change the component's state.
 :keywords: onSetup, teardown, instance api, setEnabled, isEnabled, setActive, isActive, setText, setIcon, setTooltip
 
 Toolbar buttons and menu items have an `+onSetup+` function and an instance API.
@@ -61,9 +61,9 @@ editor.ui.registry.addToggleButton('customBlockquote', {
 [[instance-api]]
 == Instance API
 
-Each component has an instance API, which is an object containing methods that can read and change its state. For example, `+setEnabled+` enables or disables a component, and `+setActive+` turns it on or off.
+Each component has an instance API, which is an object containing methods that read and change the component's state. For example, `+setEnabled+` enables or disables a component, and `+setActive+` turns it on or off.
 
-Different components receive their instance API in different ways:
+Each kind of component receives an instance API in a different way:
 
 * *Toolbar buttons and menu items*: the instance API is passed to `+onSetup+`, to the function that `+onSetup+` returns, and to `+onAction+`. See xref:custom-toolbarbuttons.adoc[Toolbar buttons] and xref:creating-custom-menu-items.adoc[Menu items].
 * *Dialogs*: `+editor.windowManager.open()+` returns the dialog's instance API, and passes it to dialog callbacks such as `+onSubmit+`. See xref:dialog-apis.adoc[APIs for custom dialogs].

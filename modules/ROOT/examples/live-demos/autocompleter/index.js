@@ -18,7 +18,7 @@ const people = [
 
 tinymce.init({
   selector: 'textarea#autocompleter',
-  height: 250,
+  height: 400,
   menubar: false,
   toolbar: 'undo redo | bold italic',
   setup: (editor) => {

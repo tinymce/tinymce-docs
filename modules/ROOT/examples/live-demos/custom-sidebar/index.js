@@ -3,7 +3,7 @@ tinymce.init({
   height: 300,
   menubar: false,
   // Registering a sidebar also registers a toolbar button with the same identifier.
-  toolbar: 'undo redo | blocks | bold italic | publishsettings',
+  toolbar: 'publishsettings',
   setup: (editor) => {
     // The saved settings. In a real app, these would come from and be saved to the app's own data.
     const settings = { status: 'draft', tags: 'release, docs' };

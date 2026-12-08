@@ -2,7 +2,7 @@ tinymce.init({
   selector: 'textarea#annotations',
   height: 300,
   menubar: false,
-  toolbar: 'undo redo | adddefinition removedefinition',
+  toolbar: 'adddefinition removedefinition',
   // Glossary annotations get a `data-mce-annotation="glossary"` attribute. This underlines them.
   content_style: '[data-mce-annotation="glossary"] { text-decoration: underline dotted; cursor: help; }',
   setup: (editor) => {

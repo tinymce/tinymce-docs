@@ -2,7 +2,7 @@ tinymce.init({
   selector: 'textarea#custom-view',
   height: 300,
   menubar: false,
-  toolbar: 'undo redo | bold italic | htmlview',
+  toolbar: 'htmlview | undo redo | bold italic',
   setup: (editor) => {
     let textarea = null;
 

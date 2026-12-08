@@ -1,17 +1,81 @@
 = Toolbar buttons
 :navtitle: Toolbar buttons
-:description: Add custom toolbar buttons using editor.ui.registry.addButton and the setup callback. Create buttons that trigger commands or custom actions.
+:description: Create custom toolbar buttons in {productname}: basic, toggle, menu, split, and group buttons, registered with editor.ui.registry.
 :keywords: toolbar, toolbarbuttons, buttons, toolbarbuttonsapi, custom button, addButton, editor.ui.registry, setup callback, onAction
 
-== Use cases
+Toolbar buttons are used in the {productname} toolbar and context toolbars. Register a custom toolbar button with the UI registry API, `+editor.ui.registry+`, in the `+setup+` callback option or a custom plugin. See xref:ui-concepts-registering.adoc[Registering components].
 
+Then add it to the editor by:
+
+* Including its identifier in the `+toolbar+` option.
+* Adding it to a custom context toolbar((link)) or one of the ready-made context toolbars in the xref:quickbars.adoc[Quick Toolbars] plugin.
+
+Use custom toolbar buttons to: 
+
+* Create a button for custom behavior required for your application.
 * Create a shortcut for an action or a series of actions that the user repeatedly does.
-* Create a button for custom behavior.
+
+== Types of toolbar buttons
+
+[cols="1,1"]
+|===
+
+a|
+[.lead]
+xref:custom-basic-toolbar-button.adoc[Basic toolbar button]
+
+A button that runs a function when clicked.
+
+a|
+[.lead]
+xref:custom-toggle-toolbar-button.adoc[Toggle toolbar button]
+
+A button with an on and off state, which changes its look. Such as the *Bold* button, which is highlighted when the cursor is in bold text.
+
+a|
+[.lead]
+xref:custom-menu-toolbar-button.adoc[Menu toolbar button]
+
+A button that opens a menu, which can contain submenus. Use it to group related actions and save toolbar space.
+
+a|
+[.lead]
+xref:custom-split-toolbar-button.adoc[Split toolbar button]
+
+A button with two parts: a basic button, and a menu section that opens a dropdown list. Each part can run a different action.
+
+a|
+[.lead]
+xref:custom-group-toolbar-button.adoc[Group toolbar button]
+
+A button that opens a pop-up of other toolbar buttons. Only works when `+toolbar_mode+` is set to `+floating+`.
+
+a|
+// Empty cell to even out the two-column grid.
+
+|===
+
+[[comparing-toolbar-button-types]]
+== Comparing toolbar button types
+
+Each type of toolbar button has a different instance API. Use this table to choose a type. For what each method does, see the page for each type. For how instance APIs work, see xref:ui-concepts-setup-and-api.adoc#instance-api[Instance API].
+
+[cols="2,1,1,1,1,1"]
+|===
+|Type |`+isEnabled+`, `+setEnabled+` |`+setText+`, `+setIcon+` |`+isActive+`, `+setActive+` |`+setTooltip+` |`+setIconFill+`
+
+|xref:custom-basic-toolbar-button.adoc[Basic] |Yes |Yes |No |No |No
+|xref:custom-toggle-toolbar-button.adoc[Toggle] |Yes |Yes |Yes |No |No
+|xref:custom-menu-toolbar-button.adoc[Menu] |Yes |Yes |Yes |Yes |No
+|xref:custom-split-toolbar-button.adoc[Split] |Yes |Yes |Yes |Yes |Yes
+|xref:custom-group-toolbar-button.adoc[Group] |Yes |Yes |No |No |No
+|===
+
 
 [[how-to-create-custom-toolbar-buttons]]
 == How to create custom toolbar buttons
 
-The methods for adding custom toolbar buttons are in the UI Registry part of the editor API `+editor.ui.registry+`. The API has four methods for adding toolbar buttons, one for each type of toolbar button:
+The methods for adding custom toolbar buttons are in the UI Registry part of the editor API `+editor.ui.registry+`. The API has five methods for adding toolbar buttons, one for each type of toolbar button:
 
 * `+editor.ui.registry.addButton+`(identifier, configuration)
 * `+editor.ui.registry.addToggleButton+`(identifier, configuration)

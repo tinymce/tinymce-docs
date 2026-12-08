@@ -50,4 +50,9 @@ tinymce.init({
 });
 ----
 
-include::partial$misc/onSetup.adoc[]
+[[using-onsetup]]
+== Using `+onSetup+`
+
+`+onSetup+` runs when the menu item is rendered, each time its menu is opened. It returns a function that runs when the menu item is destroyed. Use that function to unbind any event listeners that `+onSetup+` bound.
+
+For details and an example, see xref:ui-concepts-setup-and-api.adoc#using-onsetup[Setup and instance API].

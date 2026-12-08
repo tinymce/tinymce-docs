@@ -1,0 +1,156 @@
+= Setup and instance API
+:navtitle: Setup and instance API
+:description: Use onSetup to set up a custom UI component when it is rendered and clean up when it is removed. Use the component's instance API to change its state.
+:keywords: onSetup, teardown, instance api, setEnabled, isEnabled, setActive, isActive, setText, setIcon, setTooltip
+
+Toolbar buttons and menu items have an `+onSetup+` function and an instance API.
+
+* `+onSetup+` runs when the component is rendered. Use it to set the component's initial state and to listen for editor events.
+* Each UI component type has an instance API of methods which change the component, such as `+setEnabled+` and `+setActive+`. {productname} passes it to `+onSetup+` and to `+onAction+`.
+
+For when `+onSetup+` runs for each component type, see the `+onSetup+` option on that component's page.
+
+[[using-onsetup]]
+== Using `+onSetup+`
+
+`+onSetup+` accepts a function that receives the component's API. This function should return a callback takes the component's API and returns nothing. `+onSetup+` runs whenever the component is rendered. The callback returned by `+onSetup+` is essentially a teardown handler, and is executed when the component is destroyed. It can be used to unbind events and callbacks.
+
+To clarify, in code `+onSetup+` may look like this:
+
+[source,js]
+----
+onSetup: (api) => {
+  // Runs when the component is created
+  // Configure the component or bind event listeners
+
+  return (api) => {
+    // Runs when the component is destroyed
+    // Unbind event listeners or clean up resources
+  };
+};
+----
+
+To bind a callback function to an xref:events.adoc[editor event] use xref:apis/tinymce.editor.adoc#on[`+editor.on(eventName, callback)+`]. To unbind an event listener use xref:apis/tinymce.editor.adoc#off[`+editor.off(eventName, callback)+`]. Any event listeners _should_ be unbound in the teardown callback. The only editor event which does not need to be unbound is `+init+` e.g. `+editor.on('init', callback)+`.
+
+* The callback function passed to `+editor.off()+` should be the same function passed to `+editor.on()+`. 
+* If `+onSetup+` does not register any event listeners or only listens to the `+init+` event, `+onSetup+` can return an empty function e.g. `+return () => {};+`.
+
+
+.Example: binding and unbinding an editor event
+[source,js]
+----
+editor.ui.registry.addToggleButton('customBlockquote', {
+  icon: 'quote',
+  tooltip: 'Blockquote',
+  onAction: () => editor.execCommand('mceBlockQuote'),
+  onSetup: (api) => {
+    // Use a named function, so the same function can be unbound later.
+    const editorEventCallback = () => {
+      api.setActive(editor.selection.getNode().closest('blockquote') !== null);
+    };
+
+    // Setup: bind the function when the button is created.
+    editor.on('NodeChange', editorEventCallback);
+
+    // Teardown: unbind the same function when the button is destroyed.
+    return () => editor.off('NodeChange', editorEventCallback);
+  }
+});
+----
+
+[[instance-api-methods]]
+== Instance API methods
+
+Each component type has these instance API methods.
+
+[cols="1,2"]
+|===
+|Component |Methods
+
+|xref:custom-basic-toolbar-button.adoc[Basic toolbar button], xref:custom-group-toolbar-button.adoc[group toolbar button]
+|`+isEnabled+`, `+setEnabled+`, `+setText+`, `+setIcon+`
+
+|xref:custom-toggle-toolbar-button.adoc[Toggle toolbar button]
+|`+isEnabled+`, `+setEnabled+`, `+setText+`, `+setIcon+`, `+isActive+`, `+setActive+`
+
+|xref:custom-menu-toolbar-button.adoc[Menu toolbar button]
+|`+isEnabled+`, `+setEnabled+`, `+setText+`, `+setIcon+`, `+isActive+`, `+setActive+`, `+setTooltip+`
+
+|xref:custom-split-toolbar-button.adoc[Split toolbar button]
+|`+isEnabled+`, `+setEnabled+`, `+setText+`, `+setIcon+`, `+isActive+`, `+setActive+`, `+setTooltip+`, `+setIconFill+`
+
+|xref:custom-basic-menu-items.adoc[Basic menu item]
+|`+isEnabled+`, `+setEnabled+`
+
+|xref:custom-toggle-menu-items.adoc[Toggle menu item]
+|`+isEnabled+`, `+setEnabled+`, `+isActive+`, `+setActive+`
+
+|xref:custom-nested-menu-items.adoc[Nested menu item]
+|`+isEnabled+`, `+setEnabled+`, `+setTooltip+`, `+setIconFill+`
+|===
+
+What each method does:
+
+[cols="1,2"]
+|===
+|Method |Description
+
+|`+isEnabled()+`
+|Returns `+true+` if the component is enabled.
+
+|`+setEnabled(state)+`
+|Enables the component if `+state+` is `+true+`, and disables it if `+state+` is `+false+`.
+
+|`+isActive()+`
+|Returns `+true+` if the component is on (active).
+
+|`+setActive(state)+`
+|Turns the component on if `+state+` is `+true+`, and off if `+state+` is `+false+`.
+
+|`+setText(text)+`
+|Changes the component's text.
+
+|`+setIcon(icon)+`
+|Changes the component's icon. `+icon+` is an icon identifier. See xref:ui-concepts-icons.adoc[Icons].
+
+|`+setTooltip(tooltip)+`
+|Changes the component's tooltip.
+
+|`+setIconFill(id, value)+`
+|Sets the `+fill+` color of the parts of the icon's SVG whose `+class+` is `+id+`. For example, the text color button uses it to show the selected color.
+|===
+
+Context forms, dialogs, and views have their own instance APIs. See xref:contextform.adoc[Context forms], xref:dialog-apis.adoc[APIs for custom dialogs], and xref:custom-view.adoc[Views].
+
+TIP: To enable or disable a component based on the editor's state, such as the editor mode, see xref:context.adoc[Enabling and disabling components].
+
+[[example-onsetup-and-instance-api]]
+== Example: a toggle button that follows the selection
+
+This toggle button is on when the selection has strikethrough formatting.
+
+* `+onSetup+` sets the initial state with `+api.setActive()+`.
+* It then listens for formatting changes with xref:apis/tinymce.formatter.adoc#formatChanged[`+editor.formatter.formatChanged+`].
+* The function it returns removes the listener when the button is destroyed.
+
+[source,js]
+----
+tinymce.init({
+  selector: 'textarea',
+  toolbar: 'customToggleStrikethrough',
+  setup: (editor) => {
+    editor.ui.registry.addToggleButton('customToggleStrikethrough', {
+      icon: 'strike-through',
+      tooltip: 'Strikethrough',
+      onAction: () => editor.execCommand('mceToggleFormat', false, 'strikethrough'),
+      onSetup: (api) => {
+        api.setActive(editor.formatter.match('strikethrough'));
+        const changed = editor.formatter.formatChanged('strikethrough', (state) => api.setActive(state));
+        return () => changed.unbind();
+      }
+    });
+  }
+});
+----
+
+For a live version of this example, see xref:custom-toggle-toolbar-button.adoc[Toggle toolbar button].

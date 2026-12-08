@@ -44,4 +44,9 @@ In this example an icon from the `+insertdatetime+` plugin is used to demonstrat
 
 `+onSetup+` is used to listen to the editor's xref:events.adoc#editor-core-events[`+NodeChange+` event] to disable the button when the cursor is inside a `+time+` element (or "node"). This ensures it is not possible to insert a `+time+` element into another `+time+` element.
 
-include::partial$misc/onSetup.adoc[]
+[[using-onsetup]]
+== Using `+onSetup+`
+
+`+onSetup+` runs when the button is rendered. It returns a function that runs when the button is destroyed. Use that function to unbind any event listeners that `+onSetup+` bound.
+
+For details and an example, see xref:ui-concepts-setup-and-api.adoc#using-onsetup[Setup and instance API].

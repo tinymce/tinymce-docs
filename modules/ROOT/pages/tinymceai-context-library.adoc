@@ -27,7 +27,7 @@ The `+tinymceai+` plugin references contexts. It does not create, list, or manag
 |A context source in Chat
 |xref:tinymceai.adoc#tinymceai_chat_fetch_sources[`+tinymceai_chat_fetch_sources+`] and xref:tinymceai.adoc#tinymceai_chat_fetch_source[`+tinymceai_chat_fetch_source+`]
 |The conversation the user adds it to, or every new conversation when listed in `+defaults+`
-|Yes
+|Yes, unless a default source sets `+hidden: true+`
 
 |The `+contexts+` property of a custom Quick Action
 |xref:tinymceai.adoc#tinymceai_quickactions_custom[`+tinymceai_quickactions_custom+`]
@@ -160,7 +160,7 @@ Each reference is authorized on its own: the user's token must grant the `+ai:co
 [[use-contexts-in-chat]]
 === Use contexts in Chat
 
-A context can be offered as a source in the **Add context source** menu of the Chat sidebar, next to files and web resources. Add a source with `+type: 'context'+` to xref:tinymceai.adoc#tinymceai_chat_fetch_sources[`+tinymceai_chat_fetch_sources+`], and return a <<context-references,context reference>> for that source from xref:tinymceai.adoc#tinymceai_chat_fetch_source[`+tinymceai_chat_fetch_source+`]. To attach a context to every new conversation, list its source ID in `+defaults+`.
+A context can be offered as a source in the **Add context source** menu of the Chat sidebar, next to files and web resources. Add a source with `+type: 'context'+` to xref:tinymceai.adoc#tinymceai_chat_fetch_sources[`+tinymceai_chat_fetch_sources+`], and return a <<context-references,context reference>> for that source from xref:tinymceai.adoc#tinymceai_chat_fetch_source[`+tinymceai_chat_fetch_source+`]. To attach a context to every new conversation, list its source ID in `+defaults+`. A default context source can also hide its tag or stop users from removing it. See xref:tinymceai.adoc#sources-menu-default-sources[Sources menu default sources].
 
 [source,js]
 ----

@@ -1,0 +1,45 @@
+= Icons in custom UI
+:navtitle: Icons
+:description: Set icons on custom UI components using icon identifiers from the icon pack, a custom icon pack, or the addIcon API.
+:keywords: icon, icons, addIcon, icon pack, custom icon, setIcon, rtl icons
+
+Many custom UI components have an `+icon+` option, such as toolbar buttons, menu items, and context form buttons. Its value is an icon identifier, such as `+'bold'+`. To change a component's icon later, use `+api.setIcon()+`. See xref:ui-concepts-setup-and-api.adoc[Setup and instance API].
+
+[[where-icon-identifiers-come-from]]
+== Where icon identifiers come from
+
+An icon identifier must match an icon from one of these sources:
+
+* The default icon pack. For the full list of identifiers, see xref:editor-icon-identifiers.adoc[Icons Available for {productname}].
+* A custom icon pack, set with the xref:editor-icons.adoc[`+icons+` and `+icons_url+` options]. See xref:creating-an-icon-pack.adoc[Create an icon pack].
+* An icon added with xref:apis/tinymce.editor.ui.registry.adoc#addIcon[`+editor.ui.registry.addIcon()+`]. The icon is only available in the editor it was added to.
+
+If two sources have an icon with the same identifier:
+
+* An icon added with `+addIcon+` is used instead of an icon pack icon.
+* An icon in a custom icon pack is used instead of a default icon.
+
+.Example: adding an icon with `+addIcon+`
+[source,js]
+----
+tinymce.init({
+  selector: 'textarea',
+  toolbar: 'triangleButton',
+  setup: (editor) => {
+    editor.ui.registry.addIcon('triangleUp', '<svg height="24" width="24"><path d="M12 0 L24 24 L0 24 Z" /></svg>');
+
+    editor.ui.registry.addButton('triangleButton', {
+      icon: 'triangleUp',
+      tooltip: 'Triangle',
+      onAction: () => editor.insertContent('&#9650;')
+    });
+  }
+});
+----
+
+[[how-icon-identifiers-are-matched]]
+== How icon identifiers are matched
+
+* Icon identifiers aren't case-sensitive. For example, `+'triangleUp'+` and `+'triangleup'+` match the same icon.
+* In right-to-left languages, if an icon with the identifier `+<identifier>-rtl+` exists, it is used instead of `+<identifier>+`.
+* If no icon matches the identifier, a placeholder icon is shown.

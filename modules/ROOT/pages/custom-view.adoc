@@ -7,6 +7,11 @@
 
 include::partial$misc/admon-iframe-only.adoc[]
 
+[[interactive-example]]
+== Interactive example
+
+liveDemo::custom-view[height="400"]
+
 == Editor View API
 
 The `addView` API in the editor's UI registry allows developers to register new view containers. These containers are initially hidden (off) and attached next to the main view. The visibility of these custom views can be toggled using the `ToggleView` command. The state of the custom view can be queried using the `queryCommandValue` method.
@@ -60,9 +65,3 @@ editor.queryCommandValue('ToggleView') == 'myCustomView';
 == Options
 
 include::partial$configuration/view_show.adoc[leveloffset=+1]
-
-== Interactive example
-
-This example shows how to integrate a custom view using the `addView` API.
-
-liveDemo::custom-view[]

@@ -3,9 +3,12 @@
 :description: Add a custom autocompleter to {productname} {productmajorversion}.
 :keywords: autocomplete
 
-== Overview
-
 An autocompleter displays suggestions while the user is typing. Suggestions are shown when the trigger character is entered after a space or at the start of a new line (such as `' :'`). Pressing the Escape key will close the autocompleter.
+
+[[interactive-example]]
+== Interactive example
+
+liveDemo::autocompleter[height="350"]
 
 == How to create custom autocompleters
 
@@ -30,7 +33,7 @@ The two arguments this method take are:
 |matches |`+(rng: Range, text: string, pattern: string) => boolean+` |Optional |default: `+isStartOfWord+` - A condition (predicate) function that takes a range, the current text node content and the matched text content and returns a boolean indicating if the autocompleter should trigger.
 |maxResults |number |Optional |default: 10 - The maximum number of results that should be fetched.
 |minChars |number |Optional |default: 1 - The minimum number of characters that must be typed before the autocompleter will trigger (excluding the trigger char).
-|highlight |array |Optional |When using xref:cardmenuitem[CardMenuItem], use the highlight option to specify which xref:cardtext[CardText] items to highlight the matched text pattern on.
+|highlightOn |array |Optional |When using xref:cardmenuitem[CardMenuItem], use the `+highlightOn+` option to specify which xref:cardtext[CardText] items to highlight the matched text pattern on.
 |===
 
 NOTE: If two or more autocompleters use the same trigger character, then the fetched results will be merged together before being displayed.
@@ -183,19 +186,3 @@ A `+CardContainer+` is a layout component used to apply a layout to an array of 
 |hide |`+() => void+` |Hides the autocompleter menu.
 |reload |`+(fetchOptions: Record<string, any>) => void+` |Hides the autocompleter menu and fetches new menu items. The `+fetchOptions+` will be passed to the autocompleter `+fetch+` callback.
 |===
-
-== Interactive examples
-
-The following examples show how to create a special characters autocompleters.
-
-=== Example: standard Autocompleter
-
-This example uses the standard autocompleter item and will show when user types the colon (`+:+`) character and at least one additional character.
-
-liveDemo::autocompleter-autocompleteitem[height="300", tab="js"]
-
-=== Example: using `+CardMenuItems+` in the Autocompleter
-
-This example uses xref:cardmenuitem[CardMenuItems] and will show when a user types a hyphen (`+-+`) character and at least one additional character.
-
-liveDemo::autocompleter-cardmenuitem[height="300", tab="js"]

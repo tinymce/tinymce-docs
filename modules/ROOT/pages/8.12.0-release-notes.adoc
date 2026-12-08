@@ -77,6 +77,13 @@ The {productname} {release-version} release includes an accompanying release of 
 
 **TinyMCE AI** includes the following fix.
 
+==== The AI sidebar could not be closed in grouped editors when the `+sidebar_show+` option was set, as every editor in the group opened a sidebar of its own
+// #TINYMCE-15103
+
+Previously, in a xref:tinymceai-multi-editor.adoc[multi-editor group], every editor opened a sidebar of its own when the xref:customsidebar.adoc#sidebar_show[`+sidebar_show+`] option named a **TinyMCE AI** sidebar, such as `+tinymceai-chat+`. Closing the sidebar did not close the sidebars opened by the other editors, so a sidebar always stayed open.
+
+In {productname} {release-version}, only the first editor of the group opens the shared sidebar set by `+sidebar_show+`. The other editors of the group no longer open separate sidebars, so the group shows one sidebar, and closing it works as expected.
+
 ==== Pressing `+Esc+` while a tooltip was open in the TinyMCE AI sidebar moved focus away instead of only closing the tooltip
 // #TINYMCE-14659
 

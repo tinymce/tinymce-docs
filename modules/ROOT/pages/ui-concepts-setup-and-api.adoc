@@ -6,7 +6,7 @@
 Toolbar buttons and menu items have an `+onSetup+` function and an instance API.
 
 * `+onSetup+` runs when the component is rendered. Use it to set the component's initial state and to listen for editor events.
-* Each UI component type has an instance API of methods which change the component, such as `+setEnabled+` and `+setActive+`. {productname} passes it to `+onSetup+` and to `+onAction+`.
+* Each UI component type has an instance API containing methods which change the component's state, such as `+setEnabled+` and `+setActive+`. {productname} passes it to `+onSetup+` and to `+onAction+`.
 
 For when `+onSetup+` runs for each component type, see the `+onSetup+` option on that component's page.
 
@@ -58,69 +58,17 @@ editor.ui.registry.addToggleButton('customBlockquote', {
 });
 ----
 
-[[instance-api-methods]]
-== Instance API methods
+[[instance-api]]
+== Instance API
 
-Each component type has these instance API methods.
+Each component has an instance API, which is an object containing methods that can read and change its state. For example, `+setEnabled+` enables or disables a component, and `+setActive+` turns it on or off.
 
-[cols="1,2"]
-|===
-|Component |Methods
+Different components receive their instance API in different ways:
 
-|xref:custom-basic-toolbar-button.adoc[Basic toolbar button], xref:custom-group-toolbar-button.adoc[group toolbar button]
-|`+isEnabled+`, `+setEnabled+`, `+setText+`, `+setIcon+`
-
-|xref:custom-toggle-toolbar-button.adoc[Toggle toolbar button]
-|`+isEnabled+`, `+setEnabled+`, `+setText+`, `+setIcon+`, `+isActive+`, `+setActive+`
-
-|xref:custom-menu-toolbar-button.adoc[Menu toolbar button]
-|`+isEnabled+`, `+setEnabled+`, `+setText+`, `+setIcon+`, `+isActive+`, `+setActive+`, `+setTooltip+`
-
-|xref:custom-split-toolbar-button.adoc[Split toolbar button]
-|`+isEnabled+`, `+setEnabled+`, `+setText+`, `+setIcon+`, `+isActive+`, `+setActive+`, `+setTooltip+`, `+setIconFill+`
-
-|xref:custom-basic-menu-items.adoc[Basic menu item]
-|`+isEnabled+`, `+setEnabled+`
-
-|xref:custom-toggle-menu-items.adoc[Toggle menu item]
-|`+isEnabled+`, `+setEnabled+`, `+isActive+`, `+setActive+`
-
-|xref:custom-nested-menu-items.adoc[Nested menu item]
-|`+isEnabled+`, `+setEnabled+`, `+setTooltip+`, `+setIconFill+`
-|===
-
-What each method does:
-
-[cols="1,2"]
-|===
-|Method |Description
-
-|`+isEnabled()+`
-|Returns `+true+` if the component is enabled.
-
-|`+setEnabled(state)+`
-|Enables the component if `+state+` is `+true+`, and disables it if `+state+` is `+false+`.
-
-|`+isActive()+`
-|Returns `+true+` if the component is on (active).
-
-|`+setActive(state)+`
-|Turns the component on if `+state+` is `+true+`, and off if `+state+` is `+false+`.
-
-|`+setText(text)+`
-|Changes the component's text.
-
-|`+setIcon(icon)+`
-|Changes the component's icon. `+icon+` is an icon identifier. See xref:ui-concepts-icons.adoc[Icons].
-
-|`+setTooltip(tooltip)+`
-|Changes the component's tooltip.
-
-|`+setIconFill(id, value)+`
-|Sets the `+fill+` color of the parts of the icon's SVG whose `+class+` is `+id+`. For example, the text color button uses it to show the selected color.
-|===
-
-Context forms, dialogs, and views have their own instance APIs. See xref:contextform.adoc[Context forms], xref:dialog-apis.adoc[APIs for custom dialogs], and xref:custom-view.adoc[Views].
+* *Toolbar buttons and menu items*: the instance API is passed to `+onSetup+`, to the function that `+onSetup+` returns, and to `+onAction+`. See xref:custom-toolbarbuttons.adoc[Toolbar buttons] and xref:creating-custom-menu-items.adoc[Menu items].
+* *Dialogs*: `+editor.windowManager.open()+` returns the dialog's instance API, and passes it to dialog callbacks such as `+onSubmit+`. See xref:dialog-apis.adoc[APIs for custom dialogs].
+* *Context forms*: the form's buttons receive a form API in `+onAction+`. See xref:contextform.adoc[Context forms].
+* *Views*: `+onShow+` and `+onHide+` receive an API object. See xref:custom-view.adoc[Views].
 
 TIP: To enable or disable a component based on the editor's state, such as the editor mode, see xref:context.adoc[Enabling and disabling components].
 

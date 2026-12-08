@@ -5,15 +5,7 @@
 :pluginname: Autosave
 :plugincode: autosave
 
-The autosave plugin gives the user a warning if they have unsaved changes in the editor and either:
-
-* Try to close the browser window or tab, or
-* Try to navigate away from the current page.
-
-The autosave plugin adds:
-
-* A menu item, "Restore last draft" under the `+File+` menu, and
-* An optional toolbar button.
+The autosave plugin periodically stores the editor content in the browser's local storage, so the user can restore the last draft. The plugin also warns the user when they have unsaved changes in the editor and try to leave or close the current page.
 
 == Basic setup
 

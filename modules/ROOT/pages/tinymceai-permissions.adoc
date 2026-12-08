@@ -60,7 +60,7 @@ Permissions are an array of strings in the `+auth.ai.permissions+` claim of the 
 |Permission |Description
 
 |`ai:admin`
-|Grants full access to all {pluginname} features, models, and capabilities, and passes every permission check in the service. Required by the administration endpoints, such as the xref:tinymceai-usage.adoc[Usage API] and the https://tinymceai.api.tiny.cloud/v1/docs#tag/Conversation-Admin[Conversation Admin] operations, which list, get, and delete the conversations of any user.
+|Grants full access to all {pluginname} features, models, and capabilities, and passes every permission check in the service. Required by the administration endpoints, such as the xref:tinymceai-usage.adoc[Usage API], the xref:tinymceai-mcp.adoc[MCP Server Admin] operations, which register the MCP servers of an environment, and the https://tinymceai.api.tiny.cloud/v1/docs#tag/Conversation-Admin[Conversation Admin] operations, which list, get, and delete the conversations of any user.
 |===
 
 [CAUTION]
@@ -326,4 +326,5 @@ A token whose `+auth.ai.permissions+` defines no permissions fails with the code
 * xref:tinymceai-review.adoc[Review]: Content improvement.
 * xref:tinymceai-actions.adoc[Quick Actions]: Content transformation.
 * xref:tinymceai-document-processing.adoc[Document Processing]: Prompt-driven edits to HTML documents through the API.
+* xref:tinymceai-mcp.adoc[MCP servers]: MCP server registration, which requires `+ai:admin+`.
 * xref:tinymceai-usage.adoc[Usage API]: Credit usage reports, which require `+ai:admin+`.

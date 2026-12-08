@@ -213,6 +213,11 @@ tinymce.init({
 });
 ----
 
+[[mcp-tools]]
+=== Tools from MCP servers
+
+When Model Context Protocol (MCP) servers are registered for the environment, the model can call their tools while it answers, for example to look up a record in a connected system. A reply that used a tool shows *Used connected tools for this response*. MCP servers are registered on the AI service, not in the editor configuration. See xref:tinymceai-mcp.adoc[MCP servers].
+
 [[working-with-ai-generated-changes]]
 == Working with AI-generated changes
 

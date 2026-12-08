@@ -85,7 +85,16 @@ For information on the **<Premium plugin name 1>** plugin, see: xref:<plugincode
 
 The {productname} {release-version} release includes an accompanying release of the **TinyMCE AI** premium plugin.
 
-**TinyMCE AI** includes the following fix and additions.
+**TinyMCE AI** includes the following improvement, fix and additions.
+
+==== The AI assistant now takes enabled features into account
+// #TINYMCE-14989
+
+Previously, the AI service did not know which plugins the editor loaded or how those plugins were configured. AI Chat did not always create, change, or remove content for plugins such as Checklist, Footnotes, Comments, Lists, and Table of Contents in the format those plugins use.
+
+In {productname} {release-version}, AI Chat uses built-in skills for features such as checklists, footnotes, lists, and tables of contents. A skill describes the markup that a feature uses, so AI Chat creates, changes, and removes content for that feature in the format {productname} expects. To enable the skills, the **TinyMCE AI** plugin sends the editor configuration to the AI service with each Chat message that includes the current document. The editor configuration lists which of these features the editor loads, the values of some of their options, and the {productname} version. Built-in skills are available with the {cloudname}-hosted AI service.
+
+For information on the **TinyMCE AI** plugin, see: xref:tinymceai-skills.adoc[Skills].
 
 ==== New Context Library support in Chat, custom Quick Actions, and integrator-defined Reviews
 // #TINYMCE-15060, #TINYMCE-15073, #TINYMCE-15074, #TINYMCE-15075, #TINYMCE-15076
@@ -185,6 +194,32 @@ In {productname} {release-version}, when a user types in a dialog URL field or o
 // #TINY-vwxyz1
 
 // CCFR here.
+
+=== New `+tags+` property for registered options and new `+editor.options.getTaggedOptions()+` API that returns the tagged options with their current values, optionally filtered by their tags
+// #TINYMCE-14989
+
+Previously, options registered with `+editor.options.register()+` could not be grouped. There was no way to get a set of related options and their current values in a single call.
+
+In {productname} {release-version}, the option specification passed to xref:apis/tinymce.editoroptions.adoc#register[`+editor.options.register()+`] accepts an optional `+tags+` array of strings. The new xref:apis/tinymce.editoroptions.adoc#getTaggedOptions[`+editor.options.getTaggedOptions()+`] method returns every registered option that has at least one tag, as an object with the option `+name+`, its current `+value+`, and its `+tags+`. To return only some options, pass a filter object with a `+tags+` array. The method then returns only the options that have at least one of the listed tags.
+
+[source,js]
+----
+tinymce.init({
+  selector: 'textarea',  // change this value according to your HTML
+  setup: (editor) => {
+    editor.options.register('custom_tagged_option', {
+      processor: 'string',
+      default: 'value',
+      tags: [ 'custom_feature', 'content' ]
+    });
+
+    editor.on('init', () => {
+      // Logs [ { name: 'custom_tagged_option', value: 'value', tags: [ 'custom_feature', 'content' ] } ]
+      console.log(editor.options.getTaggedOptions({ tags: [ 'custom_feature' ] }));
+    });
+  }
+});
+----
 
 === New `+numlist+` and `+bullist+` menu items in the `+lists+` plugin, added to the default `+Format+` menu
 // #TINYMCE-15329

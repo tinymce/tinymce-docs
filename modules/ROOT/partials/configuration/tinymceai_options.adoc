@@ -280,14 +280,23 @@ These options configure the AI Chat sidebar, where users have interactive conver
 [[tinymceai_chat_fetch_sources]]
 === `+tinymceai_chat_fetch_sources+`
 
-Populates the sources menu with submenus of files and web resources. Users can select these sources as additional context for chat conversations. The option can also nominate default sources, which the {pluginname} plugin adds to the context of every new conversation.
+Populates the sources menu with submenus of files, web resources, and xref:tinymceai-context-library.adoc[Context Library] contexts. Users can select these sources as additional context for chat conversations. The option can also nominate default sources, which the {pluginname} plugin adds to the context of every new conversation.
 
 Takes a function that returns a Promise resolving to either of the following:
 
 * An array of source groups.
 * An object with a `+menu+` property, holding the array of source groups, and a `+defaults+` property, holding an array of source identifiers.
 
-Each source group has `+label+`, optional `+icon+`, and `+sources+` array. Each source has `+id+`, `+label+`, and `+type+` (`+'web-resource'+` or `+'file'+`). A source's `+id+` is used to fetch its content through xref:tinymceai.adoc#tinymceai_chat_fetch_source[`tinymceai_chat_fetch_source`].
+Each source group is an object with the following properties:
+
+* `+label+`: The label of the submenu.
+* `+icon+` (optional): The icon of the submenu.
+* `+sources+`: An array of sources. Each source has the following properties:
+** `+id+`: The source identifier, which the plugin passes to xref:tinymceai.adoc#tinymceai_chat_fetch_source[`+tinymceai_chat_fetch_source+`] to fetch the content of the source.
+** `+label+`: The label shown in the menu.
+** `+type+`: `+'web-resource'+`, `+'file'+`, or `+'context'+`.
+
+A source with `+type: 'context'+` refers to a context stored in the xref:tinymceai-context-library.adoc[Context Library]. For these sources, `+tinymceai_chat_fetch_source+` must return a context reference, and for other source types it must not. Context sources require {productname} 8.12 or later. See xref:tinymceai-context-library.adoc#use-contexts-in-chat[Use contexts in Chat].
 
 Both shapes are supported. Returning an array populates the sources menu without nominating any default sources.
 
@@ -297,7 +306,7 @@ If the returned value does not match either shape, for example when `+menu+` is 
 
 *Type:* `+Function+` (`+() => Promise<Array | Object>+`)
 
-*Possible Values:* For source `+type+` property: `+'web-resource'+`, `+'file'+`
+*Possible Values:* For source `+type+` property: `+'web-resource'+`, `+'file'+`, `+'context'+`
 
 *Default value:* `+() => Promise.resolve([])+`
 
@@ -364,14 +373,60 @@ tinymce.init({
 });
 ----
 
+.Example: offering Context Library contexts as sources
+[source,js]
+----
+tinymce.init({
+  selector: 'textarea',
+  plugins: 'tinymceai',
+  toolbar: 'tinymceai-chat tinymceai-quickactions tinymceai-review',
+  tinymceai_chat_fetch_sources: async () => ({
+    defaults: [ 'house-style' ],
+    menu: [
+      {
+        label: 'Company guidelines',
+        sources: [
+          { id: 'house-style', label: 'House style guide', type: 'context' },
+          { id: 'tone-rules', label: 'Tone rules', type: 'context' },
+          { id: 'legal-terms', label: 'Legal terms', type: 'context' }
+        ]
+      }
+    ]
+  }),
+  tinymceai_chat_fetch_source: async (id) => {
+    switch (id) {
+      case 'house-style':
+        // The whole context: every prompt and file it holds
+        return { type: 'context', id: 'house-style' };
+      case 'tone-rules':
+        // One prompt from the context
+        return { type: 'context', id: 'house-style', promptId: 'V1StGXR8_Z5jdHi6B-myT' };
+      default:
+        // One file from another context
+        return { type: 'context', id: 'legal', fileId: 'Uakgb_J5m9g-0JDMbcJqL' };
+    }
+  },
+  // Required for authentication. The token must grant ai:contexts:<contextId> for each context.
+  tinymceai_token_provider: () => {
+    return fetch('/api/token').then(r => r.json());
+  }
+});
+----
+
 [[tinymceai_chat_fetch_source]]
 === `+tinymceai_chat_fetch_source+`
 
-A function that fetches the content for an additional source by ID. Receives the source `+id+` and returns a Promise resolving to the source content (either `+{ type: 'file', file: File }+` or `+{ type: 'web-resource', url: string }+`). The content is passed to the AI agent as additional context for the chat conversation.
+A function that fetches the content for an additional source by ID. Receives the source `+id+` and returns a Promise resolving to one of the following:
+
+* `+{ type: 'file', file: File }+`: a file, which the plugin uploads to the conversation.
+* `+{ type: 'web-resource', url: string }+`: a web page, which the AI service downloads.
+* `+{ type: 'context', id: string, fileId?: string, promptId?: string }+`: a reference to a context in the xref:tinymceai-context-library.adoc[Context Library]. Without `+fileId+` or `+promptId+`, the reference attaches every prompt and file in the context. With `+promptId+` or `+fileId+`, it attaches that one item. `+fileId+` and `+promptId+` cannot be used together. Requires {productname} 8.12 or later.
+
+The content is passed to the AI agent as additional context for the chat conversation.
 
 *Type:* `+Function+` (`+(id: string) => Promise<Object>+`)
 
-*Possible Values:* For return object `+type+` property: `+'file'+`, `+'web-resource'+`
+*Possible Values:* For return object `+type+` property: `+'file'+`, `+'web-resource'+`, `+'context'+`
 
 *Default value:* `+++(id) => Promise.resolve(`Should fetch additional source with given ${id}`)+++`
 
@@ -692,6 +747,7 @@ Array of custom actions rendered in the **Other** submenu within the AI Quick Ac
 * `+prompt+`: The prompt sent to the AI
 * `+type+`: `+'action'+` or `+'chat'+`
 * `+model+`: Required for `+action+` type only
+* `+contexts+` (optional, `+action+` type only): An array of references to contexts in the xref:tinymceai-context-library.adoc[Context Library]. Each reference is an object with `+type: 'context'+`, the context `+id+`, and optionally a `+promptId+` or a `+fileId+` to attach one item instead of the whole context. The plugin sends the references with the action request, and the AI service adds the prompts and files of each context to the action. The `+prompt+` property is still required. Requires {productname} 8.12 or later. See xref:tinymceai-context-library.adoc#use-contexts-in-quick-actions-and-reviews[Use contexts in Quick Actions and Reviews].
 * `+id+` (optional): Stable identifier for the custom action. When set, the same string can be listed in xref:tinymceai.adoc#tinymceai_quickactions_menu[`+tinymceai_quickactions_menu+`] so the action appears as its own top-level menu item instead of only inside the **Other** submenu. The identifier can also be used in the xref:menus-configuration-options.adoc#menu[`+menu+`] option or any other menu configuration that accepts menu item identifiers.
 
 *Type:* `+Array+` of `+Object+`
@@ -756,6 +812,33 @@ tinymce.init({
       type: 'chat'
     }
   ],
+  tinymceai_token_provider: () => {
+    return fetch('/api/token').then(r => r.json());
+  }
+});
+----
+
+.Example: a custom action that uses Context Library contexts
+[source,js]
+----
+tinymce.init({
+  selector: 'textarea',
+  plugins: 'tinymceai',
+  toolbar: 'tinymceai-chat tinymceai-quickactions tinymceai-review',
+  tinymceai_quickactions_custom: [
+    {
+      title: 'Rewrite on-brand',
+      prompt: 'Rewrite the selected text so it follows the attached style guide.',
+      type: 'action',
+      model: 'agent-1',
+      contexts: [
+        { type: 'context', id: 'house-style' },
+        { type: 'context', id: 'tone', promptId: 'V1StGXR8_Z5jdHi6B-myT' },
+        { type: 'context', id: 'legal', fileId: 'Uakgb_J5m9g-0JDMbcJqL' }
+      ]
+    }
+  ],
+  // Required for authentication. The token must grant ai:contexts:<contextId> for each context.
   tinymceai_token_provider: () => {
     return fetch('/api/token').then(r => r.json());
   }
@@ -879,6 +962,7 @@ Each integrator-defined review object has a `+type+` of `+'simple'+`, `+'list'+`
 * `+description+`: A short description shown beneath the name.
 * `+prompt+`: The prompt sent to the model when the review runs.
 * `+model+` (optional): The model used for the review. The value must be a model ID that the configured AI service exposes (see xref:tinymceai-models.adoc[AI Models]). When omitted, the editor default model set by xref:tinymceai.adoc#tinymceai_default_model[`+tinymceai_default_model+`] is used.
+* `+contexts+` (optional): An array of references to contexts in the xref:tinymceai-context-library.adoc[Context Library]. Each reference is an object with `+type: 'context'+`, the context `+id+`, and optionally a `+promptId+` or a `+fileId+` to attach one item instead of the whole context. The plugin sends the references with the review request, and the AI service adds the prompts and files of each context to the review. The `+prompt+` property is still required. Requires {productname} 8.12 or later. See xref:tinymceai-context-library.adoc#use-contexts-in-quick-actions-and-reviews[Use contexts in Quick Actions and Reviews].
 
 A `+list+` review adds an `+options+` array, and an `+input+` review adds an optional `+inputPlaceholder+`:
 
@@ -935,6 +1019,27 @@ tinymceai_reviews: [
     prompt: 'Apply the following instruction {input}',
     model: 'agent-1',
     inputPlaceholder: 'Enter an instruction here...'
+  }
+]
+----
+
+.Integrator-defined review that uses Context Library contexts
+[source,js]
+----
+tinymceai_reviews: [
+  'ai-reviews-proofread',
+  {
+    type: 'simple',
+    id: 'brand-voice-review',
+    name: 'Brand voice',
+    description: 'Check the document against the house style guide.',
+    prompt: 'Review this document against the attached style guide.',
+    model: 'agent-1',
+    contexts: [
+      { type: 'context', id: 'brand-voice' },
+      { type: 'context', id: 'house-style', promptId: 'V1StGXR8_Z5jdHi6B-myT' },
+      { type: 'context', id: 'legal', fileId: 'Uakgb_J5m9g-0JDMbcJqL' }
+    ]
   }
 ]
 ----

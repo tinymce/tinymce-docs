@@ -296,7 +296,7 @@ Each source group is an object with the following properties:
 ** `+label+`: The label shown in the menu.
 ** `+type+`: `+'web-resource'+`, `+'file'+`, or `+'context'+`.
 
-A source with `+type: 'context'+` refers to a context stored in the xref:tinymceai-context-library.adoc[Context Library]. When a user selects it, `+tinymceai_chat_fetch_source+` returns a reference to the context instead of file content, so nothing is uploaded. The plugin sends the reference with the next message, and the AI service attaches the prompts and files of the context. Context sources require {productname} 8.12 or later. See xref:tinymceai-context-library.adoc#use-contexts-in-chat[Use contexts in Chat].
+A source with `+type: 'context'+` refers to a context stored in the xref:tinymceai-context-library.adoc[Context Library]. For these sources, `+tinymceai_chat_fetch_source+` must return a context reference, and for other source types it must not. Context sources require {productname} 8.12 or later. See xref:tinymceai-context-library.adoc#use-contexts-in-chat[Use contexts in Chat].
 
 Both shapes are supported. Returning an array populates the sources menu without nominating any default sources.
 

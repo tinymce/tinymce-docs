@@ -221,7 +221,7 @@ tinymce.init({
   selector: '#editor',
   plugins: 'tinymceai',
   toolbar: 'tinymceai-quickactions',
-  // Required for authentication. The token must grant ai:contexts:house-style.
+  // Required for authentication. The token must grant ai:actions:custom and ai:contexts:house-style.
   tinymceai_token_provider: () => {
     return fetch('/api/token').then(r => r.text()).then(token => ({ token }));
   },

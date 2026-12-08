@@ -50,7 +50,7 @@ The `+tinymceai+` plugin references contexts. It does not create, list, or manag
 
 * *{productname}*: 8.12 or later to reference contexts from the editor configuration. Automatically applied contexts do not depend on the {productname} version.
 * *Deployment*: the {cloudname}-hosted AI service, or the xref:tinymceai-on-premises.adoc[on-premises AI service], image version 1.1.0 or later. The service stores contexts for the environment that the token identifies in its `+aud+` claim: the {cloudname} API key, or the on-premises Environment ID. With the {cloudname}-hosted AI service, Tiny stores the contexts, prompts, and files. With the on-premises AI service, the deployment stores them in its SQL database and its xref:tinymceai-on-premises-database.adoc#file-storage[file storage].
-* *User tokens*: to enable users to use contexts, the token that xref:tinymceai.adoc#tinymceai_token_provider[`+tinymceai_token_provider+`] returns must grant `+ai:contexts:<contextId>+` for each context the editor references. See <<permissions,Permissions>>.
+* *User tokens*: to enable users to use contexts, the token that xref:tinymceai.adoc#tinymceai_token_provider[`+tinymceai_token_provider+`] returns must grant `+ai:contexts:<contextId>+` for each context the editor references, or `+ai:contexts:*+` for every context. See <<permissions,Permissions>>.
 * *Administration*: creating and managing contexts requires a token that grants `+ai:admin+`, signed and used only on a back end. See <<set-up-contexts,Set up contexts>>.
 
 [[set-up-contexts]]
@@ -193,7 +193,7 @@ tinymce.init({
 });
 ----
 
-When a user selects a context source, it appears in the prompt area at once, with a loading indicator while the plugin gets the context reference from xref:tinymceai.adoc#tinymceai_chat_fetch_source[`+tinymceai_chat_fetch_source+`]. Nothing is uploaded. Until the message is sent, the user can remove the context. After the message is sent, the context is locked to the conversation and cannot be removed, in the same way as an uploaded file.
+When a context source is selected, the user can remove it until the message is sent. After the message is sent, the context is locked to the conversation and cannot be removed, in the same way as an uploaded file. The context is included with every later message in that conversation.
 
 When a conversation is reopened from xref:tinymceai-chat.adoc#chat-history[Chat history], each context that was attached in the Chat sidebar appears with the label it had when it was attached. Contexts that the AI service added through <<apply-contexts-automatically,`+autoApply+`>> do not appear. If a context, or a prompt or file that a reference names, has been deleted since, its label still appears, but trying to send a new message in that conversation fails with the error "The attachment couldn't be found. It may have been deleted. Start a new chat to continue."
 
@@ -351,7 +351,7 @@ IMPORTANT: Existing token endpoints do not grant `+ai:contexts+` permissions. Un
 [[change-or-remove-a-context]]
 == Change or remove a context
 
-A change to a prompt, a file, or the settings of a context applies to the next request that uses the context. To change the content of a file, delete the file and upload the new version.
+A change to a prompt, a file, or the settings of a context applies to the next request that uses the context. To change the content of a file, delete the file and upload the new version. The new file gets a new `+fileId+`, so update any references that name the old one.
 
 To remove a context with the least disruption:
 
@@ -378,7 +378,7 @@ A request that still references a deleted context fails with the error code `+co
 |The token does not grant `+ai:contexts+` for a referenced context.
 |===
 
-When a Chat message, a Quick Action, or a Review fails with one of these errors, the plugin shows an error message to the user. For a missing context, prompt, or file, the message is "The attachment couldn't be found. It may have been deleted.", followed in Chat by "Start a new chat to continue." For other errors, the plugin shows a general error message. For the full list of error codes, see https://tinymceai.api.tiny.cloud/v1/docs#section/Overview/Error-codes[Error codes] in the API reference.
+When a Chat message, a Quick Action, or a Review fails with one of these errors, the plugin shows an error message to the user. For a missing context, prompt, or file, the message is "The attachment couldn't be found. It may have been deleted.", followed in Chat by "Start a new chat to continue." For other errors, the plugin shows a general error message. In every case, the plugin also logs the error and its details to the browser console. For the full list of error codes, see https://tinymceai.api.tiny.cloud/v1/docs#section/Overview/Error-codes[Error codes] in the API reference.
 
 [[context-library-api]]
 == Context Library API

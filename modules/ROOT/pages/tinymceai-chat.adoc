@@ -188,7 +188,7 @@ To offer custom sources, return them from xref:tinymceai.adoc#tinymceai_chat_fet
 
 include::partial$misc/admon-requires-8.12v.adoc[]
 
-A source with `+type: 'context'+` refers to a context in the xref:tinymceai-context-library.adoc[Context Library]: a set of prompts and reference files that the {pluginname} service keeps for the environment. When a user selects a context source, nothing is uploaded, and the AI service attaches the prompts and files of the context to the message. For an example, references to single prompts and files, and the permissions each context needs, see xref:tinymceai-context-library.adoc#use-contexts-in-chat[Use contexts in Chat].
+A source with `+type: 'context'+` refers to a context in the xref:tinymceai-context-library.adoc[Context Library]: a set of prompts and reference files that the {pluginname} service keeps for the environment. After a context is sent, it stays attached to the conversation. The plugin sends it again with every later message, so its prompts and files apply to each one. For an example, references to single prompts and files, and the permissions each context needs, see xref:tinymceai-context-library.adoc#use-contexts-in-chat[Use contexts in Chat].
 
 [[working-with-ai-generated-changes]]
 == Working with AI-generated changes

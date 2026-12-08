@@ -110,7 +110,7 @@ Which built-in reviews appear in the Review sidebar can be configured using the 
 
 include::partial$misc/admon-requires-8.12v.adoc[]
 
-An xref:tinymceai.adoc#integrator-defined-reviews[integrator-defined review] can attach contexts from the xref:tinymceai-context-library.adoc[Context Library], such as editorial standards or a terminology list, through its `+contexts+` property. The service adds the prompts and files of each context to the review. The `+prompt+` property is still required.
+An xref:tinymceai.adoc#integrator-defined-reviews[integrator-defined review] can attach contexts from the xref:tinymceai-context-library.adoc[Context Library], such as a house style guide or a terminology list, through its `+contexts+` property. The service adds the prompts and files of each context to the review. The `+prompt+` property is still required.
 
 [source,js]
 ----
@@ -122,17 +122,17 @@ tinymce.init({
     'ai-reviews-proofread',
     {
       type: 'simple',
-      id: 'editorial-standards-review',
-      name: 'Editorial standards',
-      description: 'Check the document against the editorial standards.',
-      prompt: 'Review this document against the attached editorial standards.',
+      id: 'house-style-review',
+      name: 'House style',
+      description: 'Check the document against the house style guide.',
+      prompt: 'Review this document against the attached house style guide.',
       model: 'agent-1',
       contexts: [
-        { type: 'context', id: 'editorial-standards' }
+        { type: 'context', id: 'house-style' }
       ]
     }
   ],
-  // Required for authentication. The token must grant ai:contexts:editorial-standards.
+  // Required for authentication. The token must grant ai:reviews:custom and ai:contexts:house-style.
   tinymceai_token_provider: () => {
     return fetch('/api/token').then(r => r.text()).then(token => ({ token }));
   }

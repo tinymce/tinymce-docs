@@ -149,7 +149,7 @@ tinymce.init({
 [[adding-context-to-conversations]]
 == Adding context to conversations
 
-The AI chat can work with the document and beyond. Use the **Add context source** image:icons/plus.svg[Add context source icon,24px] button below the prompt input to add URLs, files, and external resources to the conversation. The menu offers **Current document**, **File**, **Link**, and any custom source lists.
+The AI chat can work with the document and beyond. Use the **Add context source** image:icons/plus.svg[Add context source icon,24px] button below the prompt input to add URLs, files, external resources, and xref:tinymceai-context-library.adoc[Context Library] contexts to the conversation. The menu offers **Current document**, **File**, **Link**, and any custom source lists.
 
 [[current-document-and-selection]]
 === Current document and selection
@@ -165,55 +165,32 @@ With each message that includes the current document, the plugin also sends the 
 [[files-urls-and-external-resources]]
 === Files, URLs, and external resources
 
-Uploaded files can be PDF, DOCX, PNG, JPEG, Markdown, HTML, and plain text files. Per-file size limits, attachment counts, and similar caps depend on the selected model; see xref:tinymceai-models.adoc#file-processing-limits[File processing limits].
+Users can upload files and add links to a conversation. Uploaded files can be PDF, DOCX, PNG, JPEG, Markdown, HTML, and plain text files. Per-file size limits, attachment counts, and similar caps depend on the selected model; see xref:tinymceai-models.adoc#file-processing-limits[File processing limits].
 
 image::tinymceai/tinymce-ai-chat-add-context-source-menu.png[{pluginname} Chat Add context source menu,width=80%]
 
 Ask the AI about specific resources, for instance, _"Describe the attached image"_ or _"Summarize the key points from the attached Word document"_. The AI will analyze those resources and provide information that can be easily used in the document.
 
-External resources enable seamless integration of knowledge bases and other centralized data into AI chat conversations. Instead of uploading documents each time, they can be selected from a list and referenced during the conversation.
+Integrators can also offer a list of sources for users to choose from, so users do not have to upload the same material each time. There are two kinds of sources:
+
+* *Custom sources*, which the integration loads from its own systems when a user selects one. They suit content that changes often or depends on the user or the session, such as details about the current user or recently opened documents. Custom sources work in Chat only. See <<context-configuration,Custom sources>>.
+* *Context Library contexts*, which an integrator creates once through the AI service API and the {pluginname} service stores. They suit evergreen content that many users share, such as AI instructions, a house style guide, or a product glossary. Contexts also work with custom Quick Actions and integrator-defined Reviews. Keep per-user content in custom sources, not in the Context Library. See <<context-library-sources,Context Library contexts>>.
+
+For a side-by-side comparison, see xref:tinymceai-context-library.adoc#context-library-and-chat-context-sources[Context Library and other chat context sources].
 
 [[context-configuration]]
-=== Adding custom context sources
+=== Custom sources
 
-Built-in options for adding the current document, URLs, and files to the conversation context are always available to users. There is no configuration option to enable or disable these built-in options.
+The built-in **Current document**, **File**, and **Link** options are always available to users, and cannot be turned off.
 
-To add custom external sources for users to select from, configure:
+To offer custom sources, return them from xref:tinymceai.adoc#tinymceai_chat_fetch_sources[`+tinymceai_chat_fetch_sources+`], and load the content of a selected source with xref:tinymceai.adoc#tinymceai_chat_fetch_source[`+tinymceai_chat_fetch_source+`]. To add a source to every new conversation, list its ID in `+defaults+`. A default source appears in the conversation like any other source, unlike an xref:tinymceai-context-library.adoc#apply-contexts-automatically[automatically applied context], which the service adds without showing it. For the full schemas and examples, see xref:tinymceai.adoc#tinymceai_chat_fetch_sources[Chat configuration options].
 
-* `tinymceai_chat_fetch_sources`: Supplies the list of sources shown in the menu (for example from a database or API).
-* `tinymceai_chat_fetch_source`: Loads the content for a selected source ID so it can be sent to the model as context.
+[[context-library-sources]]
+=== Context Library contexts
 
-Full schemas, return types, and examples are documented under xref:tinymceai.adoc#tinymceai_chat_fetch_sources[Chat configuration options].
+include::partial$misc/admon-requires-8.12v.adoc[]
 
-To apply a custom source to every new conversation without requiring users to select it, return an object from xref:tinymceai.adoc#tinymceai_chat_fetch_sources[`+tinymceai_chat_fetch_sources+`] and list the source ID in its `+defaults+` property.
-
-[source,js]
-----
-tinymce.init({
-  selector: '#editor',
-  plugins: 'tinymceai',
-  toolbar: 'tinymceai-chat tinymceai-quickactions tinymceai-review',
-  tinymceai_chat_fetch_sources: async () => [
-    {
-      label: 'My Documents',
-      sources: [
-        { id: 'doc-1', label: 'Document 1', type: 'file' },
-        { id: 'url-1', label: 'Web Page', type: 'web-resource' }
-      ]
-    }
-  ],
-  tinymceai_chat_fetch_source: async (id) => {
-    const res = await fetch(`/api/documents/${id}`);
-    const blob = await res.blob();
-    const filename = `${id}.pdf`;
-    return { type: 'file', file: new File([blob], filename, { type: blob.type }) };
-  },
-  // Required for authentication
-  tinymceai_token_provider: () => {
-    return fetch('/api/token').then(r => r.text()).then(token => ({ token }));
-  }
-});
-----
+A source with `+type: 'context'+` refers to a context in the xref:tinymceai-context-library.adoc[Context Library]: a set of prompts and reference files that the {pluginname} service keeps for the environment. After a context is sent, it stays attached to the conversation. The plugin sends it again with every later message, so its prompts and files apply to each one. For an example, references to single prompts and files, and the permissions each context needs, see xref:tinymceai-context-library.adoc#use-contexts-in-chat[Use contexts in Chat].
 
 [[working-with-ai-generated-changes]]
 == Working with AI-generated changes
@@ -296,7 +273,7 @@ The AI remembers everything that has been shared and builds on it throughout the
 To send a message through the API, follow these steps. The token needs the conversation permissions for each request. See xref:tinymceai-permissions.adoc#conversation-permissions[Conversation permissions].
 
 . https://tinymceai.api.tiny.cloud/v1/docs#tag/Conversations/operation/createConversation[Create the conversation].
-. Optional: attach content to the conversation, with one request for each item. Attach an https://tinymceai.api.tiny.cloud/v1/docs#tag/Conversation-Documents/operation/createDocument[HTML document], a https://tinymceai.api.tiny.cloud/v1/docs#tag/Conversation-Files/operation/uploadFile[file], or a https://tinymceai.api.tiny.cloud/v1/docs#tag/Conversation-Web-Resources/operation/downloadWebResources[web page]. Each request returns the `+id+` of the attached item. File size limits are listed in xref:tinymceai-limits.adoc#file-limits[File limits].
+. Optional: attach content to the conversation, with one request for each item. Attach an https://tinymceai.api.tiny.cloud/v1/docs#tag/Conversation-Documents/operation/createDocument[HTML document], a https://tinymceai.api.tiny.cloud/v1/docs#tag/Conversation-Files/operation/uploadFile[file], or a https://tinymceai.api.tiny.cloud/v1/docs#tag/Conversation-Web-Resources/operation/downloadWebResources[web page]. Each request returns the `+id+` of the attached item. File size limits are listed in xref:tinymceai-limits.adoc#file-limits[File limits]. A context from the Context Library needs no upload: reference it in the `+content+` array of the message. See xref:tinymceai-context-library.adoc#context-references-in-api-requests[Context references in API requests].
 . https://tinymceai.api.tiny.cloud/v1/docs#tag/Conversation-Messages/operation/createMessage[Send the message], with each attached item in the `+content+` array as its type and `+id+`. See the example in xref:tinymceai-models.adoc#model-selection[Model Selection]. The service streams the reply with Server-Sent Events (SSE). See xref:tinymceai-chat.adoc#conversations-streaming[Streaming responses].
 
 [[conversations-api-capabilities]]
@@ -329,12 +306,13 @@ With version 1.1 of the message endpoints, a client can resume an interrupted re
 [[conversations-api-reference]]
 === API Reference
 
-The https://tinymceai.api.tiny.cloud/v1/docs[interactive API documentation] lists every conversation endpoint, parameter, schema, and example. In that UI, related operations are grouped under tags such as https://tinymceai.api.tiny.cloud/v1/docs#tag/Conversations[Conversations], https://tinymceai.api.tiny.cloud/v1/docs#tag/Conversation-Documents[Conversation Documents], https://tinymceai.api.tiny.cloud/v1/docs#tag/Conversation-Files[Conversation Files], https://tinymceai.api.tiny.cloud/v1/docs#tag/Conversation-Web-Resources[Conversation Web Resources], and https://tinymceai.api.tiny.cloud/v1/docs#tag/Conversation-Messages[Conversation Messages] (including streaming, web search, and reasoning options where applicable).
+The https://tinymceai.api.tiny.cloud/v1/docs[interactive API documentation] lists every conversation endpoint, parameter, schema, and example. In that UI, related operations are grouped under tags such as https://tinymceai.api.tiny.cloud/v1/docs#tag/Conversations[Conversations], https://tinymceai.api.tiny.cloud/v1/docs#tag/Conversation-Documents[Conversation Documents], https://tinymceai.api.tiny.cloud/v1/docs#tag/Conversation-Files[Conversation Files], https://tinymceai.api.tiny.cloud/v1/docs#tag/Conversation-Web-Resources[Conversation Web Resources], and https://tinymceai.api.tiny.cloud/v1/docs#tag/Conversation-Messages[Conversation Messages] (including streaming, web search, and reasoning options where applicable). Contexts are managed under https://tinymceai.api.tiny.cloud/v1/docs#tag/Context-Admin[Context Admin]; see xref:tinymceai-context-library.adoc[Context Library].
 
 [[related-features]]
 == Related Features
 
 * xref:tinymceai-review.adoc[AI Review]: For content quality analysis and improvement suggestions.
 * xref:tinymceai-actions.adoc[Quick actions]: For fast, stateless content transformations.
+* xref:tinymceai-context-library.adoc[Context Library]: For reusable prompts and reference files that Chat, Quick Actions, and Review can use.
 * xref:tinymceai-multi-editor.adoc[Multi-editor mode]: For sharing Chat, Review, and Quick Actions across several editors on one page.
 * xref:tinymceai-skills.adoc[Skills]: For creating, changing, and removing content for {productname} features in the format each feature uses.

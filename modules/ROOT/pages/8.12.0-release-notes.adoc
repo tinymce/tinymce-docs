@@ -15,6 +15,7 @@ include::partial$misc/admon-releasenotes-for-stable.adoc[]
 
 // Remove sections and section boilerplates as necessary.
 // Pluralise as necessary or remove the placeholder plural marker.
+* xref:premium-plugins-composer[Premium plugins now available via Composer]
 * xref:new-premium-plugin<s>[New Premium plugin<s>]
 * xref:new-open-source-plugin<s>[New Open Source plugin<s>]
 * xref:accompanying-premium-plugin-changes[Accompanying Premium plugin changes]
@@ -28,6 +29,15 @@ include::partial$misc/admon-releasenotes-for-stable.adoc[]
 * xref:security-fixes[Security fixes]
 * xref:deprecated[Deprecated]
 * xref:known-issues[Known issues]
+
+
+[[premium-plugins-composer]]
+== Premium plugins now available via Composer
+// #TINYMCE-15028
+
+{productname} {release-version} introduces the `+tinymce/tinymce-premium+` Composer package, which gives commercial customers the premium plugins, skins, icons, and language packs directly from Packagist. The package is available for download at link:https://packagist.org/packages/tinymce/tinymce-premium[https://packagist.org/packages/tinymce/tinymce-premium].
+
+To get started with premium plugins in a PHP project, see: xref:php-projects.adoc#install-premium-plugins[Installing {productname} with Composer].
 
 
 [[new-premium-plugin<s>]]
@@ -75,7 +85,7 @@ For information on the **<Premium plugin name 1>** plugin, see: xref:<plugincode
 
 The {productname} {release-version} release includes an accompanying release of the **TinyMCE AI** premium plugin.
 
-**TinyMCE AI** includes the following improvement.
+**TinyMCE AI** includes the following improvement, fix and additions.
 
 ==== The AI assistant now takes enabled features into account
 // #TINYMCE-14989
@@ -85,6 +95,42 @@ Previously, the AI service did not know which plugins the editor loaded or how t
 In {productname} {release-version}, AI Chat uses built-in skills for features such as checklists, footnotes, lists, and tables of contents. A skill describes the markup that a feature uses, so AI Chat creates, changes, and removes content for that feature in the format {productname} expects. To enable the skills, the **TinyMCE AI** plugin sends the editor configuration to the AI service with each Chat message that includes the current document. The editor configuration lists which of these features the editor loads, the values of some of their options, and the {productname} version. Built-in skills are available with the {cloudname}-hosted AI service.
 
 For information on the **TinyMCE AI** plugin, see: xref:tinymceai-skills.adoc[Skills].
+
+==== New Context Library support in Chat, custom Quick Actions, and integrator-defined Reviews
+// #TINYMCE-15060, #TINYMCE-15073, #TINYMCE-15074, #TINYMCE-15075, #TINYMCE-15076
+
+An earlier release of the AI service added the Context Library, which stores reusable prompts and reference files, such as a house style guide, as named contexts. A context keeps instructions and reference material in one place, so the same guidance can reach many requests without being repeated in each prompt or conversation.
+
+{productname} {release-version} integrates the Context Library with the **TinyMCE AI** plugin. The editor configuration can now reference contexts in Chat, custom Quick Actions, and integrator-defined Reviews, and the AI service attaches the prompts and files of each referenced context to the request:
+
+* **Chat**: xref:tinymceai.adoc#tinymceai_chat_fetch_sources[`+tinymceai_chat_fetch_sources+`] accepts sources with `+type: 'context'+`, and xref:tinymceai.adoc#tinymceai_chat_fetch_source[`+tinymceai_chat_fetch_source+`] can return a context reference. A context source can also be listed in `+defaults+` to attach it to every new conversation. Contexts used in a conversation appear with their labels when the conversation is reopened from Chat history.
+* **Custom Quick Actions**: actions of type `+action+` in xref:tinymceai.adoc#tinymceai_quickactions_custom[`+tinymceai_quickactions_custom+`], and the `+TinyMCEAIQuickActionCustom+` command, accept a `+contexts+` property.
+* **Integrator-defined reviews**: reviews of type `+simple+`, `+list+`, and `+input+` in xref:tinymceai.adoc#integrator-defined-reviews[`+tinymceai_reviews+`] accept a `+contexts+` property.
+
+A reference can attach a whole context, or one prompt or one file from it. Contexts are created and managed from a back end through the Context Admin API.
+
+[IMPORTANT]
+====
+Each context that the editor references requires the `+ai:contexts:<contextId>+` permission, or `+ai:contexts:*+`, in the JWT that the token endpoint returns. Existing token endpoints do not include these permissions, so requests that reference a context fail until the token endpoint adds them. Managing contexts requires `+ai:admin+`. A token returned to the editor must never include this permission.
+====
+
+For information on the Context Library, see xref:tinymceai-context-library.adoc[Context Library]. For the permissions, see xref:tinymceai-permissions.adoc#context-library-permissions[Context Library permissions].
+
+==== The AI sidebar could not be closed in grouped editors when the `+sidebar_show+` option was set, as every editor in the group opened a sidebar of its own
+// #TINYMCE-15103
+
+Previously, in a xref:tinymceai-multi-editor.adoc[multi-editor group], every editor opened a sidebar of its own when the xref:customsidebar.adoc#sidebar_show[`+sidebar_show+`] option named a **TinyMCE AI** sidebar, such as `+tinymceai-chat+`. Closing the sidebar did not close the sidebars opened by the other editors, so a sidebar always stayed open.
+
+In {productname} {release-version}, only the first editor of the group opens the shared sidebar set by `+sidebar_show+`. The other editors of the group no longer open separate sidebars, so the group shows one sidebar, and closing it works as expected.
+
+==== Pressing `+Esc+` while a tooltip was open in the TinyMCE AI sidebar moved focus away instead of only closing the tooltip
+// #TINYMCE-14659
+
+Previously, when focus was in a **TinyMCE AI** sidebar, such as in the AI Chat prompt input, pressing *Esc* while a tooltip was open closed the tooltip and also moved focus away. This happened for tooltips in the sidebar and for tooltips on editor toolbar buttons. Keyboard users then had to move focus back before they could continue.
+
+In {productname} {release-version}, pressing *Esc* while a tooltip is open closes only the tooltip, and focus stays where it was. When no tooltip is open, pressing *Esc* works as before.
+
+For information on the **TinyMCE AI** plugin, see: xref:tinymceai.adoc[TinyMCE AI].
 
 
 [[accompanying-premium-plugin-end-of-life-announcement]]
@@ -131,6 +177,13 @@ For information on using Enhanced Skins & Icon Packs, see: xref:enhanced-skins-a
 
 // CCFR here.
 
+=== Screen readers now announce how many suggestions a dialog URL field has, or that there are none
+// #TINYMCE-10975
+
+Previously, screen readers did not announce the number of suggestions for a URL field in a dialog, such as the *URL* field in the Link dialog. Screen reader users could not tell how many suggestions were available, or that no suggestion matched the typed value.
+
+In {productname} {release-version}, when a user types in a dialog URL field or opens its list of suggestions, screen readers announce the number of suggestions, such as "3 suggestions are available", or announce "No suggestions" when no suggestion matches the typed value. The announcement applies to the Link, Image, Media, and Page Embed dialogs, and to custom dialogs that use the xref:dialog-components.adoc#urlinput[`+urlinput+`] component. Screen readers announce the number of suggestions only when the xref:content-behavior-options.adoc#typeahead_urls[`+typeahead_urls+`] option is `+true+`, which is the default.
+
 
 [[additions]]
 == Additions
@@ -168,6 +221,13 @@ tinymce.init({
 });
 ----
 
+=== New `+numlist+` and `+bullist+` menu items in the `+lists+` plugin, added to the default `+Format+` menu
+// #TINYMCE-15329
+
+Previously, the Lists plugin provided `+numlist+` and `+bullist+` toolbar buttons but no matching menu items. Integrators could not add numbered list or bullet list controls to a menu, and the default *Format* menu had no list items.
+
+In {productname} {release-version}, the Lists plugin provides the xref:lists.adoc#menu-items[`+numlist+` and `+bullist+`] menu items, labeled *Numbered list* and *Bullet list*, and the default *Format* menu includes them. Each menu item formats the selection as a list, or removes the list when the selection is already in a list of that type. With the List Styles plugin, each menu item opens a grid of the list styles set by the xref:advlist.adoc#advlist_number_styles[`+advlist_number_styles+`] or xref:advlist.adoc#advlist_bullet_styles[`+advlist_bullet_styles+`] option. Selecting the style of the current list removes the list. When the option sets only one style, the menu item applies that style directly, without a grid.
+
 
 [[changes]]
 == Changes
@@ -200,6 +260,20 @@ tinymce.init({
 // #TINY-vwxyz1
 
 // CCFR here.
+
+=== Screen readers now announce dialog URL field suggestions as a list box of options, with the highlighted option selected
+// #TINYMCE-15100
+
+Previously, screen readers announced the list of suggestions for a URL field in a dialog, such as the *URL* field in the Link dialog, as a menu. Screen reader users heard the wrong type of control, and the highlighted suggestion was not marked as selected.
+
+In {productname} {release-version}, screen readers announce the suggestions as a list box of options, and announce the highlighted option as selected. The list takes its name from the label of the field, such as *URL*. The visible list of suggestions does not change. The fix applies to the Link, Image, Media, and Page Embed dialogs, and to custom dialogs that use the xref:dialog-components.adoc#urlinput[`+urlinput+`] component.
+
+=== Screen readers now announce dialog URL fields as plain text fields when URL suggestions are turned off
+// #TINYMCE-10975
+
+Previously, screen readers announced URL fields in dialogs as combo boxes even when the xref:content-behavior-options.adoc#typeahead_urls[`+typeahead_urls+`] option was set to `+false+`, which turns off URL suggestions. Screen reader users expected a list of suggestions that the field did not have.
+
+In {productname} {release-version}, when `+typeahead_urls+` is `+false+`, screen readers announce dialog URL fields as plain text fields. The fix applies to the Link, Image, Media, and Page Embed dialogs, and to custom dialogs that use the xref:dialog-components.adoc#urlinput[`+urlinput+`] component.
 
 
 [[security-fixes]]

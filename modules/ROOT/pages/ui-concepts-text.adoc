@@ -5,6 +5,9 @@
 
 Custom UI components can have text elements such as button labels, tooltips, and keyboard shortcut labels. {productname} translates this text into the editor's UI language when a translation is available.
 
+A component's `+text+` or `+tooltip+` is often also used for its accessible name. 
+See xref:ui-concepts-built-in.adoc#accessibility[Built-in functionality] for more information.
+
 [[text]]
 == Text
 
@@ -24,7 +27,6 @@ The `+tooltip+` option sets text that is shown when the user hovers over a compo
 * View buttons.
 * The toolbar button that a sidebar creates, through the sidebar's `+tooltip+` option.
 
-On toolbar buttons, the tooltip is also the button's accessible name (its `+aria-label+`). Set a tooltip on toolbar buttons that only show an icon, so that screen reader users know what the button does.
 
 Some components can change their tooltip later with `+api.setTooltip()+`. See the page for each component.
 

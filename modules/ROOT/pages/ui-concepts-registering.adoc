@@ -100,12 +100,16 @@ For how to load a custom plugin, see xref:creating-a-plugin.adoc[Creating custom
 [[using-registered-components]]
 == Using registered components
 
-Registering a toolbar button or menu item doesn't add it to the editor. To use it in the editor UI, add its identifier to an option:
+Registering a component doesn't always add it to the editor UI. This is how each kind of registered component is used:
 
-* Toolbar buttons: the xref:toolbar-configuration-options.adoc#toolbar[`+toolbar+`] or the `+items+` of a xref:contexttoolbar.adoc[context toolbar].
-* Menu items: the xref:menus-configuration-options.adoc#menu[`+menu+`] option for menubar menus, or the xref:contextmenu.adoc[`+contextmenu+`] option.
-
-Other components, such as context toolbars and sidebars, have their own rules for when they appear. See the page for each one.
+* *Toolbar buttons*: add the identifier to the xref:toolbar-configuration-options.adoc#toolbar[`+toolbar+`] option or the `+items+` of a xref:contexttoolbar.adoc[context toolbar].
+* *Menu items*: add the identifier to the xref:menus-configuration-options.adoc#menu[`+menu+`] option for menubar menus, or the xref:contextmenu.adoc[`+contextmenu+`] option.
+* *Context toolbars*: shown when their `+predicate+` matches. See xref:contexttoolbar.adoc[Context toolbar].
+* *Context forms*: shown when their `+predicate+` matches. A context form with a `+launch+` button can also be opened from a context toolbar, using the button `+form:<identifier>+`. See xref:contextform.adoc[Context forms].
+* *Context menu sections*: add the identifier to the xref:contextmenu.adoc[`+contextmenu+`] option.
+* *Autocompleters*: shown when the user types the autocompleter's `+trigger+` string. See xref:autocompleter.adoc[Autocompleter].
+* *Sidebars*: registering a sidebar also creates a toolbar button with the same identifier, which opens and closes the sidebar. Add that button to the toolbar. See xref:customsidebar.adoc[Sidebars].
+* *Views*: shown and hidden with the `+ToggleView+` command. See xref:custom-view.adoc[Views].
 
 [[components-that-arent-registered]]
 == Components that aren't registered

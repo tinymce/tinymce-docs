@@ -1,25 +1,30 @@
+
 = Custom dialog body components
 :navtitle: Body components
 :description: A reference list of all TinyMCE dialog components.
 :keywords: dialog, dialogapi
 
+== Body type
+
 The body of a dialog must be either a `+panel+` (a single panel) or a `+tabpanel+` (a collection of panels). Each panel can contain panel components, which are either xref:layout-components[layout components] or xref:basic-components[basic components] such as inputs, buttons and text.
 
-[[panel]]
-== panel
+Dynamically changing a panel's components is done using the redial API((link)).
 
-The basic dialog type is a *panel* dialog. A panel is a container for xref:panel-components[interactive panel components]. A panel type dialog only has one panel.
+[[panel]]
+=== panel
+
+A panel is a container for xref:panel-components[interactive panel components]. A panel type dialog only has one panel.
 
 [source,js]
 ----
-{
+body: {
   type: 'panel',
   items: [ ... ] // array of panel components
 }
 ----
 
 [[tabpanel]]
-== tabpanel
+=== tabpanel
 
 A *tabpanel* dialog contains multiple panels, and a tab navigation menu on the left-hand side of the dialog to allow for switching between panels. Each panel can contain different xref:panel-components[panel components], allowing for complex dialogs.
 
@@ -33,11 +38,10 @@ Each tab panel is defined using the following configuration options:
 |items |array |required |An array of xref:panel-components[panel components] to display inside the panel.
 |===
 
-NOTE: Panel components in different tabs with the same `+name+` will use the same value in the xref:dialog-apis.adoc#dialog-data-and-state[dialog's data object]. This allows for transference of data between tabs. For example, the `+charmap+` and `+emoticons+` plugin dialogs contain a search input field in each tab. By assigning the same name to all the search fields, user data entered on one tab will be transferred when the user changes tabs.
 
 [source,js]
 ----
-{
+body: {
   type: 'tabpanel',
   tabs: [ // array of tab panel configurations
     {
@@ -50,18 +54,17 @@ NOTE: Panel components in different tabs with the same `+name+` will use the sam
 }
 ----
 
-[[dialog-instance-api-methods]]
-=== Dialog instance API methods
+==== Tabpanel names
 
-The xref:dialog-apis.adoc#dialog-api-methods[dialog instance API] contains the `+showTab("tabName")+` method, which allows for programmatic tab switching using the registered `+name+` of a tab.
+Panel components in different tabs with the same `+name+` will use the same value in the xref:dialog-apis.adoc#dialog-data-and-state[dialog's data object]. This allows for transference of data between tabs. For example, the `+charmap+` and `+emoticons+` plugin dialogs contain a search input field in each tab. By assigning the same name to all the search fields, user data entered on one tab will be transferred when the user changes tabs.
 
-=== Dialog configuration event callbacks
+The `+name+` of the panel can be used with the xref:dialog-apis.adoc#dialog-api-methods[`+dialogApi.showTab('tabName')+`] method to programmatically switch tabs. It is also passed to xref:dialog-configuration.adoc#options[`+onTabChange+`] as part of the `+details+` object.
+
+==== onTabChange callback
 
 A dialog can be configured with an xref:dialog-configuration.adoc#options[`+onTabChange+`] callback. This function is called when the user changes tabs. It is passed the dialog instance API and a `+details+` object which contains `+newTabName+` and `+oldTabName+`.
 
 As an example of when this is useful, the `+charmap+` and `+emoticons+` plugin dialogs use `+newTabName+` to change search results to match the character or emoticon category represented by the current tab.
-
-=== Example: using the dialog API
 
 Below is a trivial example of how to use `+onTabChange+` and `+showTab()+`.
 
@@ -85,22 +88,15 @@ const dialogConfig = {
 };
 ----
 
-[[panel-components]]
-== Panel components
-
-Panels can contain xref:layout-components[layout components] and xref:basic-components[basic components], which include components for displaying information and user interaction and input.
-
-NOTE: Panel components in different tabs with the same `+name+` will use the same value in the xref:dialog-apis.adoc#dialog-data-and-state[dialog's data object]. This allows for transference of data between tabs. For example, the `+charmap+` and `+emoticons+` plugin dialogs contain a search input field in each tab. By assigning the same name to all the search fields, user data entered on one tab will be transferred when the user changes tabs.
-
 [[layout-components]]
 == Layout components
 
-Some panel components can be used to apply a layout to an array of other panel components.
+Layout components enable basic components to be arranged within the dialog.
 
 [[bar]]
 === bar
 
-A *bar* is a layout component that creates a single row of items in the dialog body.
+A *bar* arranges basic components into a single row of items in the dialog body.
 
 [source,js]
 ----
@@ -110,10 +106,41 @@ A *bar* is a layout component that creates a single row of items in the dialog b
 }
 ----
 
+
+[[grid]]
+=== grid
+
+A *grid* creates columns in the dialog body.
+
+[source,js]
+----
+{
+  type: 'grid', // component type
+  columns: 2, // number of columns
+  items: [ ... ] // array of panel components
+}
+----
+
+[[label]]
+=== label
+
+A *label* wraps a group of components and adds a label above them.
+
+[source,js]
+----
+{
+  type: 'label', // component type
+  label: 'Caption', // text for the group label
+  for: 'findtext', // identifier of the dialog label component
+  items: [ ... ] // array of panel components
+}
+----
+
+
 [[collection]]
 === collection
 
-A *collection* is a layout component that creates a panel containing a collection of small buttons in the dialog body. For example, this component is used in the dialogs for the xref:charmap.adoc[`+charmap+`] and xref:emoticons.adoc[`+emoticons+`] plugins.
+A *collection* creates a panel containing a collection of small buttons in the dialog body. For example, this component is used in the dialogs for the xref:charmap.adoc[`+charmap+`] and xref:emoticons.adoc[`+emoticons+`] plugins.
 
 [source,js]
 ----
@@ -136,35 +163,6 @@ To populate the collection with collection items, specify an array of items in t
   },
   ... // more item configurations
 ]
-----
-
-[[grid]]
-=== grid
-
-A *grid* is a layout component that creates columns in the dialog body.
-
-[source,js]
-----
-{
-  type: 'grid', // component type
-  columns: 2, // number of columns
-  items: [ ... ] // array of panel components
-}
-----
-
-[[label]]
-=== label
-
-A *label* is a layout component that wraps other components and adds a label above the group of components.
-
-[source,js]
-----
-{
-  type: 'label', // component type
-  label: 'Caption', // text for the group label
-  for: 'findtext', // identifier of the dialog label component
-  items: [ ... ] // array of panel components
-}
 ----
 
 [[basic-components]]

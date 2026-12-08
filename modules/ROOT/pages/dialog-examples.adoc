@@ -1,40 +1,105 @@
 = Interactive examples of custom dialogs
 :navtitle: Interactive examples
-:description: Interactive examples of custom dialogs for TinyMCE.
-:keywords: dialog, dialogapi, api
+:description: Interactive examples of custom dialogs for {productname}.
+:keywords: dialog, dialogapi, api, redial, initialData, getData
 
 [[basic-interactive-dialog]]
 == Basic interactive dialog
 
-The following example demonstrates how data flows through the dialog and how buttons are configured. This is an interactive dialog that inserts the name of a cat into the editor content on submit.
+This example shows how data flows through a dialog, and how its footer buttons work. The dialog inserts a sentence about a pet into the editor.
 
-liveDemo::dialog-pet-machine[height="150", tab="js"]
+liveDemo::dialog-pet-machine[height="300"]
 
-The dialog in this example contains two interactive components - an input component named `+catdata+` and a checkbox component named `+isdog+`. These names are used in the `+initialdata+` configuration property to set the initial values for these components. In this case, when the dialog loads the input will contain the text _initial Cat_ and the checkbox will not be checked.
+The dialog has two components:
 
-The dialog also contains two footer buttons - a *submit* type button and a *cancel* type button. Since the dialog's configuration does not contain an `+onCancel+` callback, clicking the cancel type button will just close the dialog. However, the configuration does contain an `+onSubmit+` callback that will be fired when the submit type button is clicked.
+* An `+input+` named `+petname+`, labeled *Pet name*.
+* A `+checkbox+` named `+isdog+`, labeled *This pet is a dog*.
 
-In the `+onSubmit+` callback, the dialog instance API that is passed into the callback is used to call `+getData()+`. This function returns the dialog's data store, from which we are able to get the state of the `+isdog+` checkbox and the value of the `+catadata+` input. This information is used to construct a sentence which is then inserted into the editor. Finally, `+close()+` is called to manually close the dialog.
+The `+initialData+` option uses these names to set each component's starting value. When the dialog opens, the input contains _Biscuit_ and the checkbox isn't checked.
+
+The dialog also has two footer buttons:
+
+* A `+cancel+` button. The configuration has no `+onCancel+` callback, so this button just closes the dialog.
+* A `+submit+` button, labeled *Insert*. Clicking it runs the `+onSubmit+` callback.
+
+The `+onSubmit+` callback receives the dialog's instance API. It calls `+getData()+` to get the current values of `+petname+` and `+isdog+`. It uses them to build a sentence, such as _My cat's name is Biscuit._, and inserts it into the editor. Finally, it calls `+close()+` to close the dialog.
 
 [[interactive-example-using-redial]]
-== Interactive example using Redial
+== Interactive example using redial
 
-Redial can be used to change information that is displayed in the dialog, create a multipage form where the next button loads a new form page, or to re-create the dialog with different components or options.
+The `+redial()+` method replaces a dialog's contents with a new configuration. Use it to change what the dialog shows, to build a multipage form, or to rebuild the dialog with different components or options.
 
-The following example demonstrates one way of implementing a multipage form dialog using the `+redial()+` method. Custom buttons are used to switch between the two pages of the form by calling `+redial()+` with the appropriate dialog configuration.
+This example uses `+redial()+` to build a two-page form. Custom footer buttons move between the pages.
 
-To see the output of the code, click on the {productname} tab on the fiddle below.
+liveDemo::redial-demo[height="300"]
 
-liveDemo::redial-demo[height="900", tab="js"]
+The code has two dialog configurations, `+page1Config+` and `+page2Config+`. The *Adopt a pet* toolbar button calls `+editor.windowManager.open(page1Config)+` to open the first page.
 
-The example JavaScript code contains two dialog configurations - `+page1Config+` and `+page2Config+`. The {productname} initialization code adds a button to the editor that when clicked calls `+editor.windowManager.open(page1Config)+` to open a dialog using the first configuration.
+Page 1 shows the adoption terms and a checkbox named `+agreeterms+`. Its *Next* button, named `+next+`, starts disabled.
 
-The configuration for the first page of the multipage form contains a description of the form and a checkbox. The checkbox, via the dialog's `+onChange()+` callback function, toggles whether the `+next+` button is disabled or enabled. The `+next+` button when clicked fires the `+onAction()+` callback function, which in turn triggers `+redial()+` which will replace the `+page1Config+` dialog with the `+page2Config+` dialog.
+* The `+onChange+` callback runs when the checkbox changes. It calls `+getData()+` to get the checkbox's value, then calls `+setEnabled('next', value)+` to enable or disable *Next*.
+* The `+onAction+` callback runs when a custom footer button is clicked. It receives the instance API and a `+details+` object that contains the `+name+` of the button. When the name is `+next+`, it calls `+redial(page2Config)+` to show page 2.
 
-More specifically:
+Page 2 has a `+selectbox+` named `+pettype+`, with the options _Cat_, _Dog_, and _Rabbit_. Its `+onAction+` callback handles two custom buttons:
 
-The `+onChange()+` callback in `+page1Config+` is fired when the checkbox is toggled. It uses `+setEnabled+` from the dialog instance API to disable and enable the *Next* button. The code uses `+getData()+` from the dialog instance API to get the state of the checkbox called `+anyterms+` (which is `+true+` if checked and `+false+` if unchecked) and then calls the `+setEnabled+` function with the component name `+uniquename+` and checkbox value to set the enabled state of the *Next* button.
+* *Back* calls `+redial(page1Config)+` to show page 1 again.
+* *Done* calls `+getData()+` to get the chosen pet, inserts a sentence such as _You chose to adopt a cat._ into the editor, and calls `+close()+`.
 
-The `+onAction()+` callback in `+page1Config+` is fired when either of the footer buttons are clicked, since they are both custom type footer buttons. `+onAction()+` is passed the dialog instance API and an object containing some data about the change event, including the `+name+` of the component that triggered it. This is important since the same `+onAction()+` handler is shared across all compatible dialog components. The code checks the `+name+` of the component that triggered `+onAction()+` and if it is `+uniquename+` (the name of the *Next* button) `+redial(page2Config)+` is called. If the component's `+name+` is `+donothing+` then the code does nothing.
+The same `+onAction+` callback is shared by every custom button in a dialog, so it checks `+details.name+` to see which button was clicked.
 
-In `+page2Config+` the `+onAction()+` callback uses `+getData()+` to get the value of the `+selectbox+` component, and specifically whether the user has chosen _Cat_, _Dog_ or _Rock_. It then constructs a sentence using this value, inserts it into the editor content and calls `+close()+` to manually close the dialog.
+[[examples-of-each-dialog-type]]
+== Examples of each type of dialog
+
+These examples are the custom dialogs from the interactive example on the xref:dialog.adoc[Dialogs] page, one at a time. Each one shows a different type of dialog. For how the types differ, see xref:dialog.adoc#types-of-dialogs[Types of dialogs].
+
+[[standard-dialog-insert-a-note]]
+=== Standard dialog: insert a note
+
+This standard dialog is a modal form. The user completes or cancels it before going back to the content.
+
+liveDemo::dialog-example-note[height="400"]
+
+* The body has a xref:dialog-components.adoc#selectbox[`+selectbox+`] named `+type+` and a xref:dialog-components.adoc#textarea[`+textarea+`] named `+text+`. `+initialData+` sets the select to _Info_ and the text area to empty.
+* The `+submit+` button runs `+onSubmit+`. It calls `+getData()+`, encodes the text with `+editor.dom.encode()+` so that it's inserted as plain text, inserts the note, and calls `+close()+`.
+* The dialog is opened with `+editor.windowManager.open(config)+`, with no second argument, so it's a standard dialog.
+
+[[inline-dialog-at-the-toolbar-feedback]]
+=== Inline dialog at the toolbar: feedback
+
+This inline dialog opens next to the toolbar. It doesn't block the content.
+
+liveDemo::dialog-example-feedback[height="450"]
+
+* The second argument to `+open()+` is `+{ inline: 'toolbar' }+`. This is what makes it an inline dialog next to the toolbar. See xref:dialog-configuration.adoc#inline[Dialog position].
+* The text area has `+maximized: true+`, so it fills the width of the dialog.
+* Every named component needs a value in `+initialData+`. Here, `+rating+` starts as _Almost there_, and `+feedback+` starts empty.
+* `+onSubmit+` closes the dialog, then shows a notification with `+editor.notificationManager.open()+`. See xref:creating-custom-notifications.adoc[Notifications].
+
+[[inline-dialog-at-the-bottom-quick-replies]]
+=== Inline dialog at the bottom: quick replies
+
+This inline dialog opens as a bar along the bottom of the editor.
+
+liveDemo::dialog-example-quickreplies[height="350"]
+
+* The second argument to `+open()+` is `+{ inline: 'bottom', persistent: true }+`. `+inline: 'bottom'+` places it at the bottom of the editor. `+persistent: true+` keeps it open when the user clicks in the content, so they can choose where the reply goes. See xref:dialog-configuration.adoc#persistent[`+persistent+`].
+* The body is a xref:dialog-components.adoc#bar[`+bar+`] of three xref:dialog-components.adoc#button[`+button+`] components, so the buttons sit in one row.
+* `+buttons+` is an empty array, so the dialog has no footer.
+* Clicking a body button runs `+onAction+`. The `+details.name+` value says which button was clicked. The callback inserts that reply and calls `+close()+`.
+
+[[url-dialog-link-library]]
+=== URL dialog: link library
+
+This URL dialog loads a separate web page. The page sends messages to the editor to insert content and close the dialog.
+
+liveDemo::dialog-example-linklibrary[height="300"]
+
+* The dialog is opened with `+editor.windowManager.openUrl()+`, with the page's `+url+`, `+width+`, and `+height+`. See xref:urldialog.adoc[URL dialogs].
+* The page is a normal HTML page. Its *Insert* buttons send two messages to the editor with `+window.parent.postMessage()+`:
++
+[source,js]
+----
+window.parent.postMessage({ mceAction: 'insertContent', content: '<a href="...">Dialogs</a>' }, window.location.origin);
+window.parent.postMessage({ mceAction: 'close' }, window.location.origin);
+----
+* `+insertContent+` inserts the link at the cursor, and `+close+` closes the dialog. For all the supported messages, see xref:urldialog.adoc#insertcontent[Supported message actions].

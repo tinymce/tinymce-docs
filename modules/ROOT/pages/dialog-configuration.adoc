@@ -77,15 +77,13 @@ include::partial$configuration/dialog_border.adoc[]
 
 include::partial$configuration/dialog_buttons.adoc[]
 
-include::partial$configuration/dialog_persistent.adoc[]
-
 include::partial$configuration/dialog_streamContent.adoc[]
 
 == Dialog position
 
 By default a dialog is shown as a modal in the center of the editor viewport.
 
-This presented position can be changed by providing a second argument, with an appropriate value, to xref:apis/tinymce.windowmanager.adoc#open[`editor.windowManager.open()`].
+This presented position can be changed by providing a second argument, with an appropriate value, to xref:apis/tinymce.windowmanager.adoc#open[`editor.windowManager.open()`]. The `+persistent+` option also goes in this second argument.
 
 [[inline]]
 === `+inline+`
@@ -123,3 +121,5 @@ tinymce.activeEditor.windowManager.open({
   ]
 }, { inline: 'toolbar' });
 ----
+
+include::partial$configuration/dialog_persistent.adoc[]

@@ -1,79 +1,87 @@
-= Creating custom dialogs
-:navtitle: Creating custom dialogs
-:description: An overview of TinyMCE dialogs and how to create custom dialogs.
+= Dialogs
+:navtitle: Dialogs
+:description: Create custom dialogs in {productname} with editor.windowManager.open(): configuration, body components, footer buttons, APIs, examples, and URL dialogs.
 :keywords: dialog, dialogapi, api
 
-A dialog is a popup UI element that contains a header, body and footer, each containing specific types of sub-components. Dialogs also have an instance API and several configuration options, including configurable callback functions for certain dialog events.
 
-NOTE: {productname} also supports xref:urldialog.adoc[URL dialogs]. Configuring a URL dialog is different to configuring a standard {productname} dialog.
+A dialog is a pop-up with a header, a body, and a footer. {productname} plugins use dialogs for features such as source code, special characters, and inserting images. Open a custom dialog with `+editor.windowManager.open()+`, passing it a configuration object. To load an external web page in a dialog instead, use a xref:urldialog.adoc[URL dialog].
 
-== Use cases
+[[interactive-example]]
+== Interactive example
 
-=== Display basic information
+This example opens three built-in dialogs, from the code, charmap, and image plugins, and four custom dialogs: a standard dialog, two inline dialogs, and a URL dialog. Follow the instructions in the editor to try each one.
 
-The xref:code.adoc[`+code+`] plugin's dialog is an example of a simple dialog. It contains only one body panel component that displays the HTML code from the content.
+liveDemo::dialog-types[height="500"]
 
-image::sourcecode.png[Source Code]
+[[types-of-dialogs]]
+== Types of dialogs
 
-=== Display complex information
+[[standard-dialogs]]
+=== Standard dialogs
 
-More complex dialogs can use xref:dialog-components.adoc#tabpanel[tab panels] and various xref:dialog-components.adoc#layout-components[layouts] to categorise and organise information displayed to the user. For example, the xref:help.adoc[`+help+`] and xref:charmap.adoc[`+character map+`] plugins use dialogs with tabbed panels to categorise and separate information.
+A modal dialog in the center of the page, with a grey backdrop to hide the page content. The user completes or closes it before going back to the content. Use it for tasks that need the user's full attention, such as a form.
 
-image::specialchars.png[Special Characters]
+* Open with: xref:apis/tinymce.windowmanager.adoc#open[`+editor.windowManager.open(config)+`]
+* Can have a single xref:dialog-components.adoc#panel[panel] or multiple xref:dialog-components.adoc#tabpanel[tabbed panels].
+* Details: xref:dialog-configuration.adoc[Basic configuration], xref:dialog-components.adoc[Body components], and xref:dialog-footer-buttons.adoc[Footer buttons]
 
-=== Interactive dialogs
+[[inline-dialogs]]
+=== Inline dialogs
 
-{productname} dialogs can also contain xref:dialog-components.adoc#basic-components[interactive components] such as buttons, checkboxes and input fields.
+A dialog shown next to the toolbar or at the bottom of the editor, instead of in the center. It doesn't block the content. With the `+persistent+` option, it stays open when the user goes back to editing. Use it for tools that the user works with alongside the content.
 
-For example, the xref:image.adoc[`+image+`] plugin's dialog allows for users to link to or upload an image, input a description, title, class, caption, height and width, then insert it into the editor.
+* Open with: `+editor.windowManager.open(config, { inline: 'toolbar' })+` or `+editor.windowManager.open(config, { inline: 'bottom' })+`
+* Can have a single xref:dialog-components.adoc#panel[panel] or multiple xref:dialog-components.adoc#tabpanel[tabbed panels].
+* Details: xref:dialog-configuration.adoc#inline[Dialog position]
 
-image::interactive.png[Insert/Edit images]
+[[url-dialogs]]
+=== URL dialogs
 
-== Body components
+A modal dialog that loads a separate web page. Use it for complex UI that standard dialog components can't build, such as a file manager.
 
-The body of a dialog must be either a xref:dialog-components.adoc#panel[`+panel+`] (a single panel) or a xref:dialog-components.adoc#tabpanel[`+tabpanel+`] (a collection of panels). Each panel can contain xref:dialog-components.adoc#panel-components[panel components] such as inputs, buttons and text.
+* Open with: xref:apis/tinymce.windowmanager.adoc#openUrl[`+editor.windowManager.openUrl(config)+`]
+* Details: xref:urldialog.adoc[URL dialogs]
 
-NOTE: {productname} also supports xref:urldialog.adoc[URL dialogs]. Configuring a URL dialog is quite different to configuring a standard {productname} dialog.
+[[configuring-custom-dialogs]]
+== Configuring custom dialogs
 
-[[panel]]
-=== Panel
+[cols="1,1"]
+|===
 
-The basic dialog type is a *panel* dialog. A panel is a container for xref:dialog-components.adoc#panel-components[panel components]. A panel type dialog only has one panel.
+a|
+[.lead]
+xref:dialog-configuration.adoc[Basic configuration]
 
-[source,js]
-----
-{
-  type: 'panel',
-  items: [ ... ] // array of panel components
-}
-----
+Set a dialog's title, body, footer buttons, size, and initial data, and handle events such as submit and close.
 
-[[tabpanel]]
-=== TabPanel
+a|
+[.lead]
+xref:dialog-components.adoc[Body components]
 
-A *tabpanel* dialog contains multiple panels, and a tab navigation menu on the left-hand side of the dialog to allow for switching between panels. Each panel can contain different xref:dialog-components.adoc#panel-components[panel components], allowing for complex dialogs.
+Reference for panel and tab panel bodies, and the components they can contain, such as inputs, buttons, and text.
 
-See the xref:dialog-components.adoc#tabpanel[tab panel component reference] for tab panel configuration options.
+a|
+[.lead]
+xref:dialog-footer-buttons.adoc[Footer buttons]
 
-[source,js]
-----
-{
-  type: 'tabpanel',
-  tabs: [ // array of tab panel specifications
-    {
-      name: 'mytab',
-      title: 'My Tab',
-      items: [ ... ] // array of panel components
-    },
-    ...
-  ]
-}
-----
+Add primary, secondary, and menu buttons to the dialog footer.
 
-The `+name+` of the panel can be used with the xref:dialog-apis.adoc#dialog-api-methods[`+dialogApi.showTab('tabName')+`] method to programmatically switch tabs. It is also passed to xref:dialog-configuration.adoc#configuration-options[`+onTabChange+`] as part of the `+details+` object.
+a|
+[.lead]
+xref:dialog-apis.adoc[APIs]
 
-==== Example tab panel
+Use the dialog instance API to get and set data, enable or disable components, switch tabs, and close the dialog.
 
-The Help plugin's dialog is an example of a tab panel dialog.
+a|
+[.lead]
+xref:dialog-examples.adoc[Interactive examples]
 
-image::help.png[Help Button]
+Live examples that show how data flows through a dialog and how its buttons work.
+
+a|
+[.lead]
+xref:urldialog.adoc[URL dialogs]
+
+Load an external web page inside a dialog, for cases the standard dialog components can't cover.
+
+|===

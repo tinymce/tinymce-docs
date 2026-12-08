@@ -15,7 +15,7 @@ The dialog has two components:
 * An `+input+` named `+petname+`, labeled *Pet name*.
 * A `+checkbox+` named `+isdog+`, labeled *This pet is a dog*.
 
-The `+initialData+` option uses these names to set each component's starting value. When the dialog opens, the input contains _Biscuit_ and the checkbox isn't checked.
+The `+initialData+` option uses these names to set each component's starting value. When the dialog opens, the input contains _Biscuit_ and the checkbox is not checked.
 
 The dialog also has two footer buttons:
 
@@ -60,13 +60,13 @@ This standard dialog is a modal form. The user completes or cancels it before go
 liveDemo::dialog-example-note[height="400"]
 
 * The body has a xref:dialog-components.adoc#selectbox[`+selectbox+`] named `+type+` and a xref:dialog-components.adoc#textarea[`+textarea+`] named `+text+`. `+initialData+` sets the select to _Info_ and the text area to empty.
-* The `+submit+` button runs `+onSubmit+`. It calls `+getData()+`, encodes the text with `+editor.dom.encode()+` so that it's inserted as plain text, inserts the note, and calls `+close()+`.
-* The dialog is opened with `+editor.windowManager.open(config)+`, with no second argument, so it's a standard dialog.
+* The `+submit+` button runs `+onSubmit+`. It calls `+getData()+`, encodes the text with `+editor.dom.encode()+` so that it is inserted as plain text, inserts the note, and calls `+close()+`.
+* The dialog is opened with `+editor.windowManager.open(config)+`, with no second argument, so it is a standard dialog.
 
 [[inline-dialog-at-the-toolbar-feedback]]
 === Inline dialog at the toolbar: feedback
 
-This inline dialog opens next to the toolbar. It doesn't block the content.
+This inline dialog opens next to the toolbar. It does not block the content.
 
 liveDemo::dialog-example-feedback[height="450"]
 

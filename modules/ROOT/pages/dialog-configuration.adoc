@@ -54,7 +54,7 @@ tinymce.activeEditor.windowManager.open({
 |initialData |object |optional |An object containing initial values for the dialog's panel components. For inline dialogs, include a value for every named component that holds data, such as an `+input+` or `+textarea+`. Otherwise, the dialog throws an error when it opens.
 |onAction |`+(dialogApi, details) => void+` |optional |Function invoked when a user interacts with a `+button+` type panel component, clicks a *Custom* type footer button, or clicks an item in a *Menu* type footer button.
 |onSubmit |`+(dialogApi) => void+` |optional |Function invoked when a *Submit* type footer button is clicked.
-|onCancel |`+(dialogApi) => void+` |optional |Function invoked when the dialog is cancelled. The dialog header's close button and a *Cancel* type footer button invoke this function.
+|onCancel |`+(dialogApi) => void+` |optional |Function invoked when the dialog is canceled. The dialog header's close button and a *Cancel* type footer button invoke this function.
 |onChange |`+(dialogApi, details) => void+` |optional |Function invoked when the value of a panel component changes, such as an `+input+`, `+textarea+`, `+checkbox+` or `+selectbox+`.
 |onClose |`+() => void+` |optional |Function invoked when the dialog is closed. The dialog header's close button, a *Cancel* type footer button and the dialog instance API's `+close()+` method invoke this function.
 |onTabChange |`+(dialogApi, details) => void+` |optional |*This method only applies to xref:dialog-components.adoc#tabpanel[tab panel] dialogs.* Function invoked when the user changes tabs. `+details+` is an object that contains `+newTabName+` and `+oldTabName+`.

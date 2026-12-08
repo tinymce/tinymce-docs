@@ -19,7 +19,7 @@ liveDemo::dialog-types[height="500"]
 [[standard-dialogs]]
 === Standard dialogs
 
-A modal dialog in the center of the page, with a grey backdrop to hide the page content. The user completes or closes it before going back to the content. Use it for tasks that need the user's full attention, such as a form.
+A modal dialog in the center of the page, with a gray backdrop to hide the page content. The user completes or closes it before going back to the content. Use it for tasks that need the user's full attention, such as a form.
 
 * Open with: xref:apis/tinymce.windowmanager.adoc#open[`+editor.windowManager.open(config)+`]
 * Can have a single xref:dialog-components.adoc#panel[panel] or multiple xref:dialog-components.adoc#tabpanel[tabbed panels].
@@ -28,7 +28,7 @@ A modal dialog in the center of the page, with a grey backdrop to hide the page 
 [[inline-dialogs]]
 === Inline dialogs
 
-A dialog shown next to the toolbar or at the bottom of the editor, instead of in the center. It doesn't block the content. With the `+persistent+` option, it stays open when the user goes back to editing. Use it for tools that the user works with alongside the content.
+A dialog shown next to the toolbar or at the bottom of the editor, instead of in the center. It does not block the content. With the `+persistent+` option, it stays open when the user goes back to editing. Use it for tools that the user works with alongside the content.
 
 * Open with: `+editor.windowManager.open(config, { inline: 'toolbar' })+` or `+editor.windowManager.open(config, { inline: 'bottom' })+`
 * Can have a single xref:dialog-components.adoc#panel[panel] or multiple xref:dialog-components.adoc#tabpanel[tabbed panels].
@@ -37,7 +37,7 @@ A dialog shown next to the toolbar or at the bottom of the editor, instead of in
 [[url-dialogs]]
 === URL dialogs
 
-A modal dialog that loads a separate web page. Use it for complex UI that standard dialog components can't build, such as a file manager.
+A modal dialog that loads a separate web page. Use it for complex UI that standard dialog components cannot build, such as a file manager.
 
 * Open with: xref:apis/tinymce.windowmanager.adoc#openUrl[`+editor.windowManager.openUrl(config)+`]
 * Details: xref:urldialog.adoc[URL dialogs]
@@ -82,6 +82,6 @@ a|
 [.lead]
 xref:urldialog.adoc[URL dialogs]
 
-Load an external web page inside a dialog, for cases the standard dialog components can't cover.
+Load an external web page inside a dialog, for cases the standard dialog components cannot cover.
 
 |===

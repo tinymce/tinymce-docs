@@ -1,4 +1,3 @@
-
 = Custom dialog body components
 :navtitle: Body components
 :description: A reference list of all TinyMCE dialog components.
@@ -8,7 +7,7 @@
 
 The body of a dialog must be either a `+panel+` (a single panel) or a `+tabpanel+` (a collection of panels). Each panel can contain panel components, which are either xref:layout-components[layout components] or xref:basic-components[basic components] such as inputs, buttons and text.
 
-Dynamically changing a panel's components is done using the xref:dialog-apis.adoc#redial[redial API].
+To change a panel's components while the dialog is open, use the xref:dialog-apis.adoc#redial[redial API].
 
 [[panel]]
 === panel
@@ -173,7 +172,7 @@ These panel components are used either to display information or to allow for us
 [[alertbanner]]
 === alertbanner
 
-An *alertbanner* is a coloured banner designed to notify users of important information. There are four "levels" of alert banner which each display in a different color. The levels are:
+An *alertbanner* is a colored banner designed to notify users of important information. There are four "levels" of alert banner which each display in a different color. The levels are:
 
 * `+info+`
 * `+warn+`
@@ -278,7 +277,7 @@ A *colorinput* is a specialized composite component with a label, an input field
 [[colorpicker]]
 === colorpicker
 
-A *colorpicker* component is an intuitive color picker tool similar to that found in modern image editors. It allows for a color to be chosen using a RGB colour slider, or for a color to be entered as either an RGB or hex color value.
+A *colorpicker* component is an intuitive color picker tool similar to that found in modern image editors. It allows for a color to be chosen using a RGB color slider, or for a color to be entered as either an RGB or hex color value.
 
 [source,js]
 ----
@@ -303,9 +302,9 @@ A *dropzone* is a composite component that catches drag and drops items or lets 
 |label |string |optional |Text for the label displayed above the dropzone.
 |dropAreaLabel |string |optional |default: `+'Drop an image here'+` - Text label for the drop area where files can be dragged.
 |buttonLabel |string |optional |default: `+'Browse for an image'+` - Text label for the browse button.
-|allowedFileTypes |string |optional |default: `+'image/*'+` - MIME type pattern that specifies allowed file types (e.g., `+'image/*'+`, `+'application/pdf'+`).
-|allowedFileExtensions |array |optional |default: xref:file-image-upload.adoc#images_file_types[`+images_file_types+`] - Array of allowed file extensions (e.g., `+['.jpg', '.png', '.pdf']+`).
-|context |string |optional |Context condition for when the dropzone is active (e.g., `+'mode:design'+`). Only effective when `+enabled+` is `+true+`.
+|allowedFileTypes |string |optional |default: `+'image/*'+` - MIME type pattern that specifies allowed file types (for example, `+'image/*'+`, `+'application/pdf'+`).
+|allowedFileExtensions |array |optional |default: xref:file-image-upload.adoc#images_file_types[`+images_file_types+`] - Array of allowed file extensions (for example, `+['.jpg', '.png', '.pdf']+`).
+|context |string |optional |Context condition for when the dropzone is active (for example, `+'mode:design'+`). Only effective when `+enabled+` is `+true+`.
 |===
 
 [source,js]

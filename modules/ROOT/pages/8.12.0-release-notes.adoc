@@ -85,6 +85,15 @@ For information on the **<Premium plugin name 1>** plugin, see: xref:<plugincode
 
 The {productname} {release-version} release includes an accompanying release of the **Export to PDF** premium plugin.
 
+**Export to PDF** includes the following addition.
+
+==== New `+exportpdf_service_prefix+` option that allows hosting the service behind a path prefix
+// #TINYMCE-13635
+
+Previously, a self-hosted HTML-to-PDF converter service could not be hosted behind a path prefix, such as behind a reverse proxy or API gateway that routes requests by path. The **Export to PDF** plugin ignores any path in the xref:exportpdf.adoc#exportpdf-service-url[`+exportpdf_service_url+`] option and sends each request to the `+/v2/convert/html-pdf+` endpoint path on the service host.
+
+In {productname} {release-version}, the new xref:exportpdf.adoc#exportpdf-service-prefix[`+exportpdf_service_prefix+`] option adds a path prefix before the `+/v2/convert/html-pdf+` endpoint path. For example, with `+exportpdf_service_url+` set to `+https://example.com/+` and `+exportpdf_service_prefix+` set to `+/gateway/tinymce+`, the **Export to PDF** plugin sends requests to `+https://example.com/gateway/tinymce/v2/convert/html-pdf+`. Set the path in `+exportpdf_service_prefix+`, not in `+exportpdf_service_url+`.
+
 **Export to PDF** includes the following fix.
 
 ==== Export to PDF could freeze the page for several seconds on long documents when the editor or the page loaded many CSS rules
@@ -100,7 +109,31 @@ For information on the **Export to PDF** plugin, see: xref:exportpdf.adoc[Export
 
 The {productname} {release-version} release includes an accompanying release of the **Export to Word** premium plugin.
 
-**Export to Word** includes the following fix.
+**Export to Word** includes the following addition.
+
+==== New `+exportword_service_prefix+` option that allows hosting the service behind a path prefix
+// #TINYMCE-13635
+
+Previously, a self-hosted HTML-to-DOCX converter service could not be hosted behind a path prefix, such as behind a reverse proxy or API gateway that routes requests by path. The **Export to Word** plugin ignores any path in the xref:exportword.adoc#exportword-service-url[`+exportword_service_url+`] option and sends each request to the `+/v2/convert/html-docx+` endpoint path on the service host.
+
+In {productname} {release-version}, the new xref:exportword.adoc#exportword-service-prefix[`+exportword_service_prefix+`] option adds a path prefix before the `+/v2/convert/html-docx+` endpoint path. For example, with `+exportword_service_url+` set to `+https://example.com/+` and `+exportword_service_prefix+` set to `+/gateway/tinymce+`, the **Export to Word** plugin sends requests to `+https://example.com/gateway/tinymce/v2/convert/html-docx+`. Set the path in `+exportword_service_prefix+`, not in `+exportword_service_url+`.
+
+For information on the **Export to Word** plugin, see: xref:exportword.adoc[Export to Word].
+
+=== Import from Word
+
+The {productname} {release-version} release includes an accompanying release of the **Import from Word** premium plugin.
+
+**Import from Word** includes the following addition.
+
+==== New `+importword_service_prefix+` option that allows hosting the service behind a path prefix
+// #TINYMCE-13635
+
+Previously, a self-hosted DOCX-to-HTML converter service could not be hosted behind a path prefix, such as behind a reverse proxy or API gateway that routes requests by path. The **Import from Word** plugin ignores any path in the xref:importword.adoc#importword-service-url[`+importword_service_url+`] option and sends each request to the `+/v2/convert/docx-html+` endpoint path on the service host.
+
+In {productname} {release-version}, the new xref:importword.adoc#importword-service-prefix[`+importword_service_prefix+`] option adds a path prefix before the `+/v2/convert/docx-html+` endpoint path. For example, with `+importword_service_url+` set to `+https://example.com/+` and `+importword_service_prefix+` set to `+/gateway/tinymce+`, the **Import from Word** plugin sends requests to `+https://example.com/gateway/tinymce/v2/convert/docx-html+`. Set the path in `+importword_service_prefix+`, not in `+importword_service_url+`.
+
+For information on the **Import from Word** plugin, see: xref:importword.adoc[Import from Word].
 
 ==== Export to Word could freeze the page for several seconds on long documents when the editor or the page loaded many CSS rules
 // #TINYMCE-15306

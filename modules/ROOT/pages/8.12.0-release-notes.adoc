@@ -691,6 +691,13 @@ In {productname} {release-version}, the Lists plugin provides the xref:lists.ado
 
 // CCFR here.
 
+=== Content matched by the `+protect+` option could show `+-->+` in the editor after an undo or redo
+// #TINYMCE-13181
+
+Previously, undo and redo could apply the patterns set in the xref:content-filtering.adoc#protect[`+protect+`] option a second time to content that was already protected. The repeated matching broke the markup around the protected content, and a stray `+-->+` appeared in the editor content. Each further undo or redo added another `+-->+`, so undo was unreliable in an editor that used the option.
+
+In {productname} {release-version}, the editor holds protected content in a form that typical `+protect+` patterns, such as those for template tags or server-side code, do not match. Protected content stays intact through any number of undo and redo steps. The editor still loads protected content saved by earlier versions, such as drafts that the xref:autosave.adoc[Autosave] plugin saved.
+
 === `+DOMUtils.getStyle+` could not read CSS custom properties, and `+DOMUtils.setStyle+` and `+DOMUtils.setStyles+` changed custom property names that contain capital letters to lowercase
 // #TINYMCE-15305
 

@@ -403,7 +403,7 @@ tinymce.init({
       case 'tone-rules':
         // One prompt from the context
         return { type: 'context', id: 'house-style', promptId: 'V1StGXR8_Z5jdHi6B-myT' };
-      default:
+      case 'legal-terms':
         // One file from another context
         return { type: 'context', id: 'legal', fileId: 'Uakgb_J5m9g-0JDMbcJqL' };
     }

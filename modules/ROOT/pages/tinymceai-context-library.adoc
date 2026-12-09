@@ -184,7 +184,9 @@ tinymce.init({
     if (id === 'house-style') {
       return { type: 'context', id: 'house-style' };
     }
-    return { type: 'context', id: 'house-style', promptId: 'V1StGXR8_Z5jdHi6B-myT' };
+    if (id === 'tone-rules') {
+      return { type: 'context', id: 'house-style', promptId: 'V1StGXR8_Z5jdHi6B-myT' };
+    }
   },
   // Required for authentication. The token must grant ai:contexts:house-style.
   tinymceai_token_provider: () => {
@@ -344,7 +346,7 @@ Add the `+ai:contexts+` permissions to the permissions that the token endpoint s
 }
 ----
 
-The `+ai:contexts+` permissions are separate from the `+ai:conversations:context:*+` permissions, which control the files and web pages that users attach to a conversation. See xref:tinymceai-permissions.adoc#context-library-permissions[Context Library permissions].
+The `+ai:contexts+` permissions are separate from the `+ai:conversations:context:*+` permissions, which control the files and web pages that users attach to a conversation. See xref:tinymceai-permissions.adoc#context-permissions[Conversation attachment permissions].
 
 IMPORTANT: Existing token endpoints do not grant `+ai:contexts+` permissions. Until the token endpoint adds them, requests that reference a context fail, and automatically applied contexts are skipped.
 
@@ -355,7 +357,7 @@ A change to a prompt, a file, or the settings of a context applies to the next r
 
 To remove a context with the least disruption:
 
-. Remove the references to the context from the editor configuration: the Chat sources (including sources listed in `+defaults+`, which the plugin adds to every new conversation), the `+contexts+` properties of custom Quick Actions and integrator-defined reviews, and any `+TinyMCEAIQuickActionCustom+` command values.
+. Remove the references to the context from the editor configuration: the Chat sources (including sources listed in `+defaults+`, which the plugin adds to every new conversation, and standalone default sources, which the sources menu does not list), the `+contexts+` properties of custom Quick Actions and integrator-defined reviews, and any `+TinyMCEAIQuickActionCustom+` command values.
 . Remove the `+ai:contexts+` permission for the context from the token endpoint. Tokens issued earlier keep the permission until they expire.
 . https://tinymceai.api.tiny.cloud/v1/docs#tag/Context-Admin/operation/adminDeleteContext[Delete the context].
 

@@ -1,0 +1,461 @@
+= TinyMCE AI Context Library
+:navtitle: Context Library
+:pluginname: TinyMCE AI
+:plugincode: tinymceai
+:description: Store reusable prompts and reference files in the TinyMCE AI service and attach them to Chat, Quick Actions, and Review.
+:description_short: Context Library
+:keywords: AI, context library, contexts, autoApply, ai:contexts, prompts, files, tinymceai
+
+NOTE: The Context Library is part of the {pluginname} service. Referencing contexts from the editor configuration, in Chat sources and in the `+contexts+` property of custom Quick Actions and integrator-defined Reviews, requires {productname} 8.12 or later. <<apply-contexts-automatically,Automatically applied contexts>> and the <<context-library-api,Context Library API>> work with any version of the plugin.
+
+The Context Library stores named contexts in the {pluginname} service. A context can hold two kinds of items:
+
+* *Prompts*: instruction text, such as a tone-of-voice rule or an editorial standard.
+* *Files*: reference documents, such as a brand guidelines PDF or a product glossary.
+
+A request references a context by its ID. The service resolves the context each time a request uses it: it adds the prompts of the context to the instructions for that request and attaches the files for the model to read. A request stores only the reference, so a change to a prompt or a file applies to the next request without a change to the editor configuration.
+
+The `+tinymceai+` plugin references contexts. It does not create, list, or manage them. Contexts are created and managed from a back end through the https://tinymceai.api.tiny.cloud/v1/docs#tag/Context-Admin[Context Admin API].
+
+[[how-contexts-reach-requests]]
+== How contexts reach requests
+
+[cols="2,2,2,1",options="header"]
+|===
+|Mechanism |Configured in |Applies to |Visible to users
+
+|A context source in Chat
+|xref:tinymceai.adoc#tinymceai_chat_fetch_sources[`+tinymceai_chat_fetch_sources+`] and xref:tinymceai.adoc#tinymceai_chat_fetch_source[`+tinymceai_chat_fetch_source+`]
+|The conversation the user adds it to, or every new conversation when listed in `+defaults+`
+|Yes
+
+|The `+contexts+` property of a custom Quick Action
+|xref:tinymceai.adoc#tinymceai_quickactions_custom[`+tinymceai_quickactions_custom+`]
+|That custom Quick Action
+|No
+
+|The `+contexts+` property of an integrator-defined review
+|xref:tinymceai.adoc#integrator-defined-reviews[`+tinymceai_reviews+`]
+|That integrator-defined review
+|No
+
+|Automatic application (`+autoApply+`)
+|The settings of the context, through the Context Admin API
+|Every request of the listed features, including built-in Quick Actions and reviews
+|No
+|===
+
+[[requirements]]
+== Requirements
+
+* *{productname}*: 8.12 or later to reference contexts from the editor configuration. Automatically applied contexts do not depend on the {productname} version.
+* *Deployment*: the {cloudname}-hosted AI service, or the xref:tinymceai-on-premises.adoc[on-premises AI service], image version 1.1.0 or later. The service stores contexts for the environment that the token identifies in its `+aud+` claim: the {cloudname} API key, or the on-premises Environment ID. With the {cloudname}-hosted AI service, Tiny stores the contexts, prompts, and files. With the on-premises AI service, the deployment stores them in its SQL database and its xref:tinymceai-on-premises-database.adoc#file-storage[file storage].
+* *User tokens*: to enable users to use contexts, the token that xref:tinymceai.adoc#tinymceai_token_provider[`+tinymceai_token_provider+`] returns must grant `+ai:contexts:<contextId>+` for each context the editor references, or `+ai:contexts:*+` for every context. See <<permissions,Permissions>>.
+* *Administration*: creating and managing contexts requires a token that grants `+ai:admin+`, signed and used only on a back end. See <<set-up-contexts,Set up contexts>>.
+
+[[set-up-contexts]]
+== Set up contexts
+
+Contexts are set up from a back end with the https://tinymceai.api.tiny.cloud/v1/docs#tag/Context-Admin[Context Admin API]. Send the requests to the same base URL as xref:tinymceai.adoc#tinymceai_service_url[`+tinymceai_service_url+`]: `+https://tinymceai.api.tiny.cloud+` for the {cloudname} AI service, or the base URL of the on-premises AI service.
+
+. Sign an administration token on the back end, in the same way as user tokens, and include `+ai:admin+` in the permissions. For {cloudname}, sign the token with a JWT signing key of the API key and set `+aud+` to the API key (see xref:tinymceai-jwt-authentication-intro.adoc[JWT authentication]). For the on-premises AI service, sign the token with HS256 and the API Secret of an access key in the environment, and set `+aud+` to the Environment ID (see xref:tinymceai-on-premises-jwt.adoc[JWT authentication for the on-premises AI service]):
++
+[source,json]
+----
+{
+  "aud": "<api-key-or-environment-id>",
+  "sub": "context-administration",
+  "iat": 1511963669,
+  "exp": 1511967269,
+  "auth": {
+    "ai": {
+      "permissions": [ "ai:admin" ]
+    }
+  }
+}
+----
++
+[CAUTION]
+====
+`+ai:admin+` passes every permission check in the {pluginname} service, not only the Context Library checks. Sign administration tokens only on a back end and use them only for back-end requests. Never return an administration token from the token endpoint that `+tinymceai_token_provider+` calls, and never send one to a browser.
+====
+. https://tinymceai.api.tiny.cloud/v1/docs#tag/Context-Admin/operation/adminCreateContext[Create the context]. Set the context ID to a stable, readable name that application code can refer to, such as `+house-style+`. The service does not generate context IDs.
+. https://tinymceai.api.tiny.cloud/v1/docs#tag/Context-Admin/operation/adminCreateContextPrompt[Add prompts]. Add each instruction as its own prompt, so each rule can be updated, removed, or referenced on its own. The response holds the generated prompt ID.
+. https://tinymceai.api.tiny.cloud/v1/docs#tag/Context-Admin/operation/adminUploadContextFile[Add files]. Upload a file as `+multipart/form-data+`, or send a URL as JSON for the service to download. The response holds the generated file ID. On the on-premises AI service, a context can also take its files from a connected MCP server: see xref:tinymceai-on-premises-mcp.adoc#mcp-resources[MCP resources].
+. Use the context in one or more of these ways:
+* Reference it from the editor configuration. See <<use-contexts-in-chat,Use contexts in Chat>> and <<use-contexts-in-quick-actions-and-reviews,Use contexts in Quick Actions and Reviews>>.
+* Apply it automatically to every request of the chosen features. See <<apply-contexts-automatically,Apply contexts automatically>>.
+* Reference it in REST API requests. See <<context-references-in-api-requests,Context references in API requests>>.
+
+[[context-fields]]
+=== Context fields
+
+The request that creates a context takes the following fields:
+
+[cols="1,1,3",options="header"]
+|===
+|Field |Required |Description
+
+|`+id+`
+|Yes
+|The context ID, unique within the environment. 1 to 128 characters. A context ID that already exists returns the error code `+context-already-exists+`.
+
+|`+name+`
+|Yes
+|The display name. 1 to 256 characters.
+
+|`+description+`
+|No
+|A description of the context. Up to 1,024 characters.
+
+|`+attributes+`
+|No
+|An object of key-value metadata stored with the context.
+
+|`+autoApply+`
+|No
+|An object with a `+features+` array. The service adds the context to every request of the listed features. See <<apply-contexts-automatically,Apply contexts automatically>>.
+|===
+
+The plugin does not show the `+name+` or `+description+` of a context to users. In Chat, users see the `+label+` of the source that xref:tinymceai.adoc#tinymceai_chat_fetch_sources[`+tinymceai_chat_fetch_sources+`] returns, so set source labels that make sense to users.
+
+[[prompt-and-file-limits]]
+=== Prompt and file limits
+
+After creating the context, add prompts and files to it with the Context Admin API. Prompts and files have the following limits:
+
+* *Prompts*: the prompt text is required and holds 1 to 10,240 characters. The prompt name is optional and holds up to 256 characters. Each prompt receives a 21-character ID.
+* *Files*: each file can be up to 25 MB, in PDF, DOCX, PNG, JPEG, Markdown, HTML, or plain text format. For a file sent as a URL, the service reads the file type from the `+Content-Type+` header of the response, and the service must be able to reach the URL. To download a file that requires authentication, send the headers in `+extraHttpHeaders+`.
+
+For every field and response schema, see the https://tinymceai.api.tiny.cloud/v1/docs#tag/Context-Admin[Context Admin API] reference.
+
+[[use-contexts-in-features]]
+== Use contexts in {pluginname} features
+
+The plugin attaches contexts through context references. A reference can serve as a source in Chat, or an integrator can add it to the `+contexts+` property of a custom Quick Action or an integrator-defined Review.
+
+[[context-references]]
+=== Context references
+
+A context reference is an object with `+type: 'context'+`, the context `+id+`, and an optional `+promptId+` or `+fileId+`:
+
+[cols="2,3",options="header"]
+|===
+|Reference |Attaches
+
+|`+{ type: 'context', id: 'house-style' }+`
+|Every prompt and every file in the context.
+
+|`+{ type: 'context', id: 'house-style', promptId: 'V1StGXR8_Z5jdHi6B-myT' }+`
+|One prompt from the context.
+
+|`+{ type: 'context', id: 'house-style', fileId: 'Uakgb_J5m9g-0JDMbcJqL' }+`
+|One file from the context.
+|===
+
+`+promptId+` and `+fileId+` cannot be used together. The integrator sets the context ID when creating the context. The service generates prompt IDs and file IDs. Read them from the responses of the Context Admin API when attaching prompts and files, or list them with https://tinymceai.api.tiny.cloud/v1/docs#tag/Context-Admin/operation/adminListContextPrompts[List the prompts of a context] and https://tinymceai.api.tiny.cloud/v1/docs#tag/Context-Admin/operation/adminListContextFiles[List the files of a context].
+
+Each reference is authorized on its own: the user's token must grant the `+ai:contexts+` permission for every context that a request references. A reference to a context that does not exist, or that belongs to another environment, returns `+404 Not Found+` with the error code `+context-not-found+`.
+
+[[use-contexts-in-chat]]
+=== Use contexts in Chat
+
+A context can be offered as a source in the **Add context source** menu of the Chat sidebar, next to files and web resources. Add a source with `+type: 'context'+` to xref:tinymceai.adoc#tinymceai_chat_fetch_sources[`+tinymceai_chat_fetch_sources+`], and return a <<context-references,context reference>> for that source from xref:tinymceai.adoc#tinymceai_chat_fetch_source[`+tinymceai_chat_fetch_source+`]. To attach a context to every new conversation, list its source ID in `+defaults+`.
+
+[source,js]
+----
+tinymce.init({
+  selector: 'textarea',
+  plugins: 'tinymceai',
+  toolbar: 'tinymceai-chat tinymceai-quickactions tinymceai-review',
+  tinymceai_chat_fetch_sources: async () => ({
+    defaults: [ 'house-style' ],
+    menu: [
+      {
+        label: 'Company guidelines',
+        sources: [
+          { id: 'house-style', label: 'House style guide', type: 'context' },
+          { id: 'tone-rules', label: 'Tone rules', type: 'context' }
+        ]
+      }
+    ]
+  }),
+  tinymceai_chat_fetch_source: async (id) => {
+    if (id === 'house-style') {
+      return { type: 'context', id: 'house-style' };
+    }
+    return { type: 'context', id: 'house-style', promptId: 'V1StGXR8_Z5jdHi6B-myT' };
+  },
+  // Required for authentication. The token must grant ai:contexts:house-style.
+  tinymceai_token_provider: () => {
+    return fetch('/api/token').then(r => r.json());
+  }
+});
+----
+
+When a context source is selected, the user can remove it until the message is sent. After the message is sent, the context is locked to the conversation and cannot be removed, in the same way as an uploaded file. The context is included with every later message in that conversation.
+
+When a conversation is reopened from xref:tinymceai-chat.adoc#chat-history[Chat history], each context that was attached in the Chat sidebar appears with the label it had when it was attached. Contexts that the AI service added through <<apply-contexts-automatically,`+autoApply+`>> do not appear. If a context, or a prompt or file that a reference names, has been deleted since, its label still appears, but trying to send a new message in that conversation fails with the error "The attachment couldn't be found. It may have been deleted. Start a new chat to continue."
+
+A whole-context reference and a reference to one item of the same context, when configured separately, are separate sources, and each appears as its own item.
+
+[[use-contexts-in-quick-actions-and-reviews]]
+=== Use contexts in Quick Actions and Reviews
+
+Custom Quick Actions of type `+action+` and integrator-defined Reviews accept a `+contexts+` property: an array of <<context-references,context references>>. The plugin sends the references with the request, and the service adds the prompts and files of each context to the action or the review. The `+prompt+` property is still required.
+
+[source,js]
+----
+tinymce.init({
+  selector: 'textarea',
+  plugins: 'tinymceai',
+  toolbar: 'tinymceai-chat tinymceai-quickactions tinymceai-review',
+  tinymceai_quickactions_custom: [
+    {
+      title: 'Rewrite on-brand',
+      prompt: 'Rewrite the selected text so it follows the attached style guide.',
+      type: 'action',
+      model: 'agent-1',
+      contexts: [
+        { type: 'context', id: 'house-style' }
+      ]
+    }
+  ],
+  tinymceai_reviews: [
+    'ai-reviews-proofread',
+    {
+      type: 'simple',
+      id: 'brand-voice-review',
+      name: 'Brand voice',
+      description: 'Check the document against the house style guide.',
+      prompt: 'Review this document against the attached style guide.',
+      model: 'agent-1',
+      contexts: [
+        { type: 'context', id: 'house-style' },
+        { type: 'context', id: 'legal', fileId: 'Uakgb_J5m9g-0JDMbcJqL' }
+      ]
+    }
+  ],
+  // Required for authentication. The token must grant ai:contexts:house-style and ai:contexts:legal.
+  tinymceai_token_provider: () => {
+    return fetch('/api/token').then(r => r.json());
+  }
+});
+----
+
+The `+contexts+` property is available on:
+
+* Custom Quick Actions of type `+action+` in xref:tinymceai.adoc#tinymceai_quickactions_custom[`+tinymceai_quickactions_custom+`], and the `+TinyMCEAIQuickActionCustom+` command. See xref:tinymceai.adoc#commands[Commands].
+* Integrator-defined reviews of type `+simple+`, `+list+`, and `+input+` in xref:tinymceai.adoc#integrator-defined-reviews[`+tinymceai_reviews+`].
+
+Custom Quick Actions of type `+chat+`, built-in Quick Actions, and built-in reviews do not accept `+contexts+`. To add a context to a built-in Quick Action or review, <<apply-contexts-automatically,apply the context automatically>>, or define a custom Quick Action or an integrator-defined review with the same purpose.
+
+[[apply-contexts-automatically]]
+== Apply contexts automatically
+
+Set `+autoApply+` on a context through the API to add it to every request of the listed features, without a reference in the editor configuration. Set it when creating the context, or with https://tinymceai.api.tiny.cloud/v1/docs#tag/Context-Admin/operation/adminUpdateContext[Update a context]:
+
+[source,json]
+----
+{
+  "autoApply": {
+    "features": [ "conversations", "actions.*", "reviews.*" ]
+  }
+}
+----
+
+The `+features+` array is required inside `+autoApply+`. Each entry names a feature of the {pluginname} service:
+
+[cols="1,2",options="header"]
+|===
+|Feature |Plugin requests it applies to
+
+|`+conversations+`
+|Every Chat message, including Chat commands and custom Quick Actions of type `+chat+`.
+
+|`+actions.*+`
+|Every Quick Action that previews changes in the document, built-in or custom.
+
+|`+actions.<action-name>+`
+|One built-in Quick Action that previews changes, by its system `+actionName+`, for example `+actions.translate+`. The names are listed in the **System `+actionName+` or quick-action prompt id** column of the xref:tinymceai-actions.adoc#quick-actions-reference-table[Default Actions] table, in the rows with a checkmark in the **API** column.
+
+|`+actions.custom+`
+|Custom Quick Actions of type `+action+`.
+
+|`+reviews.*+`
+|Every review, built-in or integrator-defined.
+
+|`+reviews.<review-name>+`
+|One built-in review, by its API review name, for example `+reviews.clarity+`. The names are listed in the **API review** column of the xref:tinymceai-review.adoc#built-in-reviews[Built-in reviews] table.
+
+|`+reviews.custom+`
+|The **Custom review** in the Review sidebar and integrator-defined reviews.
+
+|`+*+`
+|Every feature.
+|===
+
+An automatically applied context reaches a request only when the token that makes the request grants `+ai:contexts+` for that context. A request from a token without that permission runs without the context and does not fail. To apply a context to one group of users only, grant its permission only in the tokens of that group.
+
+Automatically applied contexts do not appear in the Chat sidebar or in Chat history.
+
+IMPORTANT: Every automatically applied prompt and file uses part of the model context window on every request of the listed features. Keep automatically applied contexts short, and reference long reference documents only from the requests that need them.
+
+[[permissions]]
+== Permissions
+
+[cols="1,3",options="header"]
+|===
+|Permission |Grants
+
+|`+ai:contexts:*+`
+|Use of every context.
+
+|`+ai:contexts:<contextId>+`
+|Use of one context by its exact ID, for example `+ai:contexts:house-style+`.
+
+|`+ai:contexts:<pattern>+`
+|Use of every context with an ID that matches the pattern, for example `+ai:contexts:team-*+`.
+
+|`+ai:admin+`
+|Management of the Context Library through the Context Admin API, and use of every context. Grants every other {pluginname} permission as well. Use only on a back end.
+|===
+
+Add the `+ai:contexts+` permissions to the permissions that the token endpoint signs into each user token:
+
+[source,json]
+----
+{
+  "auth": {
+    "ai": {
+      "permissions": [
+        "ai:conversations:read",
+        "ai:conversations:write",
+        "ai:models:agent",
+        "ai:actions:system:*",
+        "ai:actions:custom",
+        "ai:reviews:system:*",
+        "ai:reviews:custom",
+        "ai:contexts:house-style",
+        "ai:contexts:legal"
+      ]
+    }
+  }
+}
+----
+
+The `+ai:contexts+` permissions are separate from the `+ai:conversations:context:*+` permissions, which control the files and web pages that users attach to a conversation. See xref:tinymceai-permissions.adoc#context-library-permissions[Context Library permissions].
+
+IMPORTANT: Existing token endpoints do not grant `+ai:contexts+` permissions. Until the token endpoint adds them, requests that reference a context fail, and automatically applied contexts are skipped.
+
+[[change-or-remove-a-context]]
+== Change or remove a context
+
+A change to a prompt, a file, or the settings of a context applies to the next request that uses the context. To change the content of a file, delete the file and upload the new version. The new file gets a new `+fileId+`, so update any references that name the old one.
+
+To remove a context with the least disruption:
+
+. Remove the references to the context from the editor configuration: the Chat sources (including sources listed in `+defaults+`, which the plugin adds to every new conversation), the `+contexts+` properties of custom Quick Actions and integrator-defined reviews, and any `+TinyMCEAIQuickActionCustom+` command values.
+. Remove the `+ai:contexts+` permission for the context from the token endpoint. Tokens issued earlier keep the permission until they expire.
+. https://tinymceai.api.tiny.cloud/v1/docs#tag/Context-Admin/operation/adminDeleteContext[Delete the context].
+
+A request that still references a deleted context fails with the error code `+context-not-found+`. Conversations that used the context stay in Chat history with the stored label, but cannot be continued: the next message fails, and the user must start a new chat.
+
+[[error-codes]]
+== Error codes
+
+[cols="1,3",options="header"]
+|===
+|Error code |Cause
+
+|`+context-not-found+`
+|The referenced context does not exist, or it belongs to another environment.
+
+|`+invalid-request-data+`
+|The `+promptId+` or `+fileId+` of a reference does not exist in the context, for example because the prompt or file was deleted. The AI service returns `+400 Bad Request+`, and the path of the validation issue ends in `+promptId+` or `+fileId+`.
+
+|`+missing-permissions+`
+|The token does not grant `+ai:contexts+` for a referenced context.
+|===
+
+When a Chat message, a Quick Action, or a Review fails with one of these errors, the plugin shows an error message to the user. For a missing context, prompt, or file, the message is "The attachment couldn't be found. It may have been deleted.", followed in Chat by "Start a new chat to continue." For other errors, the plugin shows a general error message. In every case, the plugin also logs the error and its details to the browser console. For the full list of error codes, see https://tinymceai.api.tiny.cloud/v1/docs#section/Overview/Error-codes[Error codes] in the API reference.
+
+[[context-library-api]]
+== Context Library API
+
+The Context Library has two APIs: the Context Admin API, which manages contexts from a back end, and the Context API, which reads the contexts that a user's token can use. Requests to Chat, Actions, and Reviews reference contexts in the format described in <<context-references-in-api-requests,Context references in API requests>>.
+
+[cols="1,2,1,2",options="header"]
+|===
+|API |Operations |Permission |Use
+
+|https://tinymceai.api.tiny.cloud/v1/docs#tag/Context-Admin[Context Admin]
+|Create, read, update, and delete contexts, prompts, and files
+|`+ai:admin+`
+|Back-end management of the Context Library.
+
+|https://tinymceai.api.tiny.cloud/v1/docs#tag/Context[Context]
+|https://tinymceai.api.tiny.cloud/v1/docs#tag/Context/operation/listContexts[List contexts], https://tinymceai.api.tiny.cloud/v1/docs#tag/Context/operation/getContext[Get a context]
+|`+ai:contexts:<contextId>+`
+|Reading the contexts that a token can use, for example to build the list of Chat sources. Returns names, descriptions, attributes, and item metadata, but not the text of prompts or the `+autoApply+` setting.
+|===
+
+List operations are paginated with cursors. See xref:tinymceai-api-overview.adoc[API Overview].
+
+[[context-references-in-api-requests]]
+=== Context references in API requests
+
+REST API requests reference contexts in the same <<context-references,format>> as the plugin:
+
+[cols="2,2",options="header"]
+|===
+|Operation |Field
+
+|https://tinymceai.api.tiny.cloud/v1/docs#tag/Conversation-Messages/operation/createMessage[Send a message]
+|An item in the `+content+` array.
+
+|https://tinymceai.api.tiny.cloud/v1/docs#tag/Actions/operation/callSystemAction[Call a system action], https://tinymceai.api.tiny.cloud/v1/docs#tag/Actions/operation/callCustomAction[Call a custom action]
+|An item in the `+contexts+` array.
+
+|https://tinymceai.api.tiny.cloud/v1/docs#tag/Reviews/operation/callCustomReview[Call a custom review]
+|An item in the `+contexts+` array.
+|===
+
+For system actions and system reviews, the built-in instructions stay in place and the service adds the prompts of the context to them. In custom action and custom review requests, `+prompt+` is optional when the request includes at least one context reference: either `+prompt+` or `+contexts+` must be provided.
+
+[[context-library-and-chat-context-sources]]
+== Context Library and other chat context sources
+
+[cols="1,2,2",options="header"]
+|===
+|Aspect |Files and web resources |Context Library contexts
+
+|Where the content is stored
+|Uploaded to, or downloaded into, one conversation.
+|Stored once for the environment, and resolved on every request that references the context.
+
+|Who maintains the content
+|The integration supplies it when a user selects the source.
+|An administrator, from a back end, through the Context Admin API.
+
+|What it holds
+|Reference material.
+|Prompts (instructions) and reference files.
+
+|Features it reaches
+|Chat.
+|Chat, custom Quick Actions, integrator-defined reviews, and, through automatic application, built-in Quick Actions and reviews.
+
+|Permissions
+|`+ai:conversations:context:*+`. See xref:tinymceai-permissions.adoc#context-permissions[Conversation attachment permissions].
+|`+ai:contexts:*+`. See xref:tinymceai-permissions.adoc#context-library-permissions[Context Library permissions].
+|===
+
+[[related-features]]
+== Related features
+
+* xref:tinymceai-chat.adoc[AI Chat]: Conversations, and the **Add context source** menu.
+* xref:tinymceai-actions.adoc[Quick Actions]: Built-in and custom Quick Actions.
+* xref:tinymceai-review.adoc[AI Review]: Built-in and integrator-defined reviews.
+* xref:tinymceai-permissions.adoc[Permissions]: The `+ai:contexts+` and `+ai:admin+` permissions.
+* https://tinymceai.api.tiny.cloud/v1/docs#tag/Context-Admin[Context Admin API] and https://tinymceai.api.tiny.cloud/v1/docs#tag/Context[Context API]: Request and response schemas.

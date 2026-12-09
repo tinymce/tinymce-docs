@@ -7,10 +7,12 @@ tinymce.init({
     edit: { title: 'Edit', items: 'undo redo | cut copy paste pastetext | selectall | searchreplace' },
     view: { title: 'View', items: 'code suggestededits revisionhistory | visualaid visualchars visualblocks | spellchecker | preview fullscreen | showcomments' },
     insert: { title: 'Insert', items: 'image link media addcomment pageembed codesample inserttable | math | charmap emoticons hr | pagebreak nonbreaking anchor tableofcontents | insertdatetime' },
-    format: { title: 'Format', items: 'bold italic underline strikethrough superscript subscript codeformat | styles blocks fontfamily fontsize align lineheight | forecolor backcolor | language | removeformat' },
+    format: { title: 'Format', items: 'bold italic underline strikethrough superscript subscript codeformat | styles blocks fontfamily fontsize align lineheight | numlist bullist | forecolor backcolor | language | removeformat' },
     tools: { title: 'Tools', items: 'spellchecker spellcheckerlanguage | a11ycheck code wordcount' },
     table: { title: 'Table', items: 'inserttable | cell row column | advtablesort | tableprops deletetable' },
     help: { title: 'Help', items: 'help' }
   }
 });
 ----
+
+The `+numlist+` and `+bullist+` items in the *Format* menu require the `+lists+` plugin and are available in {productname} 8.12 and later.

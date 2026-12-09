@@ -83,6 +83,19 @@ For information on the **<Premium plugin name 1>** plugin, see: xref:<plugincode
 
 === TinyMCE AI
 
+The {productname} {release-version} release includes an accompanying release of the **TinyMCE AI** premium plugin.
+
+**TinyMCE AI** includes the following fix.
+
+==== Executing a review command on a grouped editor other than the first editor of the group did not open the review app in decoupled mode
+// #TINYMCE-15149
+
+Previously, running a review command, such as `+TinyMCEAIReviewProofread+`, on an editor other than the first editor of a xref:tinymceai-multi-editor.adoc[multi-editor group] did not work correctly. In decoupled mode, AI Review did not open. With the Review sidebar, the shared sidebar opened but did not show the review correctly. The problem affected integrations that run review commands from outside the editor, such as from a custom button. Review commands run on the first editor of the group worked as expected.
+
+In {productname} {release-version}, review commands work on every editor in the group, as the commands that open Chat already did. A review command run on any editor in the group opens AI Review in decoupled mode, or the shared Review sidebar. The review covers every editor in the group. For the review command identifiers, see xref:editor-command-identifiers.adoc#tinymceai-plugin-commands[TinyMCE AI plugin commands].
+
+For information on the **TinyMCE AI** plugin, see: xref:tinymceai.adoc[TinyMCE AI].
+
 The {productname} {release-version} release includes an accompanying release of the **{productname} AI** premium plugin.
 
 **TinyMCE AI** includes the following change and deprecation.

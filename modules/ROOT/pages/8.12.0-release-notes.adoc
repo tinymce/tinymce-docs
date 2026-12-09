@@ -81,6 +81,21 @@ The {productname} {release-version} release includes an accompanying release of 
 
 For information on the **<Premium plugin name 1>** plugin, see: xref:<plugincode>.adoc[<Premium plugin name 1>].
 
+=== Enhanced Code Editor
+
+The {productname} {release-version} release includes an accompanying release of the **Enhanced Code Editor** premium plugin.
+
+**Enhanced Code Editor** includes the following fix.
+
+==== Closing the inline code view with the `+ToggleView+` command left toolbar buttons disabled
+// #TINYMCE-15291
+
+Previously, when the xref:advcode.adoc#advcode_inline[`+advcode_inline+`] option was set to `+true+`, the **Enhanced Code Editor** plugin disabled the toolbar buttons while the inline code view was open. The plugin enabled the toolbar buttons again when the **Cancel** or **Save code** button closed the code view. The plugin did not enable the toolbar buttons again when the xref:custom-view.adoc#toggling-the-custom-view[`+ToggleView+`] command closed the code view, so the toolbar buttons stayed disabled.
+
+In {productname} {release-version}, the **Enhanced Code Editor** plugin enables the toolbar buttons again whenever the inline code view closes, including when the `+ToggleView+` command closes the code view.
+
+For information on the **Enhanced Code Editor** plugin, see: xref:advcode.adoc[Enhanced Code Editor].
+
 === Export to PDF
 
 The {productname} {release-version} release includes an accompanying release of the **Export to PDF** premium plugin.

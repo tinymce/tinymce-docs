@@ -7,13 +7,13 @@ These options apply to the plugin overall or to multiple AI features (Chat, Quic
 
 [TIP]
 ====
-For context toolbar use cases (a toolbar that appears when text is selected), use the xref:quickbars.adoc[Quick Toolbars] plugin and configure `+quickbars_selection_toolbar+` with the desired control identifiers.
+For context toolbar use cases (a toolbar that appears when text is selected), use the xref:quickbars.adoc[Quick Toolbars] plugin and configure xref:quickbars.adoc#quickbars_selection_toolbar[`+quickbars_selection_toolbar+`] with the desired control identifiers.
 ====
 
 [[content_id]]
 === `+content_id+`
 
-A unique identifier for the document or content being edited. When set, the chat history shown for the user is scoped to this ID, allowing conversations to be preserved and associated with the specific document across sessions. When not set, all conversations for the user are shown regardless of document.
+A unique identifier for the document or content being edited. When set, the xref:tinymceai-chat.adoc#chat-history[Chat history] shown for the user is scoped to this ID, allowing conversations to be preserved and associated with the specific document across sessions. When not set, all conversations for the user are shown regardless of document.
 
 *Type:* `+String+`
 
@@ -251,7 +251,7 @@ tinymce.init({
 [[tinymceai_allow_model_selection]]
 === `+tinymceai_allow_model_selection+`
 
-Whether users can select a different AI model from the chat interface.
+Whether users can select a different AI model in the Chat sidebar and in the xref:tinymceai-review.adoc#custom-review-choose-review[Custom review] category of the Review sidebar.
 
 *Type:* `+Boolean+`
 
@@ -298,7 +298,7 @@ Each source group is an object with the following properties:
 ** `+label+`: The label shown in the menu.
 ** `+type+`: `+'web-resource'+`, `+'file'+`, or `+'context'+`.
 
-A source with `+type: 'context'+` refers to a context stored in the xref:tinymceai-context-library.adoc[Context Library]. For these sources, `+tinymceai_chat_fetch_source+` must return a context reference, and for other source types it must not. Context sources require {productname} 8.12 or later. See xref:tinymceai-context-library.adoc#use-contexts-in-chat[Use contexts in Chat].
+A source with `+type: 'context'+` refers to a context stored in the xref:tinymceai-context-library.adoc[Context Library]. For these sources, `+tinymceai_chat_fetch_source+` must return a context reference, and for other source types it must not. Context sources require {productname} 8.12 or later, and the token must grant `+ai:contexts:<contextId>+` for each context. See xref:tinymceai-context-library.adoc#use-contexts-in-chat[Use contexts in Chat] and xref:tinymceai-permissions.adoc#context-library-permissions[Context Library permissions].
 
 Both shapes are supported. Returning an array populates the sources menu without nominating any default sources.
 
@@ -405,7 +405,7 @@ tinymce.init({
       case 'tone-rules':
         // One prompt from the context
         return { type: 'context', id: 'house-style', promptId: 'V1StGXR8_Z5jdHi6B-myT' };
-      default:
+      case 'legal-terms':
         // One file from another context
         return { type: 'context', id: 'legal', fileId: 'Uakgb_J5m9g-0JDMbcJqL' };
     }
@@ -910,7 +910,7 @@ Array of custom actions rendered in the **Other** submenu within the AI Quick Ac
 * `+prompt+`: The prompt sent to the AI
 * `+type+`: `+'action'+` or `+'chat'+`
 * `+model+`: Required for `+action+` type only
-* `+contexts+` (optional, `+action+` type only): An array of references to contexts in the xref:tinymceai-context-library.adoc[Context Library]. Each reference is an object with `+type: 'context'+`, the context `+id+`, and optionally a `+promptId+` or a `+fileId+` to attach one item instead of the whole context. The plugin sends the references with the action request, and the AI service adds the prompts and files of each context to the action. The `+prompt+` property is still required. Requires {productname} 8.12 or later. See xref:tinymceai-context-library.adoc#use-contexts-in-quick-actions-and-reviews[Use contexts in Quick Actions and Reviews].
+* `+contexts+` (optional, `+action+` type only): An array of references to contexts in the xref:tinymceai-context-library.adoc[Context Library]. Each reference is an object with `+type: 'context'+`, the context `+id+`, and optionally a `+promptId+` or a `+fileId+` to attach one item instead of the whole context. The plugin sends the references with the action request, and the AI service adds the prompts and files of each context to the action. The `+prompt+` property is still required. The token must grant `+ai:actions:custom+` and `+ai:contexts:<contextId>+` for each context. Requires {productname} 8.12 or later. See xref:tinymceai-context-library.adoc#use-contexts-in-quick-actions-and-reviews[Use contexts in Quick Actions and Reviews].
 * `+id+` (optional): Stable identifier for the custom action. When set, the same string can be listed in xref:tinymceai.adoc#tinymceai_quickactions_menu[`+tinymceai_quickactions_menu+`] so the action appears as its own top-level menu item instead of only inside the **Other** submenu. The identifier can also be used in the xref:menus-configuration-options.adoc#menu[`+menu+`] option or any other menu configuration that accepts menu item identifiers.
 
 *Type:* `+Array+` of `+Object+`
@@ -1125,7 +1125,7 @@ Each integrator-defined review object has a `+type+` of `+'simple'+`, `+'list'+`
 * `+description+`: A short description shown beneath the name.
 * `+prompt+`: The prompt sent to the model when the review runs.
 * `+model+` (optional): The model used for the review. The value must be a model ID that the configured AI service exposes (see xref:tinymceai-models.adoc[AI Models]). When omitted, the editor default model set by xref:tinymceai.adoc#tinymceai_default_model[`+tinymceai_default_model+`] is used.
-* `+contexts+` (optional): An array of references to contexts in the xref:tinymceai-context-library.adoc[Context Library]. Each reference is an object with `+type: 'context'+`, the context `+id+`, and optionally a `+promptId+` or a `+fileId+` to attach one item instead of the whole context. The plugin sends the references with the review request, and the AI service adds the prompts and files of each context to the review. The `+prompt+` property is still required. Requires {productname} 8.12 or later. See xref:tinymceai-context-library.adoc#use-contexts-in-quick-actions-and-reviews[Use contexts in Quick Actions and Reviews].
+* `+contexts+` (optional): An array of references to contexts in the xref:tinymceai-context-library.adoc[Context Library]. Each reference is an object with `+type: 'context'+`, the context `+id+`, and optionally a `+promptId+` or a `+fileId+` to attach one item instead of the whole context. The plugin sends the references with the review request, and the AI service adds the prompts and files of each context to the review. The `+prompt+` property is still required. The token must grant `+ai:reviews:custom+` and `+ai:contexts:<contextId>+` for each context. Requires {productname} 8.12 or later. See xref:tinymceai-context-library.adoc#use-contexts-in-quick-actions-and-reviews[Use contexts in Quick Actions and Reviews].
 
 A `+list+` review adds an `+options+` array, and an `+input+` review adds an optional `+inputPlaceholder+`:
 

@@ -17,7 +17,7 @@ The {productname} Premium Features free trial allows for testing SaaS services. 
 
 == Getting started
 
-Every request to the {pluginname} APIs must include a JWT signed with a keypair from the Customer Portal. Signing must run on the application server so private keys are never exposed to the browser. The editor supplies each token by calling xref:tinymceai.adoc#tinymceai_token_provider[+tinymceai_token_provider+], which is typically implemented as a `fetch` to a backend URL that returns a signed JWT for the signed-in user.
+Every request to the {pluginname} APIs must include a JWT signed with a keypair from the Customer Portal. Signing must run on the application server so private keys are never exposed to the browser. The editor supplies each token by calling xref:tinymceai.adoc#tinymceai_token_provider[`+tinymceai_token_provider+`], which is typically implemented as a `fetch` to a backend URL that returns a signed JWT for the signed-in user.
 
 To start using the service:
 
@@ -51,7 +51,7 @@ For trial setup without a custom token endpoint, see xref:tinymceai-jwt-authenti
 [[create-token-endpoint]]
 == Create token endpoint
 
-The next step for production is to create a security token endpoint in the application backend. That endpoint securely authorizes end users to use {pluginname} features based on their permissions and access rights. The editor calls this endpoint through xref:tinymceai.adoc#tinymceai_token_provider[+tinymceai_token_provider+] in xref:tinymceai.adoc[Plugin Reference]. API integrations use the same JWT when calling `https://tinymceai.api.tiny.cloud`; see xref:tinymceai-jwt-authentication-intro.adoc[JWT Authentication] for request details.
+The next step for production is to create a security token endpoint in the application backend. That endpoint securely authorizes end users to use {pluginname} features based on their permissions and access rights. The editor calls this endpoint through xref:tinymceai.adoc#tinymceai_token_provider[`+tinymceai_token_provider+`] in xref:tinymceai.adoc[Plugin Reference]. API integrations use the same JWT when calling `https://tinymceai.api.tiny.cloud`; see xref:tinymceai-jwt-authentication-intro.adoc[JWT Authentication] for request details.
 
 [[writing-your-own-token-endpoint]]
 === Writing your own token endpoint

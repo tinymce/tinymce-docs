@@ -434,7 +434,7 @@ IMPORTANT: *Wrong region quota:* each Azure region has independent quotas. Burst
 
 Amazon's hosted-model marketplace (Anthropic, Meta, Mistral, Cohere, Amazon Titan).
 
-In image versions earlier than 1.2.0, inline the credentials in the `PROVIDERS` JSON: the AWS SDK default credential chain is not used. Image version 1.2.0 and later can also use an assumed role or the credentials of the host. See <<bedrock-newer-credentials>>.
+In image versions earlier than 1.2.0, inline the credentials in the `PROVIDERS` JSON: the AWS SDK default credential chain is not used. Image version 1.2.0 and later can also use an assumed role or the credentials of the host. See <<bedrock-newer-credentials,Assumed role and host credentials>>.
 
 .Configuration details
 [%collapsible]
@@ -601,7 +601,7 @@ IMPORTANT: *`AccessDeniedException`* almost always means missing model access in
 
 Google's enterprise model surface. Project-scoped, IAM-driven, GCP-billed.
 
-In image versions earlier than 1.2.0, inline a service account key or an account-bound API key in the `PROVIDERS` JSON: Application Default Credentials are not used. Image version 1.2.0 and later can also use impersonation or the credentials of the host. See <<vertex-newer-credentials>>.
+In image versions earlier than 1.2.0, inline a service account key or an account-bound API key in the `PROVIDERS` JSON: Application Default Credentials are not used. Image version 1.2.0 and later can also use impersonation or the credentials of the host. See <<vertex-newer-credentials,Impersonation and host credentials>>.
 
 .Configuration details
 [%collapsible]

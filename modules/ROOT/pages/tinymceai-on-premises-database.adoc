@@ -11,6 +11,8 @@ This page covers the *data layer*: the SQL database, Redis, and file storage. Th
 * *Redis*: caching and coordination (shared caches and in-progress SSE responses). Enables the AI service to remain stateless.
 * *File storage*: stores uploaded files and documents.
 
+In image version 1.1.0 and later, the SQL database and file storage also hold the contexts, prompts, and files of the xref:tinymceai-context-library.adoc[Context Library].
+
 Configure the data layer first, then proceed to xref:tinymceai-on-premises-providers.adoc[LLM providers] and xref:tinymceai-on-premises-jwt.adoc[JWT authentication]. For container runtimes, reverse proxies, Transport Layer Security (TLS), Kubernetes, and ECS deployment, see the xref:tinymceai-on-premises-production.adoc[Production deployment guide].
 
 == Supported versions
@@ -22,7 +24,7 @@ Configure the data layer first, then proceed to xref:tinymceai-on-premises-provi
 |MySQL
 |8.0
 |8.0.x (latest patch)
-|Pin to `mysql:8.0`. See <<mysql-version-pinning>>.
+|Pin to `mysql:8.0`. See <<mysql-version-pinning,MySQL version pinning>>.
 
 |PostgreSQL
 |12
@@ -749,7 +751,7 @@ docker logs ai-service 2>&1 | grep -i 'fatal\|error\|listening'
 
 A successful start logs `Server is listening on port 8000.` The start-up log does not report the database driver, the schema, or the migration count, so list the tables to confirm the migrations ran (see below). On a new database, the migrations create 32 tables.
 
-If `schema "cs-on-premises" does not exist` appears, return to <<postgresql-schema-prerequisite>>. If `unknown variable 'default-authentication-plugin'` appears, return to <<mysql-version-pinning>>.
+If `schema "cs-on-premises" does not exist` appears, return to <<postgresql-schema-prerequisite>>. If `unknown variable 'default-authentication-plugin'` appears, return to <<mysql-version-pinning,MySQL version pinning>>.
 
 To list the tables created by migration:
 

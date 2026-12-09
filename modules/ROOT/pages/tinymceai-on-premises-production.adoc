@@ -696,7 +696,7 @@ For troubleshooting specific error patterns, see xref:tinymceai-on-premises-trou
 
 === Database
 
-The database contains environments, access keys, conversations, messages, and file metadata. Back up the database using standard production practices:
+The database contains environments, access keys, conversations, messages, and file metadata. In image version 1.1.0 and later, the database and the xref:tinymceai-on-premises-database.adoc#file-storage[file storage] also hold the contexts, prompts, and files of the xref:tinymceai-context-library.adoc[Context Library]. Back up the database using standard production practices:
 
 * *MySQL:* `mysqldump` or managed snapshots (RDS automated backups).
 * *PostgreSQL:* `pg_dump` or managed snapshots.

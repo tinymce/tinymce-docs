@@ -640,6 +640,13 @@ In {productname} {release-version}, the Lists plugin provides the xref:lists.ado
 
 // CCFR here.
 
+=== In Firefox, `+editor.queryCommandValue('ToggleSidebar')+` returned an empty string in place of the open sidebar name while a view was open or the editor content had no selection
+// #TINYMCE-15043
+
+Previously, in Firefox, `+editor.queryCommandValue('ToggleSidebar')+` returned an empty string while a xref:custom-view.adoc[custom view] was open, or while the editor content had no selection. Integrations that checked which xref:customsidebar.adoc[sidebar] was open got the wrong answer in Firefox, as an open sidebar appeared to be closed.
+
+In {productname} {release-version}, `+editor.queryCommandValue('ToggleSidebar')+` returns the name of the open sidebar in Firefox in both cases, the same as in other browsers. For more information on the `+ToggleSidebar+` query value, see xref:editor-command-identifiers.adoc#available-query-command-values[Available query command values].
+
 === In Firefox, pressing the Up or Down arrow keys skipped the content of an open accordion or the summary of a closed one
 // #TINYMCE-15129
 

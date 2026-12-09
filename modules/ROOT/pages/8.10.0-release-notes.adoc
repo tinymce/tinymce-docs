@@ -13,10 +13,19 @@ include::partial$misc/admon-releasenotes-for-stable.adoc[]
 
 {productname} {release-version} was released for {enterpriseversion} and {cloudname} on Wednesday, October 14^th^, 2026. These release notes provide an overview of the changes for {productname} {release-version}, including:
 
+* xref:premium-plugins-nuget[Premium plugins now available via NuGet]
 * xref:accompanying-premium-plugin-changes[Accompanying Premium plugin changes]
 * xref:accompanying-enhanced-skins-and-icon-packs-changes[Accompanying Enhanced Skins & Icon Packs changes]
 * xref:additions[Additions]
 * xref:bug-fixes[Bug fixes]
+
+
+[[premium-plugins-nuget]]
+== Premium plugins now available via NuGet
+
+{productname} {release-version} introduces the `+TinyMCE.Premium+` NuGet package, which gives commercial customers the premium plugins, skins, icons, and language packs directly from the NuGet registry. The package is available for download at link:https://www.nuget.org/packages/TinyMCE.Premium[https://www.nuget.org/packages/TinyMCE.Premium].
+
+To get started with premium plugins in a .NET project, see: xref:dotnet-projects.adoc#install-premium-plugins[Installing {productname} for .NET].
 
 
 [[accompanying-premium-plugin-changes]]

@@ -1,0 +1,29 @@
+[[importword-service-prefix]]
+== `importword_service_prefix`
+
+include::partial$misc/admon-requires-8.12v.adoc[]
+
+The `+importword_service_prefix+` option adds a path prefix to the requests that the {pluginname} plugin sends to the DOCX-to-HTML converter service. Use this option when a self-hosted converter service is behind a reverse proxy or API gateway that routes requests by path.
+
+The {pluginname} plugin builds each request URL from the protocol, host, and port of the xref:#importword-service-url[`+importword_service_url+`] option, followed by the prefix and the `+/v2/convert/docx-html+` endpoint path. The {pluginname} plugin ignores any path, query string, or fragment in `+importword_service_url+`, so set the path prefix with this option instead.
+
+The {pluginname} plugin removes leading and trailing slashes from the value and adds a single leading slash. For example, `+'gateway/tinymce'+`, `+'/gateway/tinymce/'+`, and `+'//gateway/tinymce//'+` all produce the prefix `+/gateway/tinymce+`. An empty string, or a value that contains only slashes, adds no prefix.
+
+{productname} ignores a value that is not a string and logs a warning to the browser console.
+
+*Type:* `+String+`
+
+*Default value:* `+''+`
+
+=== Example: using `importword_service_prefix`
+
+[source,js]
+----
+tinymce.init({
+  selector: 'textarea', // change this value according to your HTML
+  plugins: 'importword',
+  toolbar: 'importword',
+  importword_service_url: 'https://example.com/',
+  importword_service_prefix: '/gateway/tinymce' // the plugin sends requests to https://example.com/gateway/tinymce/v2/convert/docx-html
+});
+----

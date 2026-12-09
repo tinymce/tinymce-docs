@@ -363,7 +363,7 @@ In {productname} {release-version}, an item in `+defaults+` can also be an objec
 * A xref:tinymceai.adoc#sources-menu-default-sources[sources menu default source] sets `+hidden+` or `+removable+` for a source listed in the sources menu.
 * A xref:tinymceai.adoc#standalone-default-sources[standalone default source] adds a source, with its own `+label+` and `+type+`, that the sources menu does not list.
 
-With `+hidden: true+`, the plugin still sends the source to the AI service, but shows no tag in the Chat sidebar or in xref:tinymceai-chat.adoc#chat-history[Chat history]. With `+removable: false+`, users cannot remove the source from the conversation. Both properties work for files, web resources, and xref:tinymceai-context-library.adoc[Context Library] contexts.
+With `+hidden: true+`, the plugin still sends the source to the AI service, but shows no tag in the Chat sidebar or in xref:tinymceai-chat.adoc#chat-history[Chat history]. With `+removable: false+`, users cannot remove the source from the conversation.
 
 [IMPORTANT]
 ====

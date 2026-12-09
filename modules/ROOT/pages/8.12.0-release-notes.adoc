@@ -96,11 +96,23 @@ In {productname} {release-version}, an edit made inside another user's pending s
 
 For information on the **Suggested Edits** plugin, see: xref:suggestededits.adoc[Suggested Edits].
 
+
 === TinyMCE AI
 
 The {productname} {release-version} release includes an accompanying release of the **TinyMCE AI** premium plugin.
 
-**TinyMCE AI** includes the following improvement, fixes and additions.
+**TinyMCE AI** includes the following improvement, change, fixes and additions.
+
+==== AI Review cards now show Apply and Skip in the header, next to a label for the type of change
+// #TINYMCE-15185 #TINYMCE-15188
+
+Previously, each suggestion card in the Review sidebar showed the **Apply** and **Skip** buttons at the bottom of the card. When a user applied or skipped a suggestion, the card added an **Applied** or **Skipped** header above the suggested text and pushed the text down. The header did not name the type of change in the card.
+
+In {productname} {release-version}, the **Apply** and **Skip** buttons sit in the card header, next to a label that names the change, such as "Added text" or "Replaced image with text". The buttons appear when a user hovers over, focuses, or selects a card. After a decision, a grayed checkmark or cross replaces the buttons, as in xref:suggestededits.adoc[Suggested Edits]. The card no longer adds a header, so the suggested text stays in place.
+
+Keyboard users can reach the header buttons. The **Tab** key moves focus from a card to its header buttons, the **Enter** key activates the focused button, and the **Escape** key returns focus to the card. Screen readers announce the type of change as the card name and, after a decision, whether the suggestion was applied or skipped.
+
+For information on the **TinyMCE AI** plugin, see: xref:tinymceai-review.adoc#review-sidebar-and-built-in-reviews[Review sidebar and built-in reviews].
 
 ==== AI Chat and AI Review in decoupled mode were laid out left-to-right when the editor used a right-to-left language
 // #TINYMCE-15162

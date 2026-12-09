@@ -87,6 +87,15 @@ The {productname} {release-version} release includes an accompanying release of 
 
 **TinyMCE AI** includes the following fix.
 
+==== Default chat sources that failed to load were not always retried when starting a new chat
+// #TINYMCE-15333
+
+Previously, when a default source listed in the `+defaults+` of xref:tinymceai.adoc#tinymceai_chat_fetch_sources[`+tinymceai_chat_fetch_sources+`] failed to load, the Chat sidebar did not always load the default sources again when a user selected **New chat**. The new conversation could start without its default sources, and without a message explaining why.
+
+In {productname} {release-version}, the Chat sidebar always loads the default sources again when a new chat starts. The Chat sidebar retries any default source that failed earlier. If a default source still fails, the Chat sidebar shows the error message.
+
+For information on the **TinyMCE AI** plugin, see: xref:tinymceai.adoc[TinyMCE AI].
+
 ==== Executing a review command on a grouped editor other than the first editor of the group did not open the review app in decoupled mode
 // #TINYMCE-15149
 

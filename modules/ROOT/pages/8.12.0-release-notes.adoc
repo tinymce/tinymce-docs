@@ -560,6 +560,13 @@ For information on using Enhanced Skins & Icon Packs, see: xref:enhanced-skins-a
 
 // CCFR here.
 
+=== Switching between typing and deleting now creates a new undo level, and the `+TypingUndo+` event now fires once for each typing or deleting run
+// #TINYMCE-11969
+
+Previously, {productname} treated typing and deleting with Backspace or Delete as one undo step. When a user typed some text, deleted it, and typed again, a single Undo removed all of it, and Undo was then unavailable. Users who deleted text by mistake could not recover it with Undo, because the text typed before the deletion was undone with it.
+
+In {productname} {release-version}, switching between typing and deleting starts a new undo step, so Undo steps back through typing and deleting separately. Holding Backspace or Delete, or pressing either key several times in a row, is still one step. Deleting a selection is its own step, and Undo restores the selection. Deleting with Ctrl, Cmd, or Alt held, such as deleting a word, is also its own step and does not merge with earlier typing. The xref:events.adoc#editor-core-events[`+TypingUndo+`] event now fires once for each run of typing or deleting, so it fires more often than before.
+
 === Screen readers now announce how many suggestions a dialog URL field has, or that there are none
 // #TINYMCE-10975
 

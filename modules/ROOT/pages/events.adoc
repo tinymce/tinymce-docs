@@ -205,7 +205,7 @@ The following events are provided by the {productname} editor.
 |PostRender |N/A |Fired after the theme has rendered.
 |NewBlock |`+{ newBlock: Element }+` |Fired when a new block is created in the editor, such as when the user presses the enter key.
 |ClearUndos |N/A |Fired when the undo levels have been cleared.
-|TypingUndo |N/A |Fired when a new undo level is created by typing content into the editor.
+|TypingUndo |N/A |Fired when a new undo level is created by typing or deleting content in the editor. The event fires once for each run of typing or deleting.
 |Change |`+{ level: UndoLevel }+` |Fired when the editor content changes have been committed, such as when moving focus away from the editor.
 |Redo |`+{ level: UndoLevel }+` |Fired when a change is been re-applied.
 |Undo |`+{ level: UndoLevel }+` |Fired when a change has been undone.

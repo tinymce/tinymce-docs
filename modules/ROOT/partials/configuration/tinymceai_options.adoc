@@ -425,7 +425,7 @@ List a sources menu default source in `+defaults+` as one of the following:
 * The source identifier (`+String+`) that matches the `+id+` of a source listed in `+menu+`.
 * An object with the following properties:
 ** `+id+` (`+String+`): The identifier that matches the `+id+` of a source listed in `+menu+`.
-** `+hidden+` (optional `+Boolean+`, default `+false+`): When `+true+`, the plugin hides the source tag but still sends the source to the AI service as context. xref:tinymceai-chat.adoc#chat-history[Chat history] does not show the source either.
+** `+hidden+` (optional `+Boolean+`, default `+false+`): When `+true+`, the plugin hides the source tag but still sends the source to the AI service as context. xref:tinymceai-chat.adoc#chat-history[Chat history] does not show the source either. If a hidden source fails to load, the plugin logs the failure to the browser console.
 ** `+removable+` (optional `+Boolean+`, default `+true+`): When `+false+`, the source tag has no **Remove tag** (**x**) button, so users cannot remove the source from the conversation.
 ** `+label+` and `+type+` (optional): The plugin ignores these properties and uses the `+label+` and `+type+` of the menu source.
 

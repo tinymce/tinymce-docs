@@ -42,7 +42,7 @@ While in the Review Mode, the editor remains read-only and allows browsing sugge
 
 image::tinymceai/tinymce-ai-review-improve-readability-suggestion-cards-and-underlines.png[{pluginname} Review sidebar with suggestions,width=80%]
 
-Review suggestions can be individually skipped or applied by clicking the corresponding buttons. After the user makes a choice, the suggestion card shows an **Applied** or **Skipped** status, the change becomes grayed out in the interface, and the card offers a **Revert** button. **Revert** returns the suggestion to its pending state. The "Complete" button in the top of the sidebar enables actions such as:
+Each suggestion card has **Skip** and **Apply** buttons in its header, next to a label that names the change, such as "Added text" or "Replaced image with text". The buttons appear when the user hovers over, focuses, or selects the card. After the user makes a choice, a grayed checkmark or cross replaces the buttons. The change also becomes grayed out in the interface. Hovering over or focusing the checkmark or cross shows a **Revert** button. **Revert** returns the suggestion to its pending state. The "Complete" button in the top of the sidebar enables actions such as:
 
 - Skipping or applying the remaining suggestions in bulk
 - Completing the review with the currently applied suggestions (and skipping the rest)

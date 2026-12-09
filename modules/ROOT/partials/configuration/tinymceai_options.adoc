@@ -124,6 +124,8 @@ For the complete setup with a self-hosted AI service, see xref:tinymceai-on-prem
 [[tinymceai_sidebar_type]]
 === `+tinymceai_sidebar_type+`
 
+IMPORTANT: This option has been marked as *deprecated* as of {productname} 8.12. It will be removed in a future release. Use the xref:customsidebar.adoc#sidebar_type[`+sidebar_type+`] option instead. In {productname} 8.12 and later, this option sets the type of every sidebar in the editor when `+sidebar_type+` is not set. For information, see: xref:8.12.0-release-notes.adoc#tinymceai_sidebar_type-now-affects-the-editor-wide-sidebar_type-option-when-sidebar_type-is-unset-and-is-ignored-when-sidebar_type-is-set[{productname} 8.12.0 release notes].
+
 Controls how the AI sidebar is displayed. With `+static+`, the sidebar renders inside the editor. With `+floating+`, it renders in a separate container outside the editor and can be dragged on the page.
 
 *Type:* `+String+`
@@ -157,9 +159,9 @@ Changing this property dynamically (after the editor has been initialized) is no
 
 include::partial$misc/admon-requires-8.11v.adoc[]
 
-Turns on xref:tinymceai.adoc#decoupled-mode[decoupled mode]. The value is a CSS selector that must match exactly one element on the page. AI Chat and AI Review render inside that element instead of in an editor sidebar.
+Turns on xref:tinymceai-decoupled-mode.adoc[decoupled mode]. The value is a CSS selector that must match exactly one element on the page. AI Chat and AI Review render inside that element instead of in an editor sidebar.
 
-When this option is set, the plugin registers no AI sidebars and ignores the xref:tinymceai.adoc#tinymceai_sidebar_type[`+tinymceai_sidebar_type+`] option. When the selector matches no element, matches more than one element, or is not a valid CSS selector, {productname} logs a warning to the browser console and the plugin does not render AI Chat or AI Review.
+When this option is set, the plugin registers no AI sidebars, so the xref:tinymceai.adoc#tinymceai_sidebar_type[`+tinymceai_sidebar_type+`] option does not affect AI Chat or AI Review. When the selector matches no element, matches more than one element, or is not a valid CSS selector, {productname} logs a warning to the browser console and the plugin does not render AI Chat or AI Review.
 
 The element must be on the page when the editor initializes. When the editor is removed, the plugin removes AI Chat and AI Review from the element, and the element stays on the page.
 
@@ -425,7 +427,7 @@ List a sources menu default source in `+defaults+` as one of the following:
 * The source identifier (`+String+`) that matches the `+id+` of a source listed in `+menu+`.
 * An object with the following properties:
 ** `+id+` (`+String+`): The identifier that matches the `+id+` of a source listed in `+menu+`.
-** `+hidden+` (optional `+Boolean+`, default `+false+`): When `+true+`, the plugin hides the source tag but still sends the source to the AI service as context. xref:tinymceai-chat.adoc#chat-history[Chat history] does not show the source either.
+** `+hidden+` (optional `+Boolean+`, default `+false+`): When `+true+`, the plugin hides the source tag but still sends the source to the AI service as context. xref:tinymceai-chat.adoc#chat-history[Chat history] does not show the source either. If a hidden source fails to load, the plugin logs the failure to the browser console.
 ** `+removable+` (optional `+Boolean+`, default `+true+`): When `+false+`, the source tag has no **Remove tag** (**x**) button, so users cannot remove the source from the conversation.
 ** `+label+` and `+type+` (optional): The plugin ignores these properties and uses the `+label+` and `+type+` of the menu source.
 
@@ -489,7 +491,7 @@ List a standalone default source in `+defaults+` as an object with the following
 * `+id+` (`+String+`): The source identifier, passed to xref:tinymceai.adoc#tinymceai_chat_fetch_source[`+tinymceai_chat_fetch_source+`] to fetch the source content.
 * `+label+` (`+String+`): The label shown on the source tag.
 * `+type+` (`+'web-resource'+`, `+'file'+`, or `+'context'+`): The source type.
-* `+hidden+` (optional `+Boolean+`, default `+false+`): When `+true+`, the plugin hides the source tag but still sends the source to the AI service as context. xref:tinymceai-chat.adoc#chat-history[Chat history] does not show the source either.
+* `+hidden+` (optional `+Boolean+`, default `+false+`): When `+true+`, the plugin hides the source tag but still sends the source to the AI service as context. xref:tinymceai-chat.adoc#chat-history[Chat history] does not show the source either. If a hidden source fails to load, the plugin logs the failure to the browser console.
 * `+removable+` (optional `+Boolean+`, default `+true+`): When `+false+`, the source tag has no **Remove tag** (**x**) button, so users cannot remove the source from the conversation.
 
 NOTE: Users cannot add a standalone default source again after removing it, because it is not listed in the sources menu. Set `+removable: false+` or `+hidden: true+` on standalone default sources that must stay in the context.
@@ -654,7 +656,7 @@ Each item in the array is one of the following:
 * A `+String+`, or an object with a `+text+` property (`+{ text: 'string' }+`), shown as descriptive text.
 * An action object, shown as a clickable button, with the following properties:
 ** `+title+` (`+String+`): The label shown on the button.
-** `+command+` (`+String+`): The editor command run when the button is selected. The command runs without moving focus into the editor, so the editor scroll position is preserved. This can be a Quick Action or Chat command, the core `+ToggleSidebar+` command (or `+TinyMCEAIToggleApp+` in xref:tinymceai.adoc#decoupled-mode[decoupled mode]), or any other registered editor command, such as `+Bold+`. For the AI command names, see xref:editor-command-identifiers.adoc#tinymceai[TinyMCE AI].
+** `+command+` (`+String+`): The editor command run when the button is selected. The command runs without moving focus into the editor, so the editor scroll position is preserved. This can be a Quick Action or Chat command, the core `+ToggleSidebar+` command (or `+TinyMCEAIToggleApp+` in xref:tinymceai-decoupled-mode.adoc[decoupled mode]), or any other registered editor command, such as `+Bold+`. For the AI command names, see xref:editor-command-identifiers.adoc#tinymceai[TinyMCE AI].
 ** `+value+` (optional): The argument passed to the command. The accepted value matches the command, for example a language label for `+TinyMCEAIQuickActionTranslate+`, a `+{ prompt, displayedPrompt }+` object for `+TinyMCEAIChatPrompt+`, or an identifier such as `+'tinymceai-review'+` for `+ToggleSidebar+` or `+TinyMCEAIToggleApp+`.
 ** `+icon+` (optional `+String+`): The name of the icon shown on the button, using any editor icon identifier. When omitted, an icon is selected automatically based on the command. For a `+ToggleSidebar+` action, the automatic icon matches the sidebar. For a `+TinyMCEAIToggleApp+` action, set `+icon+`, for example to `+'ai-review'+`, because the automatic icon does not match the app.
 
@@ -1236,7 +1238,7 @@ include::partial$misc/admon-requires-8.10v.adoc[]
 [[tinymceai_group]]
 === `+tinymceai_group+`
 
-Adds the editor to a named group. Editors on the same page with the same `+tinymceai_group+` value share one Chat sidebar and one Review sidebar. In a group, Chat, Review, and Quick Actions work across the content of every editor. The editor created first in the group hosts the shared sidebars, or the shared AI Chat and AI Review in xref:tinymceai.adoc#decoupled-mode[decoupled mode].
+Adds the editor to a named group. Editors on the same page with the same `+tinymceai_group+` value share one Chat sidebar and one Review sidebar. In a group, Chat, Review, and Quick Actions work across the content of every editor. The editor created first in the group hosts the shared sidebars, or the shared AI Chat and AI Review in xref:tinymceai-decoupled-mode.adoc[decoupled mode].
 
 The plugin uses the group name only to match editors, and never shows the name to users or sends it to the AI service. A page can contain several independent groups, each with a different name. Editors in one group never receive content from another group.
 

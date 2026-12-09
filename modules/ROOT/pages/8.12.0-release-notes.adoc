@@ -338,7 +338,7 @@ For information on the **Suggested Edits** plugin, see: xref:suggestededits.adoc
 
 The {productname} {release-version} release includes an accompanying release of the **TinyMCE AI** premium plugin.
 
-**TinyMCE AI** includes the following addition, improvements, and fixes.
+**TinyMCE AI** includes the following addition, improvements, changes, deprecation, and fixes.
 
 ==== New Context Library support in Chat, custom Quick Actions, and integrator-defined Reviews
 // #TINYMCE-15060, #TINYMCE-15073, #TINYMCE-15074, #TINYMCE-15075, #TINYMCE-15076
@@ -365,7 +365,7 @@ For information on the Context Library, see xref:tinymceai-context-library.adoc[
 
 Previously, every default source that xref:tinymceai.adoc#tinymceai_chat_fetch_sources[`+tinymceai_chat_fetch_sources+`] listed in `+defaults+` appeared as a tag in the Chat sidebar, and users could remove it from the conversation.
 
-In {productname} {release-version}, an item in `+defaults+` can also be an object that sets either `+hidden+` and `+removable+` for the source. The object can refer to a xref:tinymceai.adoc#sources-menu-default-sources[sources menu default source] or define a xref:tinymceai.adoc#standalone-default-sources[standalone default source].
+In {productname} {release-version}, an item in `+defaults+` can also be an object that sets `+hidden+`, `+removable+`, or both for the source. The object can refer to a xref:tinymceai.adoc#sources-menu-default-sources[sources menu default source] or define a xref:tinymceai.adoc#standalone-default-sources[standalone default source].
 
 With `+hidden: true+`, the plugin still sends the source to the AI service, but shows no tag in the Chat sidebar or in xref:tinymceai-chat.adoc#chat-history[Chat history]. With `+removable: false+`, users cannot remove the source from the conversation.
 

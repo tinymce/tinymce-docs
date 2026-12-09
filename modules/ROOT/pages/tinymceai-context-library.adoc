@@ -197,6 +197,11 @@ When a context source is selected, the user can remove it until the message is s
 
 When a conversation is reopened from xref:tinymceai-chat.adoc#chat-history[Chat history], each context that was attached in the Chat sidebar appears with the label it had when it was attached. Default sources with `+hidden: true+`, and contexts that the AI service added through <<apply-contexts-automatically,`+autoApply+`>>, do not appear. If a context, or a prompt or file that a reference names, has been deleted since, its label still appears, but trying to send a new message in that conversation fails with the error "The attachment couldn't be found. It may have been deleted. Start a new chat to continue."
 
+[IMPORTANT]
+====
+Remove a context from `+defaults+` before deleting it. The plugin adds every default source to each new conversation, so after the context is deleted, messages in new conversations continue to fail. Users cannot remove a default source that is hidden or has `+removable: false+`. For a hidden source, the error also refers to an attachment that users cannot see. See <<change-or-remove-a-context,Change or remove a context>>.
+====
+
 A whole-context reference and a reference to one item of the same context, when configured separately, are separate sources, and each appears as its own item.
 
 [[use-contexts-in-quick-actions-and-reviews]]

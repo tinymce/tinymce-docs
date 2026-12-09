@@ -26,7 +26,7 @@ New to {pluginname}? Start with the xref:tinymceai-api-quick-start.adoc[Quick St
 * xref:tinymceai-actions.adoc[**Quick Actions**]: Fast, stateless operations for specific tasks.
 * xref:tinymceai-document-processing.adoc[**Document Processing**]: One prompt applied to one or more HTML documents, with the full edited documents or only the changed elements returned.
 * xref:tinymceai-usage.adoc[**Usage**]: The credits consumed by the environment and by each requested user over a period, for back-end reporting.
-* [[contexts]]**Contexts** (the context library): Reusable sets of prompts and files stored in the AI service. Contexts are available through the REST API only. They are created and managed with the Context Admin operations, which require the `+ai:admin+` permission, and are referenced by ID in API requests to the conversation messages, actions, reviews, and Document Processing endpoints. The {pluginname} plugin does not reference contexts by ID. A context created with `+autoApply+` applies to qualifying plugin requests as well. See https://tinymceai.api.tiny.cloud/v1/docs#tag/Context-Admin/operation/adminCreateContext[Create a context] in the API reference.
+* [[contexts]]xref:tinymceai-context-library.adoc[**Context Library**]: Reusable prompts and reference files stored in the AI service. Contexts are managed with the https://tinymceai.api.tiny.cloud/v1/docs#tag/Context-Admin[Context Admin API], which requires the `+ai:admin+` permission, and are referenced by ID from conversations, actions, reviews, and Document Processing requests.
 
 [[architecture]]
 == Architecture
@@ -46,7 +46,7 @@ The version of each endpoint is part of its path, for example `+/v1/conversation
 [[pagination]]
 == Pagination
 
-Most list endpoints use cursor pagination. These include the conversation list, and the documents, files, and web resources of a conversation. The API reference documents the pagination parameters on each list operation, for example https://tinymceai.api.tiny.cloud/v1/docs#tag/Conversations/operation/getConversations[Fetch multiple conversations].
+Most list endpoints use cursor pagination. These include the conversation list, the documents, files, and web resources of a conversation, and the contexts of the xref:tinymceai-context-library.adoc[Context Library] with their prompts and files. The API reference documents the pagination parameters on each list operation, for example https://tinymceai.api.tiny.cloud/v1/docs#tag/Conversations/operation/getConversations[Fetch multiple conversations].
 
 [[error-responses]]
 == Error responses

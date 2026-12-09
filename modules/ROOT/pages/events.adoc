@@ -291,15 +291,7 @@ include::partial$events/a11ychecker-events.adoc[]
 [[autosave-events]]
 === Autosave events
 
-The following events are provided by the xref:autosave.adoc[Autosave plugin].
-
-[cols="1,1,2",options="header"]
-|===
-|Name |Data |Description
-|RestoreDraft |N/A |Fired when a draft has been restored.
-|StoreDraft |N/A |Fired when a draft is saved.
-|RemoveDraft |N/A |Fired when a draft has been removed from memory.
-|===
+include::partial$events/autosave-events.adoc[]
 
 [[character-map-events]]
 === Character Map events

@@ -13,22 +13,12 @@ include::partial$misc/admon-releasenotes-for-stable.adoc[]
 
 {productname} {release-version} was released for {enterpriseversion} and {cloudname} on Wednesday, December 16^th^, 2026. These release notes provide an overview of the changes for {productname} {release-version}, including:
 
-// Remove sections and section boilerplates as necessary.
-// Pluralise as necessary or remove the placeholder plural marker.
 * xref:premium-plugins-composer[Premium plugins now available via Composer]
-* xref:new-premium-plugin<s>[New Premium plugin<s>]
-* xref:new-open-source-plugin<s>[New Open Source plugin<s>]
 * xref:accompanying-premium-plugin-changes[Accompanying Premium plugin changes]
-* xref:accompanying-premium-plugin-end-of-life-announcement[Accompanying Premium plugin end-of-life announcement]
-* xref:accompanying-open-source-plugin-end-of-life-announcement[Accompanying open source plugin end-of-life-announcement]
 * xref:accompanying-enhanced-skins-and-icon-packs-changes[Accompanying Enhanced Skins & Icon Packs changes]
 * xref:improvements[Improvements]
 * xref:additions[Additions]
-* xref:changes[Changes]
 * xref:bug-fixes[Bug fixes]
-* xref:security-fixes[Security fixes]
-* xref:deprecated[Deprecated]
-* xref:known-issues[Known issues]
 
 
 [[premium-plugins-composer]]
@@ -40,46 +30,11 @@ include::partial$misc/admon-releasenotes-for-stable.adoc[]
 To get started with premium plugins in a PHP project, see: xref:php-projects.adoc#install-premium-plugins[Installing {productname} with Composer].
 
 
-[[new-premium-plugin<s>]]
-== New Premium plugin<s>
-
-The following new Premium plugin was released alongside {productname} {release-version}.
-
-=== <Premium plugin name>
-
-The new Premium plugin, **<Premium plugin name>** // description here.
-
-For information on the **<Premium plugin name>** plugin, see xref:<plugincode>.adoc[<Premium plugin name>].
-
-
-[[new-open-source-plugin]]
-== New Open Source plugin
-
-The following new Open Source plugin was released alongside {productname} {release-version}.
-
-=== <Open source plugin name>
-
-The new open source plugin, **<Open source plugin name>** // description here.
-
-For information on the **<Open source plugin name>** plugin, see xref:<plugincode>.adoc[<Open source plugin name>].
-
-
 [[accompanying-premium-plugin-changes]]
 == Accompanying Premium plugin changes
 
 The following premium plugin updates were released alongside {productname} {release-version}.
 
-=== <Premium plugin name 1> <Premium plugin name 1 version>
-
-The {productname} {release-version} release includes an accompanying release of the **<Premium plugin name 1>** premium plugin.
-
-**<Premium plugin name 1>** <Premium plugin name 1 version> includes the following <fixes, changes, improvements>.
-
-==== <Premium plugin name 1 change 1>
-
-// CCFR here.
-
-For information on the **<Premium plugin name 1>** plugin, see: xref:<plugincode>.adoc[<Premium plugin name 1>].
 
 === Comments
 
@@ -370,7 +325,7 @@ In {productname} {release-version}, the **Suggested Edits** plugin disables the 
 
 For information on the **Suggested Edits** plugin, see: xref:suggestededits.adoc#sidebar[Sidebar].
 
-==== Alt+F10 and Alt+0 didn't reach the toolbar or Help while the Suggested Edits review was open
+==== Alt+F10 and Alt+0 did not reach the toolbar or Help while the Suggested Edits review was open
 // #TINYMCE-15021
 
 Previously, pressing **Alt+F10** or **Alt+0** while reviewing suggested edits did nothing. Users could reach the toolbar only with a mouse and could not open the **Help** dialog from the keyboard. Keyboard-only users had to leave the review to use the toolbar or open **Help**.
@@ -378,8 +333,6 @@ Previously, pressing **Alt+F10** or **Alt+0** while reviewing suggested edits di
 In {productname} {release-version}, **Alt+F10** moves focus to the toolbar and **Alt+0** opens the **Help** dialog. Both shortcuts work from the sidebar and from the document in the Review edits view. Pressing **Escape** on the toolbar returns focus to the element that last had focus in the review. Keyboard-only users no longer need to leave the review to use the toolbar or **Help**.
 
 For information on the **Suggested Edits** plugin, see: xref:suggestededits.adoc#keyboard-navigation[Keyboard navigation].
-
-For information on the **Suggested Edits** plugin, see: xref:suggestededits.adoc[Suggested Edits].
 
 === TinyMCE AI
 
@@ -525,25 +478,6 @@ In {productname} {release-version}, pressing *Esc* while a tooltip is open close
 
 For information on the **TinyMCE AI** plugin, see: xref:tinymceai.adoc[TinyMCE AI].
 
-[[accompanying-premium-plugin-end-of-life-announcement]]
-== Accompanying Premium plugin end-of-life announcement
-
-The following Premium plugin has been announced as reaching its end-of-life:
-
-=== <Premium plugin name eol>
-
-{productname}’s xref:<plugincode>.adoc[<Premium plugin name eol>] plugin will be deactivated on <month> <DD>, <YYYY>, and is no longer available for purchase.
-
-
-[[accompanying-open-source-plugin-end-of-life-announcement]]
-== Accompanying open source plugin end-of-life announcement
-
-The following open source plugin has been announced as reaching its end-of-life:
-
-=== <Open source plugin name eol>
-
-{productname}’s xref:<plugincode>.adoc[<Open source plugin name eol>] plugin will be deactivated on <month> <DD>, <YYYY>, and is no longer available for purchase.
-
 
 [[accompanying-enhanced-skins-and-icon-packs-changes]]
 == Accompanying Enhanced Skins & Icon Packs changes
@@ -562,12 +496,7 @@ For information on using Enhanced Skins & Icon Packs, see: xref:enhanced-skins-a
 [[improvements]]
 == Improvements
 
-{productname} {release-version} also includes the following improvement<s>:
-
-=== <TINY-vwxyz 1 changelog entry>
-// #TINY-vwxyz1
-
-// CCFR here.
+{productname} {release-version} also includes the following improvements:
 
 === Switching between typing and deleting now creates a new undo level, and the `+TypingUndo+` event now fires once for each typing or deleting run
 // #TINYMCE-11969
@@ -587,12 +516,7 @@ In {productname} {release-version}, when a user types in a dialog URL field or o
 [[additions]]
 == Additions
 
-{productname} {release-version} also includes the following addition<s>:
-
-=== <TINY-vwxyz 1 changelog entry>
-// #TINY-vwxyz1
-
-// CCFR here.
+{productname} {release-version} also includes the following additions:
 
 === Added a new `+floating+` sidebar mode, which shows the sidebar as a draggable panel floating above the editor, configurable with the new `+sidebar_type+` option
 // #TINYMCE-14781 #TINYMCE-14785
@@ -645,37 +569,10 @@ Previously, the Lists plugin provided `+numlist+` and `+bullist+` toolbar button
 In {productname} {release-version}, the Lists plugin provides the xref:lists.adoc#menu-items[`+numlist+` and `+bullist+`] menu items, labeled *Numbered list* and *Bullet list*, and the default *Format* menu includes them. Each menu item formats the selection as a list, or removes the list when the selection is already in a list of that type. With the List Styles plugin, each menu item opens a grid of the list styles set by the xref:advlist.adoc#advlist_number_styles[`+advlist_number_styles+`] or xref:advlist.adoc#advlist_bullet_styles[`+advlist_bullet_styles+`] option. Selecting the style of the current list removes the list. When the option sets only one style, the menu item applies that style directly, without a grid.
 
 
-[[changes]]
-== Changes
-
-{productname} {release-version} also includes the following change<s>:
-
-=== <TINY-vwxyz 1 changelog entry>
-// #TINY-vwxyz1
-
-// CCFR here.
-
-
-[[removed]]
-== Removed
-
-{productname} {release-version} also includes the following removal<s>:
-
-=== <TINY-vwxyz 1 changelog entry>
-// #TINY-vwxyz1
-
-// CCFR here.
-
-
 [[bug-fixes]]
 == Bug fixes
 
-{productname} {release-version} also includes the following bug fix<es>:
-
-=== <TINY-vwxyz 1 changelog entry>
-// #TINY-vwxyz1
-
-// CCFR here.
+{productname} {release-version} also includes the following bug fixes:
 
 === Content matched by the `+protect+` option could show `+-->+` in the editor after an undo or redo
 // #TINYMCE-13181
@@ -788,37 +685,3 @@ In {productname} {release-version}, screen readers announce the suggestions as a
 Previously, screen readers announced URL fields in dialogs as combo boxes even when the xref:content-behavior-options.adoc#typeahead_urls[`+typeahead_urls+`] option was set to `+false+`, which turns off URL suggestions. Screen reader users expected a list of suggestions that the field did not have.
 
 In {productname} {release-version}, when `+typeahead_urls+` is `+false+`, screen readers announce dialog URL fields as plain text fields. The fix applies to the Link, Image, Media, and Page Embed dialogs, and to custom dialogs that use the xref:dialog-components.adoc#urlinput[`+urlinput+`] component.
-
-
-[[security-fixes]]
-== Security fixes
-
-{productname} {release-version} includes <a fix | fixes for the following security issue<s>:
-
-=== <TINY-vwxyz 1 changelog entry>
-// #TINY-vwxyz1
-
-// CCFR here.
-
-
-[[deprecated]]
-== Deprecated
-
-{productname} {release-version} includes the following deprecation<s>:
-
-=== The `<plugin>` configuration property, `<name>`, has been deprecated
-
-// placeholder here.
-
-
-[[known-issues]]
-== Known issues
-
-This section describes issues that users of {productname} {release-version} may encounter and possible workarounds for these issues.
-
-There <is one | are <number> known issue<s> in {productname} {release-version}.
-
-=== <TINY-vwxyz 1 changelog entry>
-// #TINY-vwxyz1
-
-// CCFR here.

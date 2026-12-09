@@ -15,6 +15,7 @@ include::partial$misc/admon-releasenotes-for-stable.adoc[]
 
 // Remove sections and section boilerplates as necessary.
 // Pluralise as necessary or remove the placeholder plural marker.
+* xref:premium-plugins-composer[Premium plugins now available via Composer]
 * xref:new-premium-plugin<s>[New Premium plugin<s>]
 * xref:new-open-source-plugin<s>[New Open Source plugin<s>]
 * xref:accompanying-premium-plugin-changes[Accompanying Premium plugin changes]
@@ -28,6 +29,15 @@ include::partial$misc/admon-releasenotes-for-stable.adoc[]
 * xref:security-fixes[Security fixes]
 * xref:deprecated[Deprecated]
 * xref:known-issues[Known issues]
+
+
+[[premium-plugins-composer]]
+== Premium plugins now available via Composer
+// #TINYMCE-15028
+
+{productname} {release-version} introduces the `+tinymce/tinymce-premium+` Composer package, which gives commercial customers the premium plugins, skins, icons, and language packs directly from Packagist. The package is available for download at link:https://packagist.org/packages/tinymce/tinymce-premium[https://packagist.org/packages/tinymce/tinymce-premium].
+
+To get started with premium plugins in a PHP project, see: xref:php-projects.adoc#install-premium-plugins[Installing {productname} with Composer].
 
 
 [[new-premium-plugin<s>]]
@@ -70,6 +80,419 @@ The {productname} {release-version} release includes an accompanying release of 
 // CCFR here.
 
 For information on the **<Premium plugin name 1>** plugin, see: xref:<plugincode>.adoc[<Premium plugin name 1>].
+
+=== TinyMCE AI
+
+The {productname} {release-version} release includes an accompanying release of the **{productname} AI** premium plugin.
+
+**TinyMCE AI** includes the following change and deprecation.
+
+==== `+tinymceai_sidebar_type+` now affects the editor-wide `+sidebar_type+` option when `+sidebar_type+` is unset, and is ignored when `+sidebar_type+` is set
+// #TINYMCE-14843
+
+Previously, the xref:tinymceai.adoc#tinymceai_sidebar_type[`+tinymceai_sidebar_type+`] option set how {productname} displayed the **{productname} AI** sidebars and affected no other sidebar.
+
+In {productname} {release-version}, the **{productname} AI** plugin applies the value of `+tinymceai_sidebar_type+` to the editor-wide xref:customsidebar.adoc#sidebar_type[`+sidebar_type+`] option when `+sidebar_type+` is not set. An editor configured with `+tinymceai_sidebar_type: 'floating'+` therefore shows every sidebar as floating, including the **Comments** sidebar and sidebars registered with `+addSidebar+`. When `+sidebar_type+` is set, the **{productname} AI** plugin ignores `+tinymceai_sidebar_type+`.
+
+[IMPORTANT]
+====
+An editor that sets `+tinymceai_sidebar_type+` to `+'floating'+` and also uses the xref:introduction-to-tiny-comments.adoc[Comments] plugin or sidebars registered with `+addSidebar+` shows every sidebar as floating after upgrading to {productname} 8.12. Check these sidebars after upgrading:
+
+* A user can drag a floating sidebar registered with `+addSidebar+` only when its content includes an element with the `+data-mce-floating-sidebar-handle+` attribute. For information, see: xref:customsidebar.adoc#floating-sidebars[Floating sidebars].
+* For a floating sidebar, {productname} ignores the xref:customsidebar.adoc#resizable[`+resizable+`] property and the xref:customsidebar.adoc#sidebar_width[`+sidebar_width+`], xref:customsidebar.adoc#sidebar_min_width[`+sidebar_min_width+`], and xref:customsidebar.adoc#sidebar_max_width[`+sidebar_max_width+`] options.
+
+To keep these sidebars inside the editor, set xref:customsidebar.adoc#sidebar_type[`+sidebar_type+`] to `+'static'+`. This setting also shows the **{productname} AI** sidebars inside the editor, because {productname} cannot show the **{productname} AI** sidebars as floating and other sidebars as static in the same editor.
+====
+
+==== Deprecated `+tinymceai_sidebar_type+` option. Use the `+sidebar_type+` option instead
+// #TINYMCE-15086
+
+The xref:tinymceai.adoc#tinymceai_sidebar_type[`+tinymceai_sidebar_type+`] option is deprecated in {productname} {release-version} and will be removed in a future release. Use the xref:customsidebar.adoc#sidebar_type[`+sidebar_type+`] option instead. When `+tinymceai_sidebar_type+` is set, the **{productname} AI** plugin logs a deprecation warning to the browser console.
+
+For information on the **{productname} AI** plugin, see: xref:tinymceai.adoc[{productname} AI].
+
+=== Enhanced Code Editor
+
+The {productname} {release-version} release includes an accompanying release of the **Enhanced Code Editor** premium plugin.
+
+**Enhanced Code Editor** includes the following fix.
+
+==== Closing the inline code view with the `+ToggleView+` command left toolbar buttons disabled
+// #TINYMCE-15291
+
+Previously, when the xref:advcode.adoc#advcode_inline[`+advcode_inline+`] option was set to `+true+`, the **Enhanced Code Editor** plugin disabled the toolbar buttons while the inline code view was open. The plugin enabled the toolbar buttons again when the **Cancel** or **Save code** button closed the code view. The plugin did not enable the toolbar buttons again when the xref:custom-view.adoc#toggling-the-custom-view[`+ToggleView+`] command closed the code view, so the toolbar buttons stayed disabled.
+
+In {productname} {release-version}, the **Enhanced Code Editor** plugin enables the toolbar buttons again whenever the inline code view closes, including when the `+ToggleView+` command closes the code view.
+
+For information on the **Enhanced Code Editor** plugin, see: xref:advcode.adoc[Enhanced Code Editor].
+
+=== Export to PDF
+
+The {productname} {release-version} release includes an accompanying release of the **Export to PDF** premium plugin.
+
+**Export to PDF** includes the following fix.
+
+[[exportpdf-headings-inherited-styles]]
+==== Headings could be exported with the styles of the body text when the editor content inherited a font size or font weight
+// #TINYMCE-15303
+
+Previously, when the editor content inherited a font size or font weight, the **Export to PDF** plugin exported headings at the size and weight of the body text. For example, for an inline editor inside an element with `+font-size: 17px+`, the plugin exported `+h1+` headings at 17 pixels instead of 34 pixels. The plugin also copied styles that content does not inherit, such as borders, onto every top-level block.
+
+In {productname} {release-version}, exported headings and other blocks keep the font size and font weight shown in the editor. The plugin no longer copies styles such as borders onto each block.
+
+**Export to PDF** includes the following addition.
+
+==== New `+exportpdf_service_prefix+` option that allows hosting the service behind a path prefix
+// #TINYMCE-13635
+
+Previously, a self-hosted HTML-to-PDF converter service could not be hosted behind a path prefix, such as behind a reverse proxy or API gateway that routes requests by path. The **Export to PDF** plugin ignores any path in the xref:exportpdf.adoc#exportpdf-service-url[`+exportpdf_service_url+`] option and sends each request to the `+/v2/convert/html-pdf+` endpoint path on the service host.
+
+In {productname} {release-version}, the new xref:exportpdf.adoc#exportpdf-service-prefix[`+exportpdf_service_prefix+`] option adds a path prefix before the `+/v2/convert/html-pdf+` endpoint path. For example, with `+exportpdf_service_url+` set to `+https://example.com/+` and `+exportpdf_service_prefix+` set to `+/gateway/tinymce+`, the **Export to PDF** plugin sends requests to `+https://example.com/gateway/tinymce/v2/convert/html-pdf+`. Set the path in `+exportpdf_service_prefix+`, not in `+exportpdf_service_url+`.
+
+**Export to PDF** includes the following fix.
+
+==== Export to PDF could freeze the page for several seconds on long documents when the editor or the page loaded many CSS rules
+// #TINYMCE-15306
+
+Previously, exporting a long document with the **Export to PDF** plugin could freeze the page for several seconds when the editor or the page loaded many CSS rules. An inline editor on a page that loads a large CSS framework is a typical example. Before each export, the **Export to PDF** plugin applies the CSS rules to the content as inline styles. The time this step took grew quickly as both the document length and the number of CSS rules increased. The page did not respond until the step finished.
+
+In {productname} {release-version}, the **Export to PDF** plugin applies CSS rules to long documents faster, so the page stops responding for a shorter time during an export.
+
+For information on the **Export to PDF** plugin, see: xref:exportpdf.adoc[Export to PDF].
+
+=== Export to Word
+
+The {productname} {release-version} release includes an accompanying release of the **Export to Word** premium plugin.
+
+**Export to Word** includes the following fix.
+
+[[exportword-headings-inherited-styles]]
+==== Headings could be exported with the styles of the body text when the editor content inherited a font size or font weight
+// #TINYMCE-15303
+
+Previously, when the editor content inherited a font size or font weight, the **Export to Word** plugin exported headings at the size and weight of the body text. For example, for an inline editor inside an element with `+font-size: 17px+`, the plugin exported `+h1+` headings at 17 pixels instead of 34 pixels. The plugin also copied styles that content does not inherit, such as borders, onto every top-level block.
+
+In {productname} {release-version}, exported headings and other blocks keep the font size and font weight shown in the editor. The plugin no longer copies styles such as borders onto each block.
+
+**Export to Word** includes the following addition.
+
+==== New `+exportword_service_prefix+` option that allows hosting the service behind a path prefix
+// #TINYMCE-13635
+
+Previously, a self-hosted HTML-to-DOCX converter service could not be hosted behind a path prefix, such as behind a reverse proxy or API gateway that routes requests by path. The **Export to Word** plugin ignores any path in the xref:exportword.adoc#exportword-service-url[`+exportword_service_url+`] option and sends each request to the `+/v2/convert/html-docx+` endpoint path on the service host.
+
+In {productname} {release-version}, the new xref:exportword.adoc#exportword-service-prefix[`+exportword_service_prefix+`] option adds a path prefix before the `+/v2/convert/html-docx+` endpoint path. For example, with `+exportword_service_url+` set to `+https://example.com/+` and `+exportword_service_prefix+` set to `+/gateway/tinymce+`, the **Export to Word** plugin sends requests to `+https://example.com/gateway/tinymce/v2/convert/html-docx+`. Set the path in `+exportword_service_prefix+`, not in `+exportword_service_url+`.
+
+For information on the **Export to Word** plugin, see: xref:exportword.adoc[Export to Word].
+
+=== Import from Word
+
+The {productname} {release-version} release includes an accompanying release of the **Import from Word** premium plugin.
+
+**Import from Word** includes the following addition.
+
+==== New `+importword_service_prefix+` option that allows hosting the service behind a path prefix
+// #TINYMCE-13635
+
+Previously, a self-hosted DOCX-to-HTML converter service could not be hosted behind a path prefix, such as behind a reverse proxy or API gateway that routes requests by path. The **Import from Word** plugin ignores any path in the xref:importword.adoc#importword-service-url[`+importword_service_url+`] option and sends each request to the `+/v2/convert/docx-html+` endpoint path on the service host.
+
+In {productname} {release-version}, the new xref:importword.adoc#importword-service-prefix[`+importword_service_prefix+`] option adds a path prefix before the `+/v2/convert/docx-html+` endpoint path. For example, with `+importword_service_url+` set to `+https://example.com/+` and `+importword_service_prefix+` set to `+/gateway/tinymce+`, the **Import from Word** plugin sends requests to `+https://example.com/gateway/tinymce/v2/convert/docx-html+`. Set the path in `+importword_service_prefix+`, not in `+importword_service_url+`.
+
+For information on the **Import from Word** plugin, see: xref:importword.adoc[Import from Word].
+
+==== Export to Word could freeze the page for several seconds on long documents when the editor or the page loaded many CSS rules
+// #TINYMCE-15306
+
+Previously, exporting a long document with the **Export to Word** plugin could freeze the page for several seconds when the editor or the page loaded many CSS rules. An inline editor on a page that loads a large CSS framework is a typical example. Before each export, the **Export to Word** plugin applies the CSS rules to the content as inline styles. The time this step took grew quickly as both the document length and the number of CSS rules increased. The page did not respond until the step finished.
+
+In {productname} {release-version}, the **Export to Word** plugin applies CSS rules to long documents faster, so the page stops responding for a shorter time during an export.
+
+For information on the **Export to Word** plugin, see: xref:exportword.adoc[Export to Word].
+
+=== Inline CSS
+
+The {productname} {release-version} release includes an accompanying release of the **Inline CSS** premium plugin.
+
+**Inline CSS** includes the following fix.
+
+[[inlinecss-headings-inherited-styles]]
+==== Headings could be exported with the styles of the body text when the editor content inherited a font size or font weight
+// #TINYMCE-15303
+
+Previously, when the editor content inherited a font size or font weight, the **Inline CSS** plugin's `+getContent+` API returned headings at the size and weight of the body text. For example, for an inline editor inside an element with `+font-size: 17px+`, the API returned `+h1+` headings at 17 pixels instead of 34 pixels. The plugin also copied styles that content does not inherit, such as borders, onto every top-level block.
+
+In {productname} {release-version}, headings and other blocks returned by the `+getContent+` API keep the font size and font weight shown in the editor. The plugin no longer copies styles such as borders onto each block.
+
+For information on the **Inline CSS** plugin, see: xref:inline-css.adoc[Inline CSS].
+
+==== Getting content with inlined CSS could freeze the page for several seconds on long documents when the editor or the page loaded many CSS rules
+// #TINYMCE-15306
+
+Previously, calling the **Inline CSS** plugin's `+getContent+` API on a long document could freeze the page for several seconds when the editor or the page loaded many CSS rules. An inline editor on a page that loads a large CSS framework is a typical example. The time the API took to apply the CSS rules to the content as inline styles grew quickly as both the document length and the number of CSS rules increased. The page did not respond until the API finished.
+
+In {productname} {release-version}, the `+getContent+` API applies CSS rules to long documents faster, so the page stops responding for a shorter time.
+
+For information on the **Inline CSS** plugin, see: xref:inline-css.adoc[Inline CSS].
+
+=== Comments
+
+The {productname} {release-version} release includes an accompanying release of the **Comments** premium plugin.
+
+**Comments** includes the following addition.
+
+==== The comments sidebar header now has a button to close the sidebar
+// #TINYMCE-15003
+
+In {productname} {release-version}, the **Comments** sidebar header has a **Hide sidebar** button that closes the sidebar. The button shows a collapse icon when the xref:customsidebar.adoc#sidebar_type[`+sidebar_type+`] option is set to `+'static'+`, and a close icon when the option is set to `+'floating'+`. In a floating sidebar, the header is also the drag handle.
+
+For information on the **Comments** plugin, see: xref:introduction-to-tiny-comments.adoc[Comments].
+
+**Comments** includes the following fixes.
+
+==== Mentions followed by a comma remained as plain text
+// #TINYMCE-11688
+
+Previously, a mention followed immediately by a comma, such as `+@john,+` in `+Thanks @john, can you check this?+`, remained as plain text in the comment instead of displaying as a mention. The Comments plugin also recorded the user ID with the trailing comma in the xref:comments-commands-events-apis.adoc#with-the-mentions-plugin[`+mentionedUids+`] property, so the recorded ID did not match the mentioned user.
+
+In {productname} {release-version}, the Comments plugin displays a mention followed by a comma as a mention and keeps the comma after the mention as plain text. The Comments plugin records the user ID without the comma in the `+mentionedUids+` property. The Comments plugin no longer supports mentions of user IDs that end in a comma.
+
+==== Characters typed immediately after selecting a user from the mentions dropdown no longer reopen the dropdown or go missing
+// #TINYMCE-11688
+
+Previously, typing a period, comma, or other character immediately after selecting a user from the mentions dropdown could reopen the dropdown. The Comments plugin could also lose the typed character. Selecting a user with the mouse also moved focus out of the comment box. Typing after closing the mentions dropdown with **Esc** could reopen the dropdown or move the cursor.
+
+In {productname} {release-version}, the Comments plugin inserts a mention of the selected user and immediately places the cursor after it, so characters typed next appear after the mention. Selecting a user with the mouse keeps focus in the comment box. Typing after closing the mentions dropdown with **Esc** no longer reopens the dropdown or moves the cursor.
+
+For information on the **Comments** plugin, see: xref:introduction-to-tiny-comments.adoc[Comments].
+
+=== Revision History
+
+The {productname} {release-version} release includes an accompanying release of the **Revision History** premium plugin.
+
+**Revision History** includes the following improvements and changes.
+
+==== Redesigned Revision History view with inline change highlighting and a Diff mode and Preview toggle
+// #TINYMCE-15065, #TINYMCE-15067, #TINYMCE-15110, #TINYMCE-15171
+
+Previously, the **Revision History** view replaced the editor toolbar, showed the *Restore this version* and *Close* buttons in the view header, and restored a revision as soon as *Restore this version* was selected.
+
+In {productname} {release-version}, the **Revision History** view has a new design:
+
+* The preview highlights added and removed content inline. A toggle at the bottom of the preview switches between *Diff mode*, which shows the changes, and *Preview*, which shows the revision content with the removed content hidden and added or modified content underlined in blue.
+* The *Restore this version* button appears on the selected revision card. Selecting it opens a confirmation dialog, and the revision is restored only after *Restore* is selected in the dialog.
+* The *Close* button is in the sidebar header.
+* The editor toolbar stays visible while the view is open.
+
+For information on the view, see xref:revisionhistory.adoc#how-it-works[How it works].
+
+==== Custom `+revisionhistory_diff_classes+` class names now need `+__highlight+` and `+__hidden+` style rules
+// #TINYMCE-15065
+
+The **Revision History** preview now applies classes with `+__highlight+` and `+__hidden+` suffixes to the class names set in xref:revisionhistory.adoc#revisionhistory_diff_classes[`+revisionhistory_diff_classes+`]. Stylesheets for custom class names must include rules for these classes. The configured class names stay on every change in both modes, so existing rules for them now also apply in *Preview*. Move those rules to the `+__highlight+` classes to limit them to *Diff mode*. Without a `+__hidden+` rule for the removal class, *Preview* shows the removed content.
+
+==== Comparing revisions now tracks page breaks and ignores editor-only markup
+// #TINYMCE-15080
+
+Previously, comparing revisions did not track page breaks, and showed comments, the state of accordions, table of contents heading IDs, and Link Checker flags as changes.
+
+In {productname} {release-version}, comparing revisions tracks page breaks, and comments, accordion state, table of contents heading IDs, and Link Checker flags no longer appear as changes.
+
+==== The Revision History preview is now reachable and scrollable with the keyboard
+// #TINYMCE-15210
+
+Previously, keyboard focus could not move to the preview in the **Revision History** view, so keyboard users could not scroll the preview or read a revision that was longer than the visible preview.
+
+In {productname} {release-version}, the preview can receive focus with the Tab key while a revision is selected. With focus on the preview, the arrow keys and Page Down scroll it. Tab and Shift+Tab move focus to the next and previous control in the view.
+
+For information on the **Revision History** plugin, see: xref:revisionhistory.adoc[Revision History].
+
+=== Suggested Edits
+
+The {productname} {release-version} release includes an accompanying release of the **Suggested Edits** premium plugin.
+
+**Suggested Edits** includes the following improvements and fixes.
+
+==== Suggested Edits cards now show a generated avatar when a user's avatar is empty or fails to load
+// #TINYMCE-15106
+
+Previously, when a user's avatar was an empty string or its URL failed to load, the **Suggested Edits** sidebar showed a broken image next to the user's name on suggestion cards and feedback. Reviewers saw a broken image in place of the avatar.
+
+In {productname} {release-version}, the sidebar shows a generated avatar in place of an empty or failed avatar. It is the same avatar that the xref:userlookup.adoc[User Lookup API] generates for a user with no avatar, so every card shows an avatar.
+
+==== Review edits controls now show a pressed state, and focus is no longer lost when the review opens or closes
+// #TINYMCE-15217
+
+Previously, the `+suggestededits+` and `+suggestededits-label+` toolbar buttons and the `+suggestededits+` menu item did not show whether the Review edits view was open, so screen reader users could not tell whether the review was open. When the view opened from a toolbar button or a sidebar control, keyboard focus was lost while the review loaded. When the view closed with a toolbar button, focus moved to the editor content, away from the toolbar.
+
+In {productname} {release-version}, the xref:suggestededits.adoc#toolbar-buttons[toolbar buttons] show a pressed state and the xref:suggestededits.adoc#menu-items[menu item] shows a checked state while the Review edits view is open. Opening the view from a focused toolbar button or sidebar control moves focus into the view while the review loads, and then to the first suggestion card. Closing the view with a toolbar button keeps focus on that button.
+
+==== The preview frame and the display mode control now have accessible names
+// #TINYMCE-15209
+
+Previously, the document preview in the Review edits view and the control that switches between *Diff mode* and *Preview* had no accessible names. Screen readers announced both without a name.
+
+In {productname} {release-version}, the document preview has the accessible name *Document preview*, and the control has the accessible name *Display mode*. Language packs can include translations for both names.
+
+==== Closing the review while it loaded could start the review in the background or leave the loading spinner showing
+// #TINYMCE-15217
+
+Previously, closing the Review edits view before the review finished loading could leave the loading spinner showing over the editor, or let the review start in the background after the view closed.
+
+In {productname} {release-version}, closing the Review edits view while the review loads removes the loading spinner, and the review no longer starts after the view closes.
+
+==== The Suggested Edits preview toolbar did not mirror in right-to-left languages
+// #TINYMCE-15209
+
+Previously, in right-to-left languages, the xref:suggestededits.adoc#footer[footer] of the Review edits view, which contains the control that switches between *Diff mode* and *Preview*, kept its left-to-right layout.
+
+In {productname} {release-version}, the footer uses a mirrored layout in right-to-left languages.
+
+==== The Suggested Edits preview did not use the text direction set for the editor
+// #TINYMCE-15065
+
+Previously, the document in the Review edits view did not use the text direction set for the editor with the xref:content-localization.adoc#directionality[`+directionality+`] option. Right-to-left content appeared left to right in the view.
+
+In {productname} {release-version}, the document in the Review edits view uses the same text direction as the editor content.
+
+For information on the **Suggested Edits** plugin, see: xref:suggestededits.adoc[Suggested Edits].
+
+=== TinyMCE AI
+
+The {productname} {release-version} release includes an accompanying release of the **TinyMCE AI** premium plugin.
+
+**TinyMCE AI** includes the following improvement and fixes.
+
+==== The preview frame and the display mode control now have accessible names
+// #TINYMCE-15209
+
+Previously, when the **TinyMCE AI** plugin previewed changes from Chat, Quick Actions, or Review, the document preview and the control in the review bar that switches between *Diff mode* and *Preview* had no accessible names. Screen readers announced both without a name.
+
+In {productname} {release-version}, the document preview has the accessible name *Document preview*, and the control has the accessible name *Display mode*. Language packs can include translations for both names.
+
+==== The TinyMCE AI preview toolbar did not mirror in right-to-left languages
+// #TINYMCE-15209
+
+Previously, in right-to-left languages, the review bar that contains the control that switches between *Diff mode* and *Preview* kept its left-to-right layout while the plugin previewed changes from Chat, Quick Actions, or Review.
+
+In {productname} {release-version}, the review bar uses a mirrored layout in right-to-left languages.
+
+==== The TinyMCE AI preview did not use the text direction set for the editor
+// #TINYMCE-15065
+
+Previously, the preview of changes from Chat, Quick Actions, or Review did not use the text direction set for the editor with the xref:content-localization.adoc#directionality[`+directionality+`] option. Right-to-left content appeared left to right in the preview.
+
+In {productname} {release-version}, the preview uses the same text direction as the editor content.
+
+For information on previewing changes in the **TinyMCE AI** plugin, see: xref:tinymceai-chat.adoc#previewing-changes[Previewing changes].
+
+=== Suggested Edits
+
+The {productname} {release-version} release includes an accompanying release of the **Suggested Edits** premium plugin.
+
+**Suggested Edits** includes the following improvement.
+
+==== Edits made to another user's pending suggestion are now kept as a separate suggestion attributed to the editing user, instead of being merged into the original suggestion
+// #TINYMCE-15239
+
+Previously, an edit made inside another user's pending suggestion did not stay separate. Typing inside a suggested insertion split the original suggestion into several pieces, and some edits merged into it and were credited to its author. Reviews of content edited by more than one user were hard to follow. One suggestion could appear as several unrelated cards, and changes could be credited to the wrong user.
+
+In {productname} {release-version}, an edit made inside another user's pending suggestion is recorded as a separate suggestion. The new suggestion is attributed to the user who made the edit and is placed within the original suggestion, which stays whole. In the Review edits view, each change keeps its own card and its correct author, so a review shows who changed what.
+
+For information on the **Suggested Edits** plugin, see: xref:suggestededits.adoc[Suggested Edits].
+
+
+=== TinyMCE AI
+
+The {productname} {release-version} release includes an accompanying release of the **TinyMCE AI** premium plugin.
+
+**TinyMCE AI** includes the following improvement, change, fixes and additions.
+
+==== AI Review cards now show Apply and Skip in the header, next to a label for the type of change
+// #TINYMCE-15185 #TINYMCE-15188
+
+Previously, each suggestion card in the Review sidebar showed the **Apply** and **Skip** buttons at the bottom of the card. When a user applied or skipped a suggestion, the card added an **Applied** or **Skipped** header above the suggested text and pushed the text down. The header did not name the type of change in the card.
+
+In {productname} {release-version}, the **Apply** and **Skip** buttons sit in the card header, next to a label that names the change, such as "Added text" or "Replaced image with text". The buttons appear when a user hovers over, focuses, or selects a card. After a decision, a grayed checkmark or cross replaces the buttons, as in xref:suggestededits.adoc[Suggested Edits]. The card no longer adds a header, so the suggested text stays in place.
+
+Keyboard users can reach the header buttons. The **Tab** key moves focus from a card to its header buttons, the **Enter** key activates the focused button, and the **Escape** key returns focus to the card. Screen readers announce the type of change as the card name and, after a decision, whether the suggestion was applied or skipped.
+
+For information on the **TinyMCE AI** plugin, see: xref:tinymceai-review.adoc#review-sidebar-and-built-in-reviews[Review sidebar and built-in reviews].
+
+==== AI Chat and AI Review in decoupled mode were laid out left-to-right when the editor used a right-to-left language
+// #TINYMCE-15162
+
+Previously, with the xref:ui-localization.adoc#language[`+language+`] option set to a right-to-left language, such as Arabic, AI Chat and AI Review in xref:tinymceai.adoc#decoupled-mode[decoupled mode] were laid out left-to-right. The text was translated, but the elements and text were aligned as for a left-to-right language, such as English. The layout of both apps was incorrect for users of right-to-left languages.
+
+In {productname} {release-version}, AI Chat and AI Review in decoupled mode follow the direction of the editor language. With a right-to-left language, both apps are laid out right-to-left, with the close button on the left and the text aligned to the right.
+
+==== The AI assistant now takes enabled features into account
+// #TINYMCE-14989
+
+Previously, the AI service did not know which plugins the editor loaded or how those plugins were configured. AI Chat did not always create, change, or remove content for plugins such as Checklist, Footnotes, Comments, Lists, and Table of Contents in the format those plugins use.
+
+In {productname} {release-version}, AI Chat uses built-in skills for features such as checklists, footnotes, lists, and tables of contents. A skill describes the markup that a feature uses, so AI Chat creates, changes, and removes content for that feature in the format {productname} expects. To enable the skills, the **TinyMCE AI** plugin sends the editor configuration to the AI service with each Chat message that includes the current document. The editor configuration lists which of these features the editor loads, the values of some of their options, and the {productname} version. Built-in skills are available with the {cloudname}-hosted AI service.
+
+For information on the **TinyMCE AI** plugin, see: xref:tinymceai-skills.adoc[Skills].
+
+==== New Context Library support in Chat, custom Quick Actions, and integrator-defined Reviews
+// #TINYMCE-15060, #TINYMCE-15073, #TINYMCE-15074, #TINYMCE-15075, #TINYMCE-15076
+
+An earlier release of the AI service added the Context Library, which stores reusable prompts and reference files, such as a house style guide, as named contexts. A context keeps instructions and reference material in one place, so the same guidance can reach many requests without being repeated in each prompt or conversation.
+
+{productname} {release-version} integrates the Context Library with the **TinyMCE AI** plugin. The editor configuration can now reference contexts in Chat, custom Quick Actions, and integrator-defined Reviews, and the AI service attaches the prompts and files of each referenced context to the request:
+
+* **Chat**: xref:tinymceai.adoc#tinymceai_chat_fetch_sources[`+tinymceai_chat_fetch_sources+`] accepts sources with `+type: 'context'+`, and xref:tinymceai.adoc#tinymceai_chat_fetch_source[`+tinymceai_chat_fetch_source+`] can return a context reference. A context source can also be listed in `+defaults+` to attach it to every new conversation. Contexts used in a conversation appear with their labels when the conversation is reopened from Chat history.
+* **Custom Quick Actions**: actions of type `+action+` in xref:tinymceai.adoc#tinymceai_quickactions_custom[`+tinymceai_quickactions_custom+`], and the `+TinyMCEAIQuickActionCustom+` command, accept a `+contexts+` property.
+* **Integrator-defined reviews**: reviews of type `+simple+`, `+list+`, and `+input+` in xref:tinymceai.adoc#integrator-defined-reviews[`+tinymceai_reviews+`] accept a `+contexts+` property.
+
+A reference can attach a whole context, or one prompt or one file from it. Contexts are created and managed from a back end through the Context Admin API.
+
+[IMPORTANT]
+====
+Each context that the editor references requires the `+ai:contexts:<contextId>+` permission, or `+ai:contexts:*+`, in the JWT that the token endpoint returns. Existing token endpoints do not include these permissions, so requests that reference a context fail until the token endpoint adds them. Managing contexts requires `+ai:admin+`. A token returned to the editor must never include this permission.
+====
+
+For information on the Context Library, see xref:tinymceai-context-library.adoc[Context Library]. For the permissions, see xref:tinymceai-permissions.adoc#context-library-permissions[Context Library permissions].
+
+==== The AI sidebar could not be closed in grouped editors when the `+sidebar_show+` option was set, as every editor in the group opened a sidebar of its own
+// #TINYMCE-15103
+
+Previously, in a xref:tinymceai-multi-editor.adoc[multi-editor group], every editor opened a sidebar of its own when the xref:customsidebar.adoc#sidebar_show[`+sidebar_show+`] option named a **TinyMCE AI** sidebar, such as `+tinymceai-chat+`. Closing the sidebar did not close the sidebars opened by the other editors, so a sidebar always stayed open.
+
+In {productname} {release-version}, only the first editor of the group opens the shared sidebar set by `+sidebar_show+`. The other editors of the group no longer open separate sidebars, so the group shows one sidebar, and closing it works as expected.
+
+==== Pressing `+Esc+` while a tooltip was open in the TinyMCE AI sidebar moved focus away instead of only closing the tooltip
+// #TINYMCE-14659
+
+Previously, when focus was in a **TinyMCE AI** sidebar, such as in the AI Chat prompt input, pressing *Esc* while a tooltip was open closed the tooltip and also moved focus away. This happened for tooltips in the sidebar and for tooltips on editor toolbar buttons. Keyboard users then had to move focus back before they could continue.
+
+In {productname} {release-version}, pressing *Esc* while a tooltip is open closes only the tooltip, and focus stays where it was. When no tooltip is open, pressing *Esc* works as before.
+
+For information on the **TinyMCE AI** plugin, see: xref:tinymceai.adoc[TinyMCE AI].
+
+=== Suggested Edits
+
+The {productname} {release-version} release includes an accompanying release of the **Suggested Edits** premium plugin.
+
+**Suggested Edits** includes the following fix.
+
+==== The feedback Save button remained enabled when the text area was empty or contained only spaces
+// #TINYMCE-15024
+
+Previously, in the Review edits view, the **Save** button below the feedback text area remained enabled even when the text area was empty. With an empty text area, the **Save** button had no effect, so the button appeared broken. Users could save feedback that contained only spaces, which added blank feedback to the suggestion.
+
+In {productname} {release-version}, the **Suggested Edits** plugin disables the **Save** button until the feedback text area contains text. Text that contains only spaces, tab characters, or line breaks counts as empty. In an empty text area, the **Ctrl+Enter** (**Cmd+Enter** on macOS) keyboard shortcut does not save the feedback. While **Save** is disabled, keyboard navigation skips the button. From **Cancel**, the **Tab** key moves focus back to the start of the card. The same behavior applies when users edit existing feedback.
+
+For information on the **Suggested Edits** plugin, see: xref:suggestededits.adoc#sidebar[Sidebar].
+
+==== Alt+F10 and Alt+0 didn't reach the toolbar or Help while the Suggested Edits review was open
+// #TINYMCE-15021
+
+Previously, pressing **Alt+F10** or **Alt+0** while reviewing suggested edits did nothing. Users could reach the toolbar only with a mouse and could not open the **Help** dialog from the keyboard. Keyboard-only users had to leave the review to use the toolbar or open **Help**.
+
+In {productname} {release-version}, **Alt+F10** moves focus to the toolbar and **Alt+0** opens the **Help** dialog. Both shortcuts work from the sidebar and from the document in the Review edits view. Pressing **Escape** on the toolbar returns focus to the element that last had focus in the review. Keyboard-only users no longer need to leave the review to use the toolbar or **Help**.
+
+For information on the **Suggested Edits** plugin, see: xref:suggestededits.adoc#keyboard-navigation[Keyboard navigation].
 
 
 [[accompanying-premium-plugin-end-of-life-announcement]]
@@ -116,6 +539,13 @@ For information on using Enhanced Skins & Icon Packs, see: xref:enhanced-skins-a
 
 // CCFR here.
 
+=== Screen readers now announce how many suggestions a dialog URL field has, or that there are none
+// #TINYMCE-10975
+
+Previously, screen readers did not announce the number of suggestions for a URL field in a dialog, such as the *URL* field in the Link dialog. Screen reader users could not tell how many suggestions were available, or that no suggestion matched the typed value.
+
+In {productname} {release-version}, when a user types in a dialog URL field or opens its list of suggestions, screen readers announce the number of suggestions, such as "3 suggestions are available", or announce "No suggestions" when no suggestion matches the typed value. The announcement applies to the Link, Image, Media, and Page Embed dialogs, and to custom dialogs that use the xref:dialog-components.adoc#urlinput[`+urlinput+`] component. Screen readers announce the number of suggestions only when the xref:content-behavior-options.adoc#typeahead_urls[`+typeahead_urls+`] option is `+true+`, which is the default.
+
 
 [[additions]]
 == Additions
@@ -126,6 +556,56 @@ For information on using Enhanced Skins & Icon Packs, see: xref:enhanced-skins-a
 // #TINY-vwxyz1
 
 // CCFR here.
+
+=== Added a new `+floating+` sidebar mode, which shows the sidebar as a draggable panel floating above the editor, configurable with the new `+sidebar_type+` option
+// #TINYMCE-14781 #TINYMCE-14785
+
+{productname} {release-version} adds a floating sidebar mode for every sidebar in the editor. When the new xref:customsidebar.adoc#sidebar_type[`+sidebar_type+`] option is set to `+'floating'+`, {productname} shows each sidebar as a panel that floats above the page and that a user can drag to a new position. The option applies to the sidebars of the **Comments** and **{productname} AI** plugins and to sidebars registered with `+addSidebar+`. Previously, only the **{productname} AI** plugin had a floating sidebar, set with the xref:tinymceai.adoc#tinymceai_sidebar_type[`+tinymceai_sidebar_type+`] option.
+
+A user drags a floating sidebar by an element in its content that has the `+data-mce-floating-sidebar-handle+` attribute. The **Comments** and **{productname} AI** sidebars use their headers as the drag handle. For information, see: xref:customsidebar.adoc#floating-sidebars[Floating sidebars].
+
+=== New `+SidebarDragStart+` and `+SidebarDragEnd+` events that get dispatched when a floating sidebar starts being dragged and when it is dropped
+// #TINYMCE-14842
+
+{productname} {release-version} adds the `+SidebarDragStart+` and `+SidebarDragEnd+` events. {productname} fires `+SidebarDragStart+` when a user starts dragging a floating sidebar, and `+SidebarDragEnd+` when the user drops the sidebar. Neither event has a payload. For information, see: xref:events.adoc#editor-core-events[Editor core events].
+
+=== New `+ratio+` option for the `+sizeinput+` dialog component, used to keep proportions when the width or height is blank
+// #TINYMCE-9866
+
+In {productname} {release-version}, the xref:dialog-components.adoc#sizeinput[`+sizeinput+`] dialog component has a new optional xref:dialog-components.adoc#sizeinput-ratio[`+ratio+`] option. Custom dialogs can use it to keep proportions when the width or height field is empty, in the same way as the image dialog.
+
+=== New `+tags+` property for registered options and new `+editor.options.getTaggedOptions()+` API that returns the tagged options with their current values, optionally filtered by their tags
+// #TINYMCE-14989
+
+Previously, options registered with `+editor.options.register()+` could not be grouped. There was no way to get a set of related options and their current values in a single call.
+
+In {productname} {release-version}, the option specification passed to xref:apis/tinymce.editoroptions.adoc#register[`+editor.options.register()+`] accepts an optional `+tags+` array of strings. The new xref:apis/tinymce.editoroptions.adoc#getTaggedOptions[`+editor.options.getTaggedOptions()+`] method returns every registered option that has at least one tag, as an object with the option `+name+`, its current `+value+`, and its `+tags+`. To return only some options, pass a filter object with a `+tags+` array. The method then returns only the options that have at least one of the listed tags.
+
+[source,js]
+----
+tinymce.init({
+  selector: 'textarea',  // change this value according to your HTML
+  setup: (editor) => {
+    editor.options.register('custom_tagged_option', {
+      processor: 'string',
+      default: 'value',
+      tags: [ 'custom_feature', 'content' ]
+    });
+
+    editor.on('init', () => {
+      // Logs [ { name: 'custom_tagged_option', value: 'value', tags: [ 'custom_feature', 'content' ] } ]
+      console.log(editor.options.getTaggedOptions({ tags: [ 'custom_feature' ] }));
+    });
+  }
+});
+----
+
+=== New `+numlist+` and `+bullist+` menu items in the `+lists+` plugin, added to the default `+Format+` menu
+// #TINYMCE-15329
+
+Previously, the Lists plugin provided `+numlist+` and `+bullist+` toolbar buttons but no matching menu items. Integrators could not add numbered list or bullet list controls to a menu, and the default *Format* menu had no list items.
+
+In {productname} {release-version}, the Lists plugin provides the xref:lists.adoc#menu-items[`+numlist+` and `+bullist+`] menu items, labeled *Numbered list* and *Bullet list*, and the default *Format* menu includes them. Each menu item formats the selection as a list, or removes the list when the selection is already in a list of that type. With the List Styles plugin, each menu item opens a grid of the list styles set by the xref:advlist.adoc#advlist_number_styles[`+advlist_number_styles+`] or xref:advlist.adoc#advlist_bullet_styles[`+advlist_bullet_styles+`] option. Selecting the style of the current list removes the list. When the option sets only one style, the menu item applies that style directly, without a grid.
 
 
 [[changes]]
@@ -166,6 +646,90 @@ For information on using Enhanced Skins & Icon Packs, see: xref:enhanced-skins-a
 Previously, in Firefox, `+editor.queryCommandValue('ToggleSidebar')+` returned an empty string while a xref:custom-view.adoc[custom view] was open, or while the editor content had no selection. Integrations that checked which xref:customsidebar.adoc[sidebar] was open got the wrong answer in Firefox, as an open sidebar appeared to be closed.
 
 In {productname} {release-version}, `+editor.queryCommandValue('ToggleSidebar')+` returns the name of the open sidebar in Firefox in both cases, the same as in other browsers. For more information on the `+ToggleSidebar+` query value, see xref:editor-command-identifiers.adoc#available-query-command-values[Available query command values].
+
+=== In Firefox, pressing the Up or Down arrow keys skipped the content of an open accordion or the summary of a closed one
+// #TINYMCE-15129
+
+Previously, in Firefox, the Up Arrow and Down Arrow keys could move the caret past parts of an xref:accordion.adoc[accordion]. Pressing the Down Arrow key in the summary of an open accordion moved the caret past the accordion body to the block after the accordion. Pressing the Up Arrow key in the block after an accordion moved the caret past the accordion body, or past the summary when the accordion was closed.
+
+In {productname} {release-version}, in Firefox, the Up Arrow and Down Arrow keys move the caret through each visible part of an accordion in order, as in Chrome. Pressing the Down Arrow key in the summary of an open accordion moves the caret into the accordion body. Pressing the Up Arrow key in the block after an accordion moves the caret to the last line of the accordion body, or to the summary when the accordion is closed. The caret keeps its horizontal position on the line where possible.
+
+=== Screen readers did not announce color changes made with the keyboard in the custom color picker, and did not announce the dialog `+slider+` component as a slider
+// #TINYMCE-15088
+
+Previously, screen readers could not use the hue slider or the saturation and brightness palette in the xref:user-formatting-options.adoc#custom_colors[custom color picker]. Neither control identified itself as a slider or reported its value, so screen readers announced nothing when a user changed the color with the arrow keys. Screen readers also did not announce the resulting color when a user typed a value into an RGB field. The xref:dialog-components.adoc#slider[`+slider+`] dialog component also did not identify itself as a slider.
+
+In {productname} {release-version}, screen readers announce the hue slider and the saturation and brightness palette as sliders labeled "Hue" and "Saturation and brightness" respectively. When the value of either slider changes, screen readers announce the new value and the resulting color. For example, screen readers announce "47 degrees, Color #CCAA33" for the hue slider and "Saturation 75%, Brightness 80%, Color #CCAA33" for the palette. When a user pauses while typing in an RGB field, screen readers announce the resulting color, for example "Color #CCFFFF". The same changes apply to the xref:dialog-components.adoc#colorpicker[`+colorpicker+`] dialog component. Screen readers now announce the `+slider+` dialog component as a slider, with its label and current value.
+
+=== The `+help+` toolbar button was shown even when the `+help+` plugin was not loaded
+// #TINYMCE-15285
+
+Previously, {productname} provided a `+help+` toolbar button even without the xref:help.adoc[Help] plugin. When the xref:toolbar-configuration-options.adoc#toolbar[`+toolbar+`] option included `+help+`, the editor showed a **Help** button that had no effect when clicked. Only the Help plugin provides the command that opens the Help dialog.
+
+In {productname} {release-version}, only the Help plugin provides the `+help+` toolbar button. Without the Help plugin, the editor does not show the button, even when the `+toolbar+` option includes `+help+`. With the Help plugin loaded, the `+help+` toolbar button opens the Help dialog as before.
+
+=== The autoresize plugin did not resize the editor when the toolbar height changed, such as when toggling the sliding toolbar drawer, and `+autoresize_bottom_margin+` was set to `+0+`
+// #TINYMCE-15196
+
+Previously, when the xref:autoresize.adoc#autoresize_bottom_margin[`+autoresize_bottom_margin+`] option was set to `+0+`, the **Autoresize** plugin did not resize the editor when the height of the toolbar changed. For example, with xref:toolbar-configuration-options.adoc#toolbar_mode[`+toolbar_mode+`] set to `+'sliding'+`, opening the toolbar drawer did not make the editor taller. Instead, the toolbar drawer took its height from the editor content area and hid the bottom of the content.
+
+In {productname} {release-version}, the **Autoresize** plugin resizes the editor when the height of the toolbar changes, regardless of the value of `+autoresize_bottom_margin+`. Opening the sliding toolbar drawer makes the editor taller by the height of the drawer, and closing the drawer returns the editor to its previous height. The height of the editor content area stays the same.
+
+=== The image dialog's constrain proportions lock had no effect when the image was missing a width or height
+// #TINYMCE-9866
+
+Previously, the constrain proportions lock in the image dialog had no effect when the image had no width or height, or when one of the two size fields was cleared. Typing a size into the empty field left the other field unchanged. As a result, users could not resize these images while keeping the proportions, and had to work out the matching size by hand.
+
+In {productname} {release-version}, the constrain proportions lock uses the original proportions of the image when one of the size fields is empty. Opening and saving the dialog does not add a width or height to the image, and entering a single size still leaves the other field empty so the image scales naturally.
+
+=== The autosave plugin threw an error when another editor on the page had not finished initializing, so no editor on the page stored a draft or showed the unsaved changes warning when navigating away
+// #TINYMCE-15158
+
+Previously, when a page had more than one editor with the Autosave plugin, and one of those editors had not finished loading when the user left the page, the plugin threw an error. No editor on the page stored a draft or showed the warning about unsaved changes, so users could lose their work.
+
+In {productname} {release-version}, the Autosave plugin skips editors that have not finished loading or have been removed. The other editors on the page store their drafts and show the xref:autosave.adoc#autosave_ask_before_unload[unsaved changes warning] as expected.
+
+=== The `+hasDraft+` API reported a draft when only its timestamp was stored, so `+restoreDraft+` could replace the editor content with an empty string
+// #TINYMCE-15158
+
+Previously, the xref:autosave.adoc#apis[`+hasDraft()+`] method of the Autosave plugin returned `+true+` when browser storage held the timestamp of a draft but not the draft itself. The *Restore last draft* toolbar button and menu item were enabled, and restoring the draft replaced the editor content with an empty string.
+
+In {productname} {release-version}, `+hasDraft()+` returns `+true+` only when a draft is stored, and `+restoreDraft()+` changes the editor content only when there is a draft to restore.
+
+=== The `+storeDraft+` API threw an error when the draft could not be written, such as when browser storage was full, and could leave a partly written draft behind
+// #TINYMCE-15158
+
+Previously, when the Autosave plugin could not write a draft to browser storage, such as when the storage was full, the xref:autosave.adoc#apis[`+storeDraft()+`] method threw an error. When the plugin wrote the draft but not its timestamp, the incomplete draft stayed in browser storage.
+
+In {productname} {release-version}, `+storeDraft()+` logs a warning to the browser console instead of throwing an error, and removes any partly written draft.
+
+=== The `+autosave_interval+` and `+autosave_retention+` options misread unsupported values, such as reading `+1h+` as 1 millisecond
+// #TINYMCE-15158
+
+Previously, the xref:autosave.adoc#autosave_interval[`+autosave_interval+`] and xref:autosave.adoc#autosave_retention[`+autosave_retention+`] options accepted any string, and misread values in an unsupported format. For example, the plugin read `+'1h'+` as 1 millisecond, so `+autosave_interval: '1h'+` checked for a draft to store every millisecond, and `+autosave_retention: '1h'+` expired each draft as soon as it was stored.
+
+In {productname} {release-version}, both options accept only a whole number of milliseconds, optionally followed by `+s+` for seconds or `+m+` for minutes, such as `+'30s'+`. For any other value, {productname} logs a warning to the browser console and uses the default value: `+'30s'+` for `+autosave_interval+` and `+'20m'+` for `+autosave_retention+`.
+
+=== The `+RemoveDraft+` event fired even when there was no draft to remove, and the `+StoreDraft+`, `+RestoreDraft+`, and `+RemoveDraft+` events were missing from the editor event types
+// #TINYMCE-15158
+
+Previously, the Autosave plugin fired the `+RemoveDraft+` event each time it removed a draft, even when no draft was stored. The xref:autosave.adoc#events[Autosave events] were also missing from the editor event types in the {productname} TypeScript definitions, so TypeScript did not check event handlers for these events.
+
+In {productname} {release-version}, the `+RemoveDraft+` event fires only when a stored draft is removed, and the `+StoreDraft+`, `+RestoreDraft+`, and `+RemoveDraft+` events are part of the editor event types.
+
+=== Screen readers now announce dialog URL field suggestions as a list box of options, with the highlighted option selected
+// #TINYMCE-15100
+
+Previously, screen readers announced the list of suggestions for a URL field in a dialog, such as the *URL* field in the Link dialog, as a menu. Screen reader users heard the wrong type of control, and the highlighted suggestion was not marked as selected.
+
+In {productname} {release-version}, screen readers announce the suggestions as a list box of options, and announce the highlighted option as selected. The list takes its name from the label of the field, such as *URL*. The visible list of suggestions does not change. The fix applies to the Link, Image, Media, and Page Embed dialogs, and to custom dialogs that use the xref:dialog-components.adoc#urlinput[`+urlinput+`] component.
+
+=== Screen readers now announce dialog URL fields as plain text fields when URL suggestions are turned off
+// #TINYMCE-10975
+
+Previously, screen readers announced URL fields in dialogs as combo boxes even when the xref:content-behavior-options.adoc#typeahead_urls[`+typeahead_urls+`] option was set to `+false+`, which turns off URL suggestions. Screen reader users expected a list of suggestions that the field did not have.
+
+In {productname} {release-version}, when `+typeahead_urls+` is `+false+`, screen readers announce dialog URL fields as plain text fields. The fix applies to the Link, Image, Media, and Page Embed dialogs, and to custom dialogs that use the xref:dialog-components.adoc#urlinput[`+urlinput+`] component.
 
 
 [[security-fixes]]

@@ -124,6 +124,8 @@ For the complete setup with a self-hosted AI service, see xref:tinymceai-on-prem
 [[tinymceai_sidebar_type]]
 === `+tinymceai_sidebar_type+`
 
+IMPORTANT: This option has been marked as *deprecated* as of {productname} 8.12. It will be removed in a future release. Use the xref:customsidebar.adoc#sidebar_type[`+sidebar_type+`] option instead. In {productname} 8.12 and later, this option sets the type of every sidebar in the editor when `+sidebar_type+` is not set. For information, see: xref:8.12.0-release-notes.adoc#tinymceai_sidebar_type-now-affects-the-editor-wide-sidebar_type-option-when-sidebar_type-is-unset-and-is-ignored-when-sidebar_type-is-set[{productname} 8.12.0 release notes].
+
 Controls how the AI sidebar is displayed. With `+static+`, the sidebar renders inside the editor. With `+floating+`, it renders in a separate container outside the editor and can be dragged on the page.
 
 *Type:* `+String+`
@@ -159,7 +161,7 @@ include::partial$misc/admon-requires-8.11v.adoc[]
 
 Turns on xref:tinymceai.adoc#decoupled-mode[decoupled mode]. The value is a CSS selector that must match exactly one element on the page. AI Chat and AI Review render inside that element instead of in an editor sidebar.
 
-When this option is set, the plugin registers no AI sidebars and ignores the xref:tinymceai.adoc#tinymceai_sidebar_type[`+tinymceai_sidebar_type+`] option. When the selector matches no element, matches more than one element, or is not a valid CSS selector, {productname} logs a warning to the browser console and the plugin does not render AI Chat or AI Review.
+When this option is set, the plugin registers no AI sidebars, so the xref:tinymceai.adoc#tinymceai_sidebar_type[`+tinymceai_sidebar_type+`] option does not affect AI Chat or AI Review. When the selector matches no element, matches more than one element, or is not a valid CSS selector, {productname} logs a warning to the browser console and the plugin does not render AI Chat or AI Review.
 
 The element must be on the page when the editor initializes. When the editor is removed, the plugin removes AI Chat and AI Review from the element, and the element stays on the page.
 

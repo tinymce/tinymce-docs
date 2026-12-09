@@ -43,6 +43,8 @@ When set to `+true+`, {productname} renders a resize handle and controls the wid
 
 When `+resizable+` is omitted or set to `+false+`, {productname} does not render a resize handle, ignores the three sidebar width options, and renders the sidebar at the width defined by the content styles of that sidebar.
 
+In {productname} 8.12 and later, when the xref:customsidebar.adoc#sidebar_type[`+sidebar_type+`] option is set to `+'floating'+`, {productname} ignores the `+resizable+` property.
+
 *Type:* `+Boolean+`
 
 [[onSetup]]
@@ -82,7 +84,7 @@ include::partial$misc/admon-requires-8.9v.adoc[]
 
 A user can resize a sidebar by dragging the edge of the sidebar toward or away from the editable area. {productname} renders a resize handle only for sidebars registered with the xref:customsidebar.adoc#resizable[`+resizable+`] property set to `+true+`.
 
-The sidebars registered by the xref:introduction-to-tiny-comments.adoc[Comments] and xref:tinymceai.adoc[{productname} AI] plugins are resizable by default. The {productname} AI sidebars are not resizable when xref:tinymceai.adoc#tinymceai_sidebar_type[`+tinymceai_sidebar_type+`] is set to `+'floating'+`. Sidebars registered through `+addSidebar+` are not resizable by default, so a custom sidebar created before {productname} 8.9 renders as it did previously.
+The sidebars registered by the xref:introduction-to-tiny-comments.adoc[Comments] and xref:tinymceai.adoc[{productname} AI] plugins are resizable by default. The {productname} AI sidebars are not resizable when xref:tinymceai.adoc#tinymceai_sidebar_type[`+tinymceai_sidebar_type+`] is set to `+'floating'+`. In {productname} 8.12 and later, no sidebar is resizable when the xref:customsidebar.adoc#sidebar_type[`+sidebar_type+`] option is set to `+'floating'+`. Sidebars registered through `+addSidebar+` are not resizable by default, so a custom sidebar created before {productname} 8.9 renders as it did previously.
 
 The xref:customsidebar.adoc#sidebar_width[`+sidebar_width+`], xref:customsidebar.adoc#sidebar_min_width[`+sidebar_min_width+`], and xref:customsidebar.adoc#sidebar_max_width[`+sidebar_max_width+`] options apply to every resizable sidebar in an editor. {productname} cannot set a separate width for an individual sidebar.
 
@@ -167,6 +169,43 @@ tinymce.init({
 });
 ----
 
+[[floating-sidebars]]
+== Floating sidebars
+
+include::partial$misc/admon-requires-8.12v.adoc[]
+
+When the xref:customsidebar.adoc#sidebar_type[`+sidebar_type+`] option is set to `+'floating'+`, {productname} renders each sidebar as a panel that floats above the page, instead of inside the editor. A user can drag the panel to a new position.
+
+{productname} provides the panel element, and the code that registers the sidebar adds the content to that element. A user drags the panel by an element in the sidebar content, such as a header, that has the `+data-mce-floating-sidebar-handle+` attribute. A user cannot drag a floating sidebar that has no element with this attribute. The sidebars of the xref:introduction-to-tiny-comments.adoc[Comments] and xref:tinymceai.adoc[{productname} AI] plugins use their headers as the drag handle.
+
+[source,js]
+----
+tinymce.init({
+  selector: 'textarea', // change this value according to your HTML
+  toolbar: 'mysidebar',
+  sidebar_type: 'floating',
+  setup: (editor) => {
+    editor.ui.registry.addSidebar('mysidebar', {
+      tooltip: 'My sidebar',
+      icon: 'comment',
+      onSetup: (api) => {
+        const header = document.createElement('div');
+        header.setAttribute('data-mce-floating-sidebar-handle', '');
+        header.textContent = 'My sidebar';
+        api.element().appendChild(header);
+        return () => {};
+      }
+    });
+
+    editor.on('SidebarDragEnd', () => {
+      console.log('The sidebar was moved.');
+    });
+  }
+});
+----
+
+{productname} fires the xref:events.adoc#editor-core-events[`+SidebarDragStart+`] event when a user starts dragging a floating sidebar, and the xref:events.adoc#editor-core-events[`+SidebarDragEnd+`] event when the user drops it.
+
 == Options
 
 include::partial$configuration/sidebar_max_width.adoc[leveloffset=+1]
@@ -174,6 +213,8 @@ include::partial$configuration/sidebar_max_width.adoc[leveloffset=+1]
 include::partial$configuration/sidebar_min_width.adoc[leveloffset=+1]
 
 include::partial$configuration/sidebar_show.adoc[leveloffset=+1]
+
+include::partial$configuration/sidebar_type.adoc[leveloffset=+1]
 
 include::partial$configuration/sidebar_width.adoc[leveloffset=+1]
 

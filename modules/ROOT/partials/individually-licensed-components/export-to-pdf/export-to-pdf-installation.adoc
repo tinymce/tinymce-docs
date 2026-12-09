@@ -150,7 +150,6 @@ podman search --list-tags {dockerimageexporttopdf}
 curl -s -u tiny:[access-token] https://registry.containers.tiny.cloud/v2/pdf-converter-tiny/tags/list
 ----
 
-NOTE: The registry generates the list of tags from the changelog entries. A version without a changelog entry does not appear in the list.
 
 === Next steps
 

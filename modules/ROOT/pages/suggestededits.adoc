@@ -33,6 +33,35 @@ The model can be retrieved from the plugin using the xref:#get_model[`+getModel+
 
 Alternatively the xref:#suggestededits_content[`+suggestededits_content+`] option allows the model to generate the editor content, in which case the two do not need to be kept in sync.
 
+[[model-version-compatibility]]
+=== Model compatibility across {productname} versions
+
+The format of the stored model can change between {productname} versions. Upgrading converts an existing model automatically, but an earlier version cannot load a model saved in a later format.
+
+What happens when a model cannot be loaded depends on the version loading it:
+
+* {productname} 8.11 and earlier: the plugin generates a new model from the editor content. The pending suggestions and feedback in the stored model are lost when the document is next saved.
+* {productname} 8.12 and later: the plugin sets the editor to read-only and keeps the stored model. See xref:#model-load-failure[When a model cannot be loaded].
+
+[CAUTION]
+====
+Rolling back from {productname} 8.11.0 or later to {productname} 8.10 or earlier loses pending suggestions, because the earlier version cannot read the stored model and replaces it without warning.
+====
+
+[[model-load-failure]]
+==== When a model cannot be loaded
+
+From {productname} 8.12, the plugin sets the editor to read-only when it cannot load the model set by xref:#suggestededits_model[`+suggestededits_model+`], such as a model saved by a later version of {productname}. The editor shows the following error notification: "Suggested edits for this document couldn’t be loaded. Contact your administrator."
+
+While the model is not loaded, xref:#get_model[`+getModel+`] returns the original model unchanged, so saving the document keeps the stored suggestions, and the editor cannot be switched out of read-only mode.
+
+To restore editing, correct the cause and reload the editor:
+
+* If the model was saved by a later version of {productname}, load the document with that version or later.
+* Otherwise, check that the value passed to xref:#suggestededits_model[`+suggestededits_model+`] is the model previously returned by xref:#get_model[`+getModel+`], unmodified.
+
+To restore editing without reloading, set a valid model with xref:#set_model[`+setModel+`], then switch the editor back to design mode with `+editor.mode.set('design')+`. The editor does not leave read-only mode automatically. xref:#reset_model[`+resetModel+`] can be used in place of `+setModel+`, but it discards the pending suggestions and feedback in the stored model.
+
 == Reviewing edits
 
 The Review edits view displays the edits made by multiple authors for review. The available actions in this view depend on the xref:#suggestededits_access[`+suggestededits_access+` option].

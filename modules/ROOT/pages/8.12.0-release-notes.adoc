@@ -544,6 +544,13 @@ In {productname} {release-version}, the Lists plugin provides the xref:lists.ado
 
 // CCFR here.
 
+=== Screen readers did not announce color changes made with the keyboard in the custom color picker, and did not announce the dialog `+slider+` component as a slider
+// #TINYMCE-15088
+
+Previously, screen readers could not use the hue slider or the saturation and brightness palette in the xref:user-formatting-options.adoc#custom_colors[custom color picker]. Neither control identified itself as a slider or reported its value, so screen readers announced nothing when a user changed the color with the arrow keys. Screen readers also did not announce the resulting color when a user typed a value into an RGB field. The xref:dialog-components.adoc#slider[`+slider+`] dialog component also did not identify itself as a slider.
+
+In {productname} {release-version}, screen readers announce the hue slider and the saturation and brightness palette as sliders labeled "Hue" and "Saturation and brightness" respectively. When the value of either slider changes, screen readers announce the new value and the resulting color. For example, screen readers announce "47 degrees, Color #CCAA33" for the hue slider and "Saturation 75%, Brightness 80%, Color #CCAA33" for the palette. When a user pauses while typing in an RGB field, screen readers announce the resulting color, for example "Color #CCFFFF". The same changes apply to the xref:dialog-components.adoc#colorpicker[`+colorpicker+`] dialog component. Screen readers now announce the `+slider+` dialog component as a slider, with its label and current value.
+
 === The `+help+` toolbar button was shown even when the `+help+` plugin was not loaded
 // #TINYMCE-15285
 

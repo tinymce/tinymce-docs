@@ -338,7 +338,7 @@ For information on the **Suggested Edits** plugin, see: xref:suggestededits.adoc
 
 The {productname} {release-version} release includes an accompanying release of the **TinyMCE AI** premium plugin.
 
-**TinyMCE AI** includes the following addition, improvements, changes, deprecation, and fixes.
+**TinyMCE AI** includes the following addition, improvements, and fixes.
 
 ==== New Context Library support in Chat, custom Quick Actions, and integrator-defined Reviews
 // #TINYMCE-15060, #TINYMCE-15073, #TINYMCE-15074, #TINYMCE-15075, #TINYMCE-15076
@@ -353,31 +353,28 @@ An earlier release of the AI service added the Context Library, which stores reu
 
 A reference can attach a whole context, or one prompt or one file from it. Contexts are created and managed from a back end through the Context Admin API.
 
-==== Chat default sources can now be hidden, made non-removable, or added without a sources menu entry
+[IMPORTANT]
+====
+Each context that the editor references requires the `+ai:contexts:<contextId>+` permission, or `+ai:contexts:*+`, in the JWT that the token endpoint returns. Existing token endpoints do not include these permissions, so requests that reference a context fail until the token endpoint adds them. Managing contexts requires `+ai:admin+`. A token returned to the editor must never include this permission.
+====
+
+For information on the Context Library, see xref:tinymceai-context-library.adoc[Context Library]. For the permissions, see xref:tinymceai-permissions.adoc#context-library-permissions[Context Library permissions].
+
+==== Chat default sources can now be hidden or made non-removable
 // #TINYMCE-15292, #TINYMCE-15298, #TINYMCE-15360, #TINYMCE-15361
 
-Previously, each default source that xref:tinymceai.adoc#tinymceai_chat_fetch_sources[`+tinymceai_chat_fetch_sources+`] listed in `+defaults+` had to be a source in the sources menu. Every default source appeared as a tag in the Chat sidebar, and users could remove it from the conversation.
+Previously, every default source that xref:tinymceai.adoc#tinymceai_chat_fetch_sources[`+tinymceai_chat_fetch_sources+`] listed in `+defaults+` appeared as a tag in the Chat sidebar, and users could remove it from the conversation.
 
-In {productname} {release-version}, an item in `+defaults+` can also be an object:
-
-* A xref:tinymceai.adoc#sources-menu-default-sources[sources menu default source] sets `+hidden+` or `+removable+` for a source listed in the sources menu.
-* A xref:tinymceai.adoc#standalone-default-sources[standalone default source] adds a source, with its own `+label+` and `+type+`, that the sources menu does not list.
+In {productname} {release-version}, an item in `+defaults+` can also be an object that sets either `+hidden+` and `+removable+` for the source. The object can refer to a xref:tinymceai.adoc#sources-menu-default-sources[sources menu default source] or define a xref:tinymceai.adoc#standalone-default-sources[standalone default source].
 
 With `+hidden: true+`, the plugin still sends the source to the AI service, but shows no tag in the Chat sidebar or in xref:tinymceai-chat.adoc#chat-history[Chat history]. With `+removable: false+`, users cannot remove the source from the conversation.
 
-[IMPORTANT]
-====
-Each context that the editor references requires the `+ai:contexts:<contextId>+` permission, or `+ai:contexts:*+`, in the JWT that the token endpoint returns. Existing token endpoints do not include these permissions, so requests that reference a context fail until the token endpoint adds them. Managing contexts requires `+ai:admin+`. A token returned to the editor must never include this permission.
-====
+==== Chat default sources can now be defined inline
+// #TINYMCE-15296
 
-For information on the Context Library, see xref:tinymceai-context-library.adoc[Context Library]. For the permissions, see xref:tinymceai-permissions.adoc#context-library-permissions[Context Library permissions].
+Previously, each default source that xref:tinymceai.adoc#tinymceai_chat_fetch_sources[`+tinymceai_chat_fetch_sources+`] listed in `+defaults+` had to match the `+id+` of a source in the sources menu.
 
-[IMPORTANT]
-====
-Each context that the editor references requires the `+ai:contexts:<contextId>+` permission, or `+ai:contexts:*+`, in the JWT that the token endpoint returns. Existing token endpoints do not include these permissions, so requests that reference a context fail until the token endpoint adds them. Managing contexts requires `+ai:admin+`. A token returned to the editor must never include this permission.
-====
-
-For information on the Context Library, see xref:tinymceai-context-library.adoc[Context Library]. For the permissions, see xref:tinymceai-permissions.adoc#context-library-permissions[Context Library permissions].
+In {productname} {release-version}, a xref:tinymceai.adoc#standalone-default-sources[standalone default source] can be defined inline without listing it in the sources menu. A standalone default source is an object in `+defaults+` with its own `+id+`, `+label+`, and `+type+`, and can also set `+hidden+` or `+removable+`.
 
 ==== Default chat sources that fail to be added are now reported in the chat
 // #TINYMCE-15199

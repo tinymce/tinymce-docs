@@ -27,7 +27,7 @@ The `+tinymceai+` plugin references contexts. It does not create, list, or manag
 |A context source in Chat
 |xref:tinymceai.adoc#tinymceai_chat_fetch_sources[`+tinymceai_chat_fetch_sources+`] and xref:tinymceai.adoc#tinymceai_chat_fetch_source[`+tinymceai_chat_fetch_source+`]
 |The conversation the user adds it to, or every new conversation when listed in `+defaults+`
-|Yes
+|Yes, unless a default source sets `+hidden: true+`
 
 |The `+contexts+` property of a custom Quick Action
 |xref:tinymceai.adoc#tinymceai_quickactions_custom[`+tinymceai_quickactions_custom+`]
@@ -160,7 +160,7 @@ Each reference is authorized on its own: the user's token must grant the `+ai:co
 [[use-contexts-in-chat]]
 === Use contexts in Chat
 
-A context can be offered as a source in the **Add context source** menu of the Chat sidebar, next to files and web resources. Add a source with `+type: 'context'+` to xref:tinymceai.adoc#tinymceai_chat_fetch_sources[`+tinymceai_chat_fetch_sources+`], and return a <<context-references,context reference>> for that source from xref:tinymceai.adoc#tinymceai_chat_fetch_source[`+tinymceai_chat_fetch_source+`]. To attach a context to every new conversation, list its source ID in `+defaults+`.
+A context can be offered as a source in the **Add context source** menu of the Chat sidebar, next to files and web resources. Add a source with `+type: 'context'+` to xref:tinymceai.adoc#tinymceai_chat_fetch_sources[`+tinymceai_chat_fetch_sources+`], and return a <<context-references,context reference>> for that source from xref:tinymceai.adoc#tinymceai_chat_fetch_source[`+tinymceai_chat_fetch_source+`]. To attach a context to every new conversation, list its source ID in `+defaults+`, or add it to `+defaults+` as a standalone source that the sources menu does not list. A default context source can also hide its tag or stop users from removing it. See xref:tinymceai.adoc#sources-menu-default-sources[Sources menu default sources] and xref:tinymceai.adoc#standalone-default-sources[Standalone default sources].
 
 [source,js]
 ----
@@ -193,9 +193,14 @@ tinymce.init({
 });
 ----
 
-When a context source is selected, the user can remove it until the message is sent. After the message is sent, the context is locked to the conversation and cannot be removed, in the same way as an uploaded file. The context is included with every later message in that conversation.
+When a context source is selected, the user can remove it until the message is sent, unless it is a default source with `+removable: false+`. After the message is sent, the context is locked to the conversation and cannot be removed, in the same way as an uploaded file. The context is included with every later message in that conversation.
 
-When a conversation is reopened from xref:tinymceai-chat.adoc#chat-history[Chat history], each context that was attached in the Chat sidebar appears with the label it had when it was attached. Contexts that the AI service added through <<apply-contexts-automatically,`+autoApply+`>> do not appear. If a context, or a prompt or file that a reference names, has been deleted since, its label still appears, but trying to send a new message in that conversation fails with the error "The attachment couldn't be found. It may have been deleted. Start a new chat to continue."
+When a conversation is reopened from xref:tinymceai-chat.adoc#chat-history[Chat history], each context that was attached in the Chat sidebar appears with the label it had when it was attached. Default sources with `+hidden: true+`, and contexts that the AI service added through <<apply-contexts-automatically,`+autoApply+`>>, do not appear. If a context, or a prompt or file that a reference names, has been deleted since, its label still appears, but trying to send a new message in that conversation fails with the error "The attachment couldn't be found. It may have been deleted. Start a new chat to continue."
+
+[IMPORTANT]
+====
+Remove a context from `+defaults+` before deleting it. The plugin adds every default source to each new conversation, so after the context is deleted, messages in new conversations continue to fail. Users cannot remove a default source that is hidden or has `+removable: false+`. For a hidden source, the error also refers to an attachment that users cannot see. See <<change-or-remove-a-context,Change or remove a context>>.
+====
 
 A whole-context reference and a reference to one item of the same context, when configured separately, are separate sources, and each appears as its own item.
 

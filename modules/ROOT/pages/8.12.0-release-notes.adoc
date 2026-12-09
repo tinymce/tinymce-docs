@@ -347,7 +347,7 @@ An earlier release of the AI service added the Context Library, which stores reu
 
 {productname} {release-version} integrates the Context Library with the **TinyMCE AI** plugin. The editor configuration can now reference contexts in Chat, custom Quick Actions, and integrator-defined Reviews, and the AI service attaches the prompts and files of each referenced context to the request:
 
-* **Chat**: xref:tinymceai.adoc#tinymceai_chat_fetch_sources[`+tinymceai_chat_fetch_sources+`] accepts sources with `+type: 'context'+`, and xref:tinymceai.adoc#tinymceai_chat_fetch_source[`+tinymceai_chat_fetch_source+`] can return a context reference. A context source can also be listed in `+defaults+` to attach it to every new conversation. Contexts used in a conversation appear with their labels when the conversation is reopened from Chat history.
+* **Chat**: xref:tinymceai.adoc#tinymceai_chat_fetch_sources[`+tinymceai_chat_fetch_sources+`] accepts sources with `+type: 'context'+`, and xref:tinymceai.adoc#tinymceai_chat_fetch_source[`+tinymceai_chat_fetch_source+`] can return a context reference. A context source can also be listed in `+defaults+` to attach it to every new conversation. Contexts used in a conversation, other than hidden default sources, appear with their labels when the conversation is reopened from Chat history.
 * **Custom Quick Actions**: actions of type `+action+` in xref:tinymceai.adoc#tinymceai_quickactions_custom[`+tinymceai_quickactions_custom+`], and the `+TinyMCEAIQuickActionCustom+` command, accept a `+contexts+` property.
 * **Integrator-defined reviews**: reviews of type `+simple+`, `+list+`, and `+input+` in xref:tinymceai.adoc#integrator-defined-reviews[`+tinymceai_reviews+`] accept a `+contexts+` property.
 
@@ -359,6 +359,22 @@ Each context that the editor references requires the `+ai:contexts:<contextId>+`
 ====
 
 For information on the Context Library, see xref:tinymceai-context-library.adoc[Context Library]. For the permissions, see xref:tinymceai-permissions.adoc#context-library-permissions[Context Library permissions].
+
+==== Chat default sources can now be hidden or made non-removable
+// #TINYMCE-15292, #TINYMCE-15298, #TINYMCE-15360, #TINYMCE-15361
+
+Previously, every default source that xref:tinymceai.adoc#tinymceai_chat_fetch_sources[`+tinymceai_chat_fetch_sources+`] listed in `+defaults+` appeared as a tag in the Chat sidebar, and users could remove it from the conversation.
+
+In {productname} {release-version}, an item in `+defaults+` can also be an object that sets `+hidden+`, `+removable+`, or both for the source. The object can refer to a xref:tinymceai.adoc#sources-menu-default-sources[sources menu default source] or define a xref:tinymceai.adoc#standalone-default-sources[standalone default source].
+
+With `+hidden: true+`, the plugin still sends the source to the AI service, but shows no tag in the Chat sidebar or in xref:tinymceai-chat.adoc#chat-history[Chat history]. With `+removable: false+`, users cannot remove the source from the conversation.
+
+==== Chat default sources can now be defined inline
+// #TINYMCE-15296
+
+Previously, each default source that xref:tinymceai.adoc#tinymceai_chat_fetch_sources[`+tinymceai_chat_fetch_sources+`] listed in `+defaults+` had to match the `+id+` of a source in the sources menu.
+
+In {productname} {release-version}, a xref:tinymceai.adoc#standalone-default-sources[standalone default source] can be defined inline without listing it in the sources menu. A standalone default source is an object in `+defaults+` with its own `+id+`, `+label+`, and `+type+`, and can also set `+hidden+` or `+removable+`.
 
 ==== Default chat sources that fail to be added are now reported in the chat
 // #TINYMCE-15199

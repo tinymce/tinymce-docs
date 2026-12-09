@@ -346,6 +346,15 @@ For information on the **Revision History** plugin, see: xref:revisionhistory.ad
 
 The {productname} {release-version} release includes an accompanying release of the **Suggested Edits** premium plugin.
 
+**Suggested Edits** includes the following fix.
+
+==== The page scrolled down to the editor on load when the Suggested Edits view started open
+// #TINYMCE-15059
+
+Previously, when the xref:suggestededits.adoc#view_show[`+view_show+`] option opened the Review edits view as the editor loaded, the page scrolled down to the editor sidebar. On a page with several such editors, the page scrolled to the last editor, so users saw the lower part of the page instead of the top.
+
+In {productname} {release-version}, the Review edits view scrolls only its own card list to keep the selected card visible, and the page no longer scrolls. A page with an editor that opens the Review edits view on load stays at the top.
+
 **Suggested Edits** includes the following improvements and fixes.
 
 ==== Suggested Edits cards now show a generated avatar when a user's avatar is empty or fails to load
@@ -395,6 +404,18 @@ For information on the **Suggested Edits** plugin, see: xref:suggestededits.adoc
 === TinyMCE AI
 
 The {productname} {release-version} release includes an accompanying release of the **TinyMCE AI** premium plugin.
+
+**TinyMCE AI** includes the following fix.
+
+==== Moving to a review suggestion could scroll the whole page to its card, not just the review sidebar
+// #TINYMCE-15059
+
+Previously, when a user selected a suggestion in the editor content or in the Review sidebar, the whole page could scroll to the suggestion card instead of only the card list in the sidebar. The page could move away from the part of the document the user was reading.
+
+In {productname} {release-version}, the Review sidebar scrolls only its card list to the selected suggestion, and the page stays where it was.
+
+For information on the **TinyMCE AI** plugin, see: xref:tinymceai-review.adoc#review-sidebar-and-built-in-reviews[Review sidebar and built-in reviews].
+
 
 **TinyMCE AI** includes the following improvement and fixes.
 

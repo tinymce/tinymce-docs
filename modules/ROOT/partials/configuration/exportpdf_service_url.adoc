@@ -11,7 +11,7 @@ On-premises deployments require a Docker image version that supports the v2 API 
 ====
 
 [TIP]
-When using a custom host, set the `exportpdf_service_url` option in your {productname} configuration to match your host. For example, if your custom host is `mycustomhost.com`, set the URL to `https://mycustomhost.com/`.
+When using a custom host, set the `exportpdf_service_url` option in your {productname} configuration to match your host. For example, if your custom host is `mycustomhost.com`, set the URL to `https://mycustomhost.com/`. Do not add a path to the URL, because the {pluginname} plugin ignores it. For a service behind a path prefix, set the xref:#exportpdf-service-prefix[`+exportpdf_service_prefix+`] option.
 
 *Type:* `+String+`
 

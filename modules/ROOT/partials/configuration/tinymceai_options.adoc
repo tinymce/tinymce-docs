@@ -491,7 +491,7 @@ List a standalone default source in `+defaults+` as an object with the following
 * `+id+` (`+String+`): The source identifier, passed to xref:tinymceai.adoc#tinymceai_chat_fetch_source[`+tinymceai_chat_fetch_source+`] to fetch the source content.
 * `+label+` (`+String+`): The label shown on the source tag.
 * `+type+` (`+'web-resource'+`, `+'file'+`, or `+'context'+`): The source type.
-* `+hidden+` (optional `+Boolean+`, default `+false+`): When `+true+`, the plugin hides the source tag but still sends the source to the AI service as context. xref:tinymceai-chat.adoc#chat-history[Chat history] does not show the source either.
+* `+hidden+` (optional `+Boolean+`, default `+false+`): When `+true+`, the plugin hides the source tag but still sends the source to the AI service as context. xref:tinymceai-chat.adoc#chat-history[Chat history] does not show the source either. If a hidden source fails to load, the plugin logs the failure to the browser console.
 * `+removable+` (optional `+Boolean+`, default `+true+`): When `+false+`, the source tag has no **Remove tag** (**x**) button, so users cannot remove the source from the conversation.
 
 NOTE: Users cannot add a standalone default source again after removing it, because it is not listed in the sources menu. Set `+removable: false+` or `+hidden: true+` on standalone default sources that must stay in the context.

@@ -127,8 +127,8 @@ tinymce.activeEditor.windowManager.open({
   ],
   onTabChange: (dialogApi, details) => {
     // log the contents of details
-    console.log(details.newTabName);
-    console.log(details.oldTabName);
+    console.log(details.first);
+    console.log(details.second);
   }
 });
 ----

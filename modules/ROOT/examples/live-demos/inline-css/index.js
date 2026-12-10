@@ -6,6 +6,13 @@ tinymce.init({
   height: 500,
   content_css: 'writer',
   content_style: `
+    /* Shared docs demo styles. Use with content_css: 'writer'. */
+    .mce-content-body { color: #212529; line-height: 1.5; }
+    .mce-content-body :is(h1, h2, h3, h4, h5, h6) { font-weight: 600; line-height: 1.25; margin-block: 2rem 1rem; }
+    .mce-content-body a { color: #0969da; }
+    .mce-content-body figcaption { color: #59636e; }
+
+    /* Styles for this demo's email content */
     h1 { color: #1f5130; }
     .preheader { color: #6b7280; font-size: 14px; }
     .callout { background-color: #eef6ee; border-left: 4px solid #2f7d4a; padding: 4px 16px; }

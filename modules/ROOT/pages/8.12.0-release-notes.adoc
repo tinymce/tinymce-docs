@@ -203,6 +203,20 @@ The {productname} {release-version} release includes an accompanying release of 
 
 **Revision History** includes the following addition, improvements, and changes.
 
+==== Redesigned Revision History view with inline change highlighting and a Diff mode and Preview toggle
+// #TINYMCE-15065, #TINYMCE-15067, #TINYMCE-15110, #TINYMCE-15171
+
+Previously, the **Revision History** view replaced the editor toolbar, showed the *Restore this version* and *Close* buttons in the view header, and restored a revision as soon as *Restore this version* was selected.
+
+In {productname} {release-version}, the **Revision History** view has a new design:
+
+* The preview highlights added and removed content inline. A toggle at the bottom of the preview switches between *Diff mode*, which shows the changes, and *Preview*, which shows the revision content with the removed content hidden and added or modified content underlined in blue.
+* The *Restore this version* button appears on the selected revision card. Selecting it opens a confirmation dialog, and the revision is restored only after *Restore* is selected in the dialog.
+* The *Close* button is in the sidebar header.
+* The editor toolbar stays visible while the view is open.
+
+For information on the view, see xref:revisionhistory.adoc#how-it-works[How it works].
+
 ==== Custom revision tags can now take CSS classes
 // #TINYMCE-15330
 
@@ -225,20 +239,6 @@ In {productname} {release-version}, comparing revisions tracks page breaks, and 
 Previously, keyboard focus could not move to the preview in the **Revision History** view, so keyboard users could not scroll the preview or read a revision that was longer than the visible preview.
 
 In {productname} {release-version}, the preview can receive focus with the Tab key while a revision is selected. With focus on the preview, the arrow keys and Page Down scroll it. Tab and Shift+Tab move focus to the next and previous control in the view.
-
-==== Redesigned Revision History view with inline change highlighting and a Diff mode and Preview toggle
-// #TINYMCE-15065, #TINYMCE-15067, #TINYMCE-15110, #TINYMCE-15171
-
-Previously, the **Revision History** view replaced the editor toolbar, showed the *Restore this version* and *Close* buttons in the view header, and restored a revision as soon as *Restore this version* was selected.
-
-In {productname} {release-version}, the **Revision History** view has a new design:
-
-* The preview highlights added and removed content inline. A toggle at the bottom of the preview switches between *Diff mode*, which shows the changes, and *Preview*, which shows the revision content with the removed content hidden and added or modified content underlined in blue.
-* The *Restore this version* button appears on the selected revision card. Selecting it opens a confirmation dialog, and the revision is restored only after *Restore* is selected in the dialog.
-* The *Close* button is in the sidebar header.
-* The editor toolbar stays visible while the view is open.
-
-For information on the view, see xref:revisionhistory.adoc#how-it-works[How it works].
 
 ==== Custom `+revisionhistory_diff_classes+` class names now need `+__highlight+` and `+__hidden+` style rules
 // #TINYMCE-15065

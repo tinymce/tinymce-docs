@@ -288,6 +288,13 @@ Previously, an edit made inside another user's pending suggestion did not stay s
 
 In {productname} {release-version}, an edit made inside another user's pending suggestion is recorded as a separate suggestion. The new suggestion is attributed to the user who made the edit and is placed within the original suggestion, which stays whole. In the Review edits view, each change keeps its own card and its correct author, so a review shows who changed what.
 
+==== A suggestion on a block lost its feedback when the block contained another suggestion and other content was edited
+// #TINYMCE-15456
+
+Previously, when a suggested block, such as an inserted paragraph, contained a nested suggestion from another user, an edit made elsewhere in the document caused the block's suggestion to lose its feedback. When a user inserted several paragraphs together, the suggestion could also split into separate parts. Feedback left on the suggestion disappeared without warning, and the discussion attached to the change was lost.
+
+In {productname} {release-version}, a suggested block keeps its identity when it contains a suggestion from another user, regardless of where a user edits the document. Feedback on a suggested block stays attached while editing continues elsewhere, and a multi-paragraph insertion remains a single suggestion.
+
 ==== The page scrolled down to the editor on load when the Suggested Edits view started open
 // #TINYMCE-15059
 

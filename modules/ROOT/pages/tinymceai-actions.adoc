@@ -10,9 +10,9 @@
 Quick actions simplify routine content transformations by offering one-click AI-powered suggestions directly within the editor. This feature enhances speed, relevance, and usability, particularly for repeatable or simple tasks. For suggestions that change the document, the editor shows a preview and applies changes only after each suggestion is accepted or rejected. For actions that only open Chat with a pre-filled prompt, see xref:tinymceai-chat.adoc[Chat]. The API includes the ability to call default and optimized system actions, or to define your own.
 
 [[stateless-actions]]
-Preview transformations and Actions API calls are **stateless**: each invocation is independent and does not retain prior interactions, unlike ongoing xref:tinymceai-chat.adoc[Chat] conversations. Quick Actions that open Chat with a pre-filled prompt hand off to the Conversations API instead.
+Preview transformations and Actions API calls are **stateless**: each invocation is independent and does not retain prior interactions, unlike ongoing xref:tinymceai-chat.adoc[Chat] conversations. Quick Actions that open Chat with a pre-filled prompt hand off to the https://tinymceai.api.tiny.cloud/v1/docs#tag/Conversations[Conversations API] instead.
 
-The Quick Actions feature is available as part of the `+tinymceai+` plugin for {productname} and through the Actions API. This page covers both:
+The Quick Actions feature is available as part of the `+tinymceai+` plugin for {productname} and through the https://tinymceai.api.tiny.cloud/v1/docs#tag/Actions[Actions API]. This page covers both:
 
 * Plugin sections describe user-facing features and configuration (xref:tinymceai.adoc#options-quickactions[Quick Actions configuration]).
 * API sections cover REST API access (starting at xref:tinymceai-actions.adoc#actions-api[Actions API]).
@@ -113,7 +113,7 @@ Custom actions let integrators define whether each action opens Chat or shows a 
 
 By default, the Quick Actions feature includes several built-in actions that speed up the content editing process. All Quick Actions can be accessed through the menu button image:icons/ai-prompt.svg[Quick Actions icon,24px] (`tinymceai-quickactions`) or individually when selected by the integrator in the xref:toolbar-configuration-options.adoc[editor toolbar configuration]. Whole action categories can be added to the toolbar as well.
 
-Custom actions can be added to the list, and default actions can be removed or reordered by configuring `tinymceai_quickactions_menu`. See xref:tinymceai-actions.adoc#configuring-quick-actions-menu[Configuring Quick Actions menu].
+Custom actions can be added to the list, and default actions can be removed or reordered by configuring xref:tinymceai.adoc#tinymceai_quickactions_menu[`+tinymceai_quickactions_menu+`]. See xref:tinymceai-actions.adoc#configuring-quick-actions-menu[Configuring Quick Actions menu].
 
 [[quick-actions-reference-table]]
 The following table lists built-in Quick Actions. 
@@ -174,7 +174,7 @@ For system action endpoints, schemas, and streaming details, see the https://tin
 [[custom-actions]]
 == Custom Actions
 
-The `tinymceai_quickactions_custom` configuration property allows adding new commands to the Quick actions feature. The items can be of type `action` (a quick action that shows a preview of the editor content with AI suggestions so changes can be reviewed before applying) or type `chat` (which opens the chat interface for a conversation related to the prompt and selection). The `title` is used in the menu items, while the `prompt` is what is actually sent to the AI. The `model` is required for `action` type commands. Learn more about xref:tinymceai-actions.adoc#types-of-actions[types of actions].
+The xref:tinymceai.adoc#tinymceai_quickactions_custom[`+tinymceai_quickactions_custom+`] option allows adding new commands to the Quick actions feature. The items can be of type `action` (a quick action that shows a preview of the editor content with AI suggestions so changes can be reviewed before applying) or type `chat` (which opens the chat interface for a conversation related to the prompt and selection). The `title` is used in the menu items, while the `prompt` is what is actually sent to the AI. The `model` is required for `action` type commands. Learn more about xref:tinymceai-actions.adoc#types-of-actions[types of actions].
 
 [source,js]
 ----
@@ -208,16 +208,49 @@ tinymce.init({
 });
 ----
 
+[[custom-actions-context-library]]
+=== Using Context Library contexts in custom actions
+
+include::partial$misc/admon-requires-8.12v.adoc[]
+
+A custom action of type `+action+` can attach contexts from the xref:tinymceai-context-library.adoc[Context Library], such as a house style guide or a glossary, through its `+contexts+` property. The service adds the prompts and files of each context to the action. The `+prompt+` property is still required. Custom actions of type `+chat+` do not accept `+contexts+`. The token needs the `+ai:actions:custom+` permission and an `+ai:contexts:<contextId>+` permission for each context. See xref:tinymceai-permissions.adoc#context-library-permissions[Context Library permissions].
+
+[source,js]
+----
+tinymce.init({
+  selector: '#editor',
+  plugins: 'tinymceai',
+  toolbar: 'tinymceai-quickactions',
+  // Required for authentication. The token must grant ai:actions:custom and ai:contexts:house-style.
+  tinymceai_token_provider: () => {
+    return fetch('/api/token').then(r => r.text()).then(token => ({ token }));
+  },
+  tinymceai_quickactions_custom: [
+    {
+      title: 'Rewrite on-brand',
+      prompt: 'Rewrite the selected text so it follows the attached style guide.',
+      type: 'action',
+      model: 'agent-1',
+      contexts: [
+        { type: 'context', id: 'house-style' }
+      ]
+    }
+  ]
+});
+----
+
+Built-in Quick Actions do not accept `+contexts+`. To add a context to them, xref:tinymceai-context-library.adoc#apply-contexts-automatically[apply the context automatically]. See xref:tinymceai-context-library.adoc#use-contexts-in-quick-actions-and-reviews[Use contexts in Quick Actions and reviews].
+
 [[configuring-quick-actions-menu]]
 == Configuring Quick Actions menu
 
-Which actions appear in the Quick Actions menu can be configured by specifying the list of actions to include. The `tinymceai_quickactions_menu` configuration option controls the main menu items.
+Which actions appear in the Quick Actions menu can be configured by specifying the list of actions to include. The xref:tinymceai.adoc#tinymceai_quickactions_menu[`+tinymceai_quickactions_menu+`] option controls the main menu items.
 
 Sub-menus have their own configuration options:
 
-* `tinymceai_quickactions_chat_prompts`: Controls items in the **"Chat commands"** sub-menu
-* `tinymceai_quickactions_change_tone_menu`: Controls items in the **"Change tone"** sub-menu
-* `tinymceai_languages`: Controls languages in the **"Translate"** sub-menu
+* xref:tinymceai.adoc#tinymceai_quickactions_chat_prompts[`+tinymceai_quickactions_chat_prompts+`]: Controls items in the **"Chat commands"** sub-menu
+* xref:tinymceai.adoc#tinymceai_quickactions_change_tone_menu[`+tinymceai_quickactions_change_tone_menu+`]: Controls items in the **"Change tone"** sub-menu
+* xref:tinymceai.adoc#tinymceai_languages[`+tinymceai_languages+`]: Controls languages in the **"Translate"** sub-menu
 
 [source,js]
 ----
@@ -263,6 +296,8 @@ Built-in Quick Actions—including identifiers, descriptions, and whether each c
 
 To run a system action, use https://tinymceai.api.tiny.cloud/v1/docs#tag/Actions/operation/callSystemAction[Call a system action] with an `+actionName+` from the rows that have a checkmark in the **API** column of the table above. System actions use built-in prompts, so the request needs no prompt or model. The `+translate+` action also takes the target language in `+args.language+`. For the token scopes that each system action needs, see xref:tinymceai-permissions.adoc#actions-permissions[Actions permissions].
 
+The optional `+contexts+` array of a system action request references xref:tinymceai-context-library.adoc[Context Library] contexts. The built-in prompt stays in place, and the service adds the prompts and files of each context to it. Each referenced context requires the `+ai:contexts:<contextId>+` permission.
+
 For endpoint details, request and response schemas, authentication, and streaming behavior for system `actionName` calls, see https://tinymceai.api.tiny.cloud/v1/docs#tag/Actions[Actions API].
 
 [[actions-custom-actions-api]]
@@ -272,7 +307,9 @@ In addition to system actions, custom actions can be created for specific use ca
 
 Unlike system actions that use default identifiers, custom actions use a unified endpoint, https://tinymceai.api.tiny.cloud/v1/docs#tag/Actions/operation/callCustomAction[Call a custom action], where the transformation behavior is defined through a prompt parameter. See https://tinymceai.api.tiny.cloud/v1/docs#tag/Actions[Actions API] for the custom actions endpoint and implementation details.
 
-Custom actions require the `ai:actions:custom` permission and the permission for the requested model in the JWT token. See xref:tinymceai-permissions.adoc#actions-permissions[Actions permissions] and xref:tinymceai-permissions.adoc#model-permissions[Model permissions].
+A custom action request can also reference xref:tinymceai-context-library.adoc[Context Library] contexts in its `+contexts+` array. When the request references at least one context, the `+prompt+` parameter is optional: either `+prompt+` or `+contexts+` must be provided. This `+prompt+` is the instruction text of the custom action, not a `+promptId+` that refers to a prompt in a context. See xref:tinymceai-context-library.adoc#context-references-in-api-requests[Context references in API requests].
+
+Custom actions require the `ai:actions:custom` permission and the permission for the requested model in the JWT token. Each referenced context also requires the `+ai:contexts:<contextId>+` permission. See xref:tinymceai-permissions.adoc#actions-permissions[Actions permissions] and xref:tinymceai-permissions.adoc#model-permissions[Model permissions].
 
 [[actions-streaming]]
 === Streaming Responses
@@ -291,4 +328,5 @@ To record user feedback on a result, https://tinymceai.api.tiny.cloud/v1/docs#ta
 
 * xref:tinymceai-chat.adoc[AI Chat]: For interactive discussions with document analysis and context.
 * xref:tinymceai-review.adoc[AI Review]: For content quality analysis and improvement suggestions.
+* xref:tinymceai-context-library.adoc[Context Library]: For reusable prompts and reference files that Chat, Quick Actions, and Review can use.
 * xref:tinymceai-multi-editor.adoc[Multi-editor mode]: For sharing Chat, Review, and Quick Actions across several editors on one page.

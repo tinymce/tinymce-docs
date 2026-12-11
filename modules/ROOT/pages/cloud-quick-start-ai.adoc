@@ -5,25 +5,27 @@
 :keywords: quick start, ai, agent skill, agent skills, coding agent, mcp, model context protocol, claude code, cursor, codex, copilot, context7, kapa, cloud
 :productSource: cloud
 
-{productname} {productmajorversion} is a powerful and flexible rich text editor that can be embedded in web applications. This quick start covers how to add a {productname} editor to an application by installing the official https://github.com/tinymce/tinymce-ai-skills[{productname} agent skill] and letting an AI coding agent perform the setup.
+{productname} {productmajorversion} is a powerful and flexible rich text editor that can be embedded in web applications. This quick start covers a first-time setup with the {cloudname}: installing the official https://github.com/tinymce/tinymce-ai-skills[`+tinymce-setup+` agent skill] and letting an AI coding agent add a {productname} editor to an application. For a self-hosted installation, an existing editor, or an upgrade, see xref:tinymce-agent-skill.adoc[Using the {productname} agent skill].
 
 TIP: For the equivalent step-by-step setup without an AI coding agent, see the xref:cloud-quick-start.adoc[{cloudname} quick start guide].
 
 [[install-the-skill]]
-== Install the {productname} skill
+== Install the {productname} skills
 
-The official {productname} skill teaches an AI coding agent how to add {productname} to a project. From the project directory, install it into the agent (Claude Code, Codex, Cursor, GitHub Copilot, and others) with a single command:
+The official `+tinymce-setup+` skill teaches an AI coding agent how to add {productname} to a project, and the xref:tinymce-agent-skill.adoc[{productname} agent skill] handles the work after that. From the project directory, install both into the agent (Claude Code, Codex, Cursor, GitHub Copilot, and others) with a single command:
 
 [source,bash]
 ----
 npx skills add tinymce/tinymce-ai-skills
 ----
 
-The installer downloads the skill, detects the agents present in the project, and writes the skill to each. Cloning the repository beforehand is not required. The skill uses the open https://agentskills.io/[Agent Skills] format, so it works in any agent that supports that format.
+When the installer asks which skills to install, choose *Select All*, or press Ctrl+A, then press Enter. When an AI coding agent runs the command, it installs both skills without asking.
 
-Once installed, the skill loads on its own whenever the agent is asked to install, set up, configure, or troubleshoot {productname}. No extra prompting is required.
+The installer downloads the skills, detects the agents present in the project, and writes the skills to each. Cloning the repository beforehand is not required. The skills use the open https://agentskills.io/home[Agent Skills] format, so they work in any agent that supports that format.
 
-To install without the command-line interface, follow the per-agent instructions under *Manual installation* in the https://github.com/tinymce/tinymce-ai-skills[tinymce-ai-skills README]. Report guidance that is wrong, outdated, or missing from the skill by https://github.com/tinymce/tinymce-ai-skills/issues[opening an issue] in the same repository.
+Once installed, the skills load on their own whenever the agent is asked to install, set up, configure, or troubleshoot {productname}. No extra prompting is required.
+
+To install without the command-line interface, follow the per-agent instructions under *Manual installation* in the https://github.com/tinymce/tinymce-ai-skills[tinymce-ai-skills README]. Report guidance that is wrong, outdated, or missing from the skills by https://github.com/tinymce/tinymce-ai-skills/issues[opening an issue] in the same repository.
 
 [[add-the-editor]]
 == Add {productname} to an application
@@ -46,10 +48,22 @@ The result is an editor configured for the project at hand, rather than a generi
 
 include::partial$install/approve-domain-cloud.adoc[]
 
+[[install-the-tinymce-agent-skill]]
+== Keep working with the {productname} agent skill
+
+Once the editor is running, the {productname} agent skill installed alongside `+tinymce-setup+` handles all later work: adding features, moving to self-hosted, upgrading, and troubleshooting. It reuses what the setup established, so the agent does not ask again. If only `+tinymce-setup+` was selected during installation, add it with:
+
+[source,bash]
+----
+npx skills add tinymce/tinymce-ai-skills --skill tinymce
+----
+
+See xref:tinymce-agent-skill.adoc[Using the {productname} agent skill].
+
 [[connect-live-documentation]]
 == Configure further using live documentation
 
-Taking the configuration deeper, by adding plugins, tailoring toolbars and menus, or refining behavior against the current API, is more reliable when the agent reads the published documentation instead of relying on its training data. The sections below cover the main options; for all four, including the per-agent configuration files, see xref:ai-coding-agents.adoc[Connect AI agents to the documentation].
+Taking the configuration deeper, by adding plugins, tailoring toolbars and menus, or refining behavior against the current API, is more reliable when the agent reads the published documentation instead of relying on its training data. The table below covers the two MCP servers; for all four options, including the per-agent configuration files, see xref:ai-coding-agents.adoc[Connect AI agents to the documentation].
 
 Connect one of the following https://modelcontextprotocol.io/[Model Context Protocol] (MCP) servers:
 
@@ -61,7 +75,7 @@ Connect one of the following https://modelcontextprotocol.io/[Model Context Prot
 |Semantic search across the published {productname} documentation, returning relevant extracts with links to their source pages. For the per-agent configuration files, see xref:ai-coding-agents.adoc#connect-the-documentation-mcp-server[Connect the {productname} documentation MCP server].
 
 |https://context7.com/tinymce/tinymce-docs[Context7]
-|A general-purpose documentation MCP server. Point it at the `+/tinymce/tinymce-docs+` library to serve version-specific {productname} documentation to the agent. The skill checks for Context7 before generating code, so this is the server it uses when both are available. For the setup steps, see xref:ai-coding-agents.adoc#context7[Connect Context7].
+|A general-purpose documentation MCP server. Point it at the `+/tinymce/tinymce-docs+` library to serve version-specific {productname} documentation to the agent. The `+tinymce-setup+` skill checks for Context7 before generating code, so this is the server it uses when both are available. For the setup steps, see xref:ai-coding-agents.adoc#context7[Connect Context7].
 |===
 
 To connect the {productname} documentation MCP server, point the agent's MCP client at the following endpoint and complete the one-time OAuth sign-in:
@@ -80,6 +94,8 @@ ____
 Add the Table and Word Count plugins, and put a word counter in the status bar.
 ____
 
-Agents that do not support MCP can read the documentation as markdown or from the `+llms.txt+` files instead. See xref:ai-coding-agents.adoc#read-the-documentation-as-markdown[Read the documentation as markdown] and xref:ai-coding-agents.adoc#llms-txt-files[llms.txt files].
+With the xref:#install-the-tinymce-agent-skill[{productname} agent skill] installed, the agent adds each plugin together with its toolbar button and any option the plugin requires, leaves the rest of the configuration as it is, and runs the skill's checks before reporting back.
+
+Agents that do not support MCP can read the documentation as markdown, starting from `+AGENTS.md+`, or from the `+llms.txt+` files instead. See xref:ai-coding-agents.adoc#read-the-documentation-as-markdown[Read the documentation as markdown] and xref:ai-coding-agents.adoc#llms-txt-files[Documentation files for AI tools].
 
 include::partial$misc/quickstart-next-steps.adoc[]

@@ -1,0 +1,39 @@
+= Accessibility
+:navtitle: Accessibility
+:description_short: An overview of the {productname} accessibility pages, and when to use each one.
+:description: An overview of the {productname} accessibility pages: configuration options, the accessible navigation guide, keyboard shortcuts, and accessibility conformance.
+:keywords: accessibility, a11y, keyboard navigation, screen reader, conformance, VPAT, WCAG
+
+{productname} follows the WAI-ARIA specification, and works with keyboard navigation and screen readers. These pages cover the accessibility of the editor's user interface.
+
+To check the accessibility of the content that users create, use the xref:a11ychecker.adoc[Accessibility Checker] plugin.
+
+[cols="1,1"]
+|===
+
+a|
+[.lead]
+xref:accessibility.adoc[Accessibility options]
+
+Configure keyboard and screen reader support, with options such as `+a11y_advanced_options+`, `+highlight_on_focus+` and `+iframe_aria_text+`.
+
+a|
+[.lead]
+xref:tinymce-and-screenreaders.adoc[Accessible navigation guide]
+
+How users move around the editor with a keyboard or a screen reader: the menu bar, toolbar, element path, dialogs and notifications.
+
+a|
+[.lead]
+xref:keyboard-shortcuts.adoc[Keyboard shortcuts]
+
+Lists every keyboard shortcut in the editor, including the shortcuts that premium plugins add.
+
+a|
+[.lead]
+xref:accessibility-conformance.adoc[Accessibility conformance]
+
+Review {productname}'s conformance target, download the VPAT Accessibility Conformance Reports, and report an accessibility issue. 
+
+|===
+

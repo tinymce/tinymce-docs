@@ -402,7 +402,7 @@ tinymce.init({
       });
     }
   },
-  height: 'clamp(650px, 80vh, 1200px)',
+  height: '800px',
   icons: 'fancy-ai-icons',
   quickbars_selection_toolbar: 'tinymceai-quickactions ai-quickactions-improve-writing addcomment',
   body_class: 'tox-comments-visible', // Ensure comments show up on init

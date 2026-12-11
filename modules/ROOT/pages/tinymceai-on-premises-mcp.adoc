@@ -134,7 +134,7 @@ NOTE: The `pool` values are in milliseconds, while `options.callToolTimeout` is 
 [[mcp-admin-api]]
 === MCP server admin API
 
-In image version 1.2.0 and later, MCP servers can also be registered for one environment at runtime, without redeploying the container. Tokens for the admin endpoints need the `ai:admin` permission, and the service takes the environment from the token. See xref:tinymceai-on-premises-jwt.adoc#permissions-reference[Permissions reference], and for the endpoints, see https://tinymceai.api.tiny.cloud/v1/docs#tag/MCP-Server-Admin[MCP Server Admin] in the API reference.
+In image version 1.2.0 and later, MCP servers can also be registered for one environment at runtime, without redeploying the container. Tokens for the admin endpoints need the `ai:admin` permission, and the service takes the environment from the token. See xref:tinymceai-on-premises-jwt.adoc#permissions-reference[Permissions reference], and for the endpoints, see https://tinymceai.api.tiny.cloud/v1/docs#tag/MCP-Server-Admin[MCP Server Admin] in the API reference. {cloudname} uses the same API, which is the only way to connect MCP servers there. See xref:tinymceai-mcp.adoc[MCP servers].
 
 Servers defined in `MCP_SERVERS` and servers registered through the admin API share one namespace, and `MCP_SERVERS` takes priority:
 

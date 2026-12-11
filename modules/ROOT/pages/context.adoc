@@ -3,82 +3,105 @@
 :description: Adding the context property to UI components for {productname} {productmajorversion}
 :keywords: context, context property, context property for UI components, context property for buttons, context property for menu items, context property for UI components in {productname}
 
-The context property for UI components in {productname} enables dynamic activation or deactivation of buttons and menu items based on predefined or custom conditions.
+Many of {productname}'s UI components can take a `+context+` property. A component with a `+context+` is enabled when the context condition is met, and disabled when it is not. Use a built-in context, such as the editor mode, or register a custom one, for use cases like custom elements or application states like user roles.
+
+The property is available on toolbar buttons, menu items, dialog components, and other UI components. For the full list, see xref:where-to-use-context[Where to use the context property].
+
+[[context-syntax]]
+== Context syntax
+
+Contexts are referenced using the syntax: `+<identifier>:<value>+`.
+
+* `+identifier+` - the name of the context, used to look up registered contexts.
+* `+value+` - the condition passed to the context's xref:registering-a-context[predicate function] for evaluation.
+
+Some identifiers, such as `+any+` and `+editable+`, do not take a value. Use the identifier without a value.
+
+[NOTE]
+To negate any context, place `!` before the value, using the format: `+<identifier>:!<value>+`.
+
+[[built-in-contexts]]
+== Built-in contexts
+
+{productname} provides several built-in contexts:
+
+[cols="1,2,2"]
+|===
+|Identifier |Description |Values
+
+|`+any+`
+a|Always enabled, unless the editor is disabled with the xref:editor-important-options.adoc#disabled[`+disabled+`] option.
+a|None. Use `+any+` without a value.
+
+|`+mode+`
+a|Enabled when the editor is in the given mode.
+a|A mode name: `+design+`, `+readonly+`, or a custom mode registered with xref:apis/tinymce.editormode.adoc#register[`+editor.mode.register()+`].
+[role="example"]
+* `+mode:design+`: enabled only in design (default) mode.
+* `+mode:!readonly+`: enabled in every mode except readonly.
+
+|`+insert+`
+a|Enabled when the given element can be inserted as a child of the selected element. Uses xref:apis/tinymce.html.schema.adoc#isValidChild[`+editor.schema.isValidChild+`] to check.
+a|An element name.
+
+Example:
+[role="example"]
+* `+insert:p+`: enabled when a paragraph can be inserted at the selection.
+
+|`+formatting+`
+a|Enabled when the given format can be applied to the current selection. Uses xref:apis/tinymce.formatter.adoc#canApply[`+editor.formatter.canApply+`] to check.
+a|A format name.
+
+Example:
+[role="example"]
+* `+formatting:bold+`: enabled when bold can be applied to the selection.
+
+|`+editable+`
+a|Enabled when the current selection is editable. Uses xref:apis/tinymce.dom.selection.adoc#isEditable[`+editor.selection.isEditable+`] to check.
+a|None. Use `+editable+` without a value.
+|===
 
 [[registering-a-context]]
-== Registering a Context
+== Registering a context
 
-Methods for adding custom contexts are available in the UI Registry section of the editor API `+editor.ui.registry+`.
+The method for adding custom contexts is in the UI Registry section of the editor API:
 
-* `editor.ui.registry.addContext(identifier, predicate: (value: string) => boolean)`
+xref:apis/tinymce.editor.ui.registry.adoc#addContext[`+editor.ui.registry.addContext(identifier, predicate: (value: string) => boolean)+`]
 
-These methods accept two arguments:
+This method accepts two arguments:
 
 * `+identifier+` - a unique name for the context
 * `+predicate+` - a function that determines whether the context condition is met. It accepts a single string parameter and returns a boolean:
-** Parameter (string): The value provided in the context syntax (e.g., in 'mode:design', 'design' would be passed to the predicate).
+** Parameter (string): The value from the xref:context-syntax[context syntax]. For example, in `+role:editor+`, `+editor+` is passed to the predicate.
 ** Return value (boolean): Returns true if the condition is met (the component should be enabled); otherwise, returns false.
 
 .Example
 [source,js]
 ----
-setup: (editor) => {
-  editor.ui.registry.addContext('mode', (value: string) => {
-    return value === editor.mode.get();
-  });
-}
+const userRole = 'editor'; // Set by your application.
+
+tinymce.init({
+  selector: 'textarea',
+  setup: (editor) => {
+    // Register a custom context with the identifier 'role'.
+    editor.ui.registry.addContext('role', (value) => {
+      return value === userRole;
+    });
+
+    // This button is only enabled when the context 'role:editor' is met.
+    editor.ui.registry.addButton('publish', {
+      text: 'Publish',
+      context: 'role:editor',
+      onAction: () => {
+        console.log('Published');
+      }
+    });
+  }
+});
 ----
 
-[[context-syntax]]
-== Context Syntax
-
-Contexts are specified using the syntax: `+<key>:<value>+`.
-
-* `+key+` - the type of context, used to look up registered contexts.
-* `+value+` - the condition passed to the predicate function for evaluation.
-
-[NOTE]
-To negate any context, place `!` before the value, using the format: `+<key>:!<value>+`.
-
-[[built-in-contexts]]
-== Built-in Contexts
-
-{productname} provides several built-in contexts:
-
-[cols="1,2"]
-|===
-|Name |Description
-
-|`+any+`
-a|
-This context is always enabled, regardless of the editor's state.
-
-|`+mode:<mode_name>+`
-a|
-This context is used to enable or disable UI components based on the editor's current mode.
-[role="example"]
-* `+mode:design+`: Enabled only in design mode.
-* `+mode:readonly+`: Enabled only in readonly mode.
-
-|`+insert:<element_name>+`
-a|
-This context determines if a specific child element can be inserted at the current selection. It uses `+editor.schema.isValidChild+` to check if the specified element and its child are valid.
-[role="example"]
-* `+insert:p+`: Enabled if a paragraph can be inserted at the current selection.
-
-|`+formatting:<format_name>+`
-a|
-This context checks if a specific format can be applied to the current selection, using `+editor.formatter.canApply+`.
-[role="example"]
-* `+formatting:bold+`: Enabled if bold formatting can be applied to the current selection.
-
-|`+editable+`
-a|
-This context checks if the current selection is editable using `+editor.selection.isEditable+`.
-|===
-
 [[using-context-in-ui-components]]
-== Using Context in UI Components
+== Using context in UI components
 
 To utilize the context in a UI component, apply the `+context+` property.
 
@@ -96,14 +119,51 @@ setup: (editor) => {
 }
 ----
 
-[[state-updates]]
-== State Updates
-The following events trigger state updates for UI components:
+If a UI component does not set `+context+`, it uses `+mode:design+`. This means it is enabled when the editor is in design mode, which is the default mode. If the context identifier cannot be understood, such as if the identifier is misspelled, the component falls back to `+mode:design+`.
 
-[NOTE]
-During these updates, UI components re-evaluate their contexts and adjust their enabled or disabled state as needed:
+The `+enabled+` option on a UI component also affects this. A component with `+enabled: false+` is disabled when it is first shown, even if the component's context is met.
+
+When the editor is disabled due to the xref:editor-important-options.adoc#disabled[`+disabled+`] option being set to `+true+`, all UI components that use `+context+` are disabled, including components set to `+any+`.
+
+[[where-to-use-context]]
+== Where to use the context property
+
+When creating custom UI components, these components accept the `+context+` property. The default value of `+context+` is `+mode:design+` for all of them, except where noted.
+
+[cols="1,2"]
+|===
+|UI component |Where it is set
+
+|Toolbar buttons
+a|All five types: xref:custom-basic-toolbar-button.adoc[basic], xref:custom-toggle-toolbar-button.adoc[toggle], xref:custom-menu-toolbar-button.adoc[menu], xref:custom-split-toolbar-button.adoc[split], and xref:custom-group-toolbar-button.adoc[group] toolbar buttons.
+
+|Menu items
+a|xref:custom-basic-menu-items.adoc[Basic], xref:custom-nested-menu-items.adoc[nested], and xref:custom-toggle-menu-items.adoc[toggle] menu items, and the choice menu items in a split button's menu.
+
+|Context toolbars and forms
+a|The `+launch+` button of a xref:contexttoolbar.adoc[context toolbar]. The buttons, toggle buttons, and `+launch+` button of a xref:contextform.adoc[context form].
+
+|Views
+a|The buttons and toggle buttons of a xref:custom-view.adoc[view]. A button group does not have a `+context+` property. Set `+context+` on each button in the group.
+
+|Dialog body components
+a|`+button+`, `+checkbox+`, `+collection+`, `+colorinput+`, `+dropzone+`, `+input+`, `+listbox+`, `+selectbox+`, `+sizeinput+`, `+textarea+`, and `+urlinput+`. See xref:dialog-components.adoc[Body components].
+
+|Dialog footer
+a|xref:dialog-footer-buttons.adoc[Footer buttons], and the toggle menu items in a footer menu button. Cancel buttons always use `+any+`, whatever `+context+` is set to.
+
+|Autocompleter items
+a|xref:autocompleter.adoc[Autocompleter] items, including card menu items, always use `+mode:design+`.
+|===
+
+[[state-updates]]
+== State updates
+The following events trigger state updates for UI components. During these updates, UI components re-evaluate the `+context+` property and are enabled or disabled as needed:
 
 . `NodeChange`: Triggered when the selected node within the editor content changes.
 * Affects: All contexts except mode, including formatting, editable, insert, and custom contexts.
 . `SwitchMode`: Triggered when the editor's mode is changed.
 . `init`: Triggered when the editor is fully initialized.
+. `DisabledStateChange`: Triggered when the editor's disabled state changes, such as when the xref:editor-important-options.adoc#disabled[`+disabled+`] option is set. When the editor is enabled again, a `NodeChange` is also triggered.
+
+For details of these events, see xref:events.adoc#editor-core-events[Editor core events].

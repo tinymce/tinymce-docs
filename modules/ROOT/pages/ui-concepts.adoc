@@ -1,0 +1,48 @@
+= Custom UI concepts
+:navtitle: Concepts
+:description: Concepts that apply to many {productname} custom UI components, such as registering components, onSetup, enabling and disabling, icons, and text.
+:keywords: custom ui, ui components, concepts, ui registry, onSetup, context, icons, tooltip, translation
+
+The API system for creating custom UI compoents has several core concepts. These apply to many if not all UI components, and cover registering UI components, managing state, setting icons and text, accessibility labels, keyboard navigation, and more.
+
+[cols="1,1"]
+|===
+
+a|
+[.lead]
+xref:ui-concepts-registering.adoc[Registering components]
+
+Register components with the UI registry in the `+setup+` callback option or a custom plugin. Then place them in the editor by identifier.
+
+a|
+[.lead]
+xref:ui-concepts-setup-and-api.adoc[Setup and instance API]
+
+Use `+onSetup+` to set up a component when the editor is rendered. Use the component's instance API to change the component's state.
+
+a|
+[.lead]
+xref:context.adoc[Enabling and disabling components]
+
+Use the `+context+` property to set when a component is enabled, based on built-in or custom conditions.
+
+a|
+[.lead]
+xref:ui-concepts-built-in.adoc[Built-in functionality]
+
+What custom components get automatically: accessibility, keyboard navigation, translation, enabled state, and styling.
+
+a|
+[.lead]
+xref:ui-concepts-icons.adoc[Icons]
+
+Use icons from the icon pack, a custom icon pack, or `+addIcon+`.
+
+a|
+[.lead]
+xref:ui-concepts-text.adoc[Text, tooltips, and translation]
+
+Set the text, tooltips, and shortcut labels of components, and translate them.
+
+
+|===

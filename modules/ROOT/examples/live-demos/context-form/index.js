@@ -1,60 +1,71 @@
 tinymce.init({
   selector: 'textarea#context-form',
-  height: 300,
+  height: 250,
+  menubar: false,
+  plugins: 'link',
+  toolbar: 'undo redo | bold italic',
   setup: (editor) => {
-    const isAnchorElement = (node) => {
-      return node.nodeName.toLowerCase() === 'a' && node.href;
-    }
+    const getLink = () => editor.dom.getParent(editor.selection.getNode(), 'a[href]');
+    let openInNewTab = false;
 
-    const getAnchorElement = () => {
-      const node = editor.selection.getNode();
-      return isAnchorElement(node) ? node : null;
-    };
-
-    editor.ui.registry.addContextForm('link-form', {
-      launch: {
-        type: 'contextformtogglebutton',
-        icon: 'link'
-      },
+    // Context form: shown when the cursor is in a link.
+    // The `launch` option also registers a `form:linkform` button, used in the context toolbar below.
+    editor.ui.registry.addContextForm('linkform', {
+      launch: { type: 'contextformbutton', icon: 'link', tooltip: 'Add link' },
       label: 'Link',
-      predicate: isAnchorElement,
+      predicate: (node) => node.nodeName.toLowerCase() === 'a' && node.hasAttribute('href'),
       placeholder: 'https://www.example.com',
       initValue: () => {
-        const elm = getAnchorElement();
-        return !!elm ? elm.href : '';
+        const link = getLink();
+        openInNewTab = link !== null && link.target === '_blank';
+        return link ? link.getAttribute('href') : '';
       },
       commands: [
         {
-          type: 'contextformtogglebutton',
-          icon: 'link',
-          tooltip: 'Link',
+          type: 'contextformbutton',
+          icon: 'checkmark',
+          tooltip: 'Apply link',
           primary: true,
-          onSetup: (buttonApi) => {
-            buttonApi.setActive(!!getAnchorElement());
-            const nodeChangeHandler = () => {
-              buttonApi.setActive(!editor.readonly && !!getAnchorElement());
-            };
-            editor.on('nodechange', nodeChangeHandler);
-            return () => editor.off('nodechange', nodeChangeHandler)
-          },
           onAction: (formApi) => {
-            const value = formApi.getValue();
-            console.log('Save link clicked with value: ' + value);
+            editor.execCommand('mceInsertLink', false, {
+              href: formApi.getValue(),
+              target: openInNewTab ? '_blank' : null
+            });
             formApi.hide();
           }
         },
         {
+          // A toggle button keeps an on or off state.
           type: 'contextformtogglebutton',
+          icon: 'new-tab',
+          tooltip: 'Open in a new tab',
+          onSetup: (buttonApi) => {
+            buttonApi.setActive(openInNewTab);
+            return () => {};
+          },
+          onAction: (formApi, buttonApi) => {
+            openInNewTab = !buttonApi.isActive();
+            buttonApi.setActive(openInNewTab);
+          }
+        },
+        {
+          type: 'contextformbutton',
           icon: 'unlink',
           tooltip: 'Remove link',
-          active: false,
           onAction: (formApi) => {
-            console.log('Remove link clicked');
+            editor.execCommand('unlink');
             formApi.hide();
           }
         }
       ]
     });
-  },
-  content_style: 'body { font-family:Helvetica,Arial,sans-serif; font-size:16px }'
+
+    // Context toolbar: shown when text outside a link is selected.
+    editor.ui.registry.addContextToolbar('addlink', {
+      predicate: () => !editor.selection.isCollapsed() && getLink() === null,
+      items: 'form:linkform',
+      position: 'selection',
+      scope: 'node'
+    });
+  }
 });

@@ -6,6 +6,11 @@
 
 A context toolbar can only contain either buttons that are defined for a normal toolbar, or buttons specifically registered for launching a xref:contextform.adoc[ContextForm]. The buttons comes as a list of strings, where each string is a registered name of a button.
 
+[[interactive-example]]
+== Interactive example
+
+liveDemo::context-toolbar[height="350"]
+
 == Registering a context toolbar
 
 A context toolbar is registered by calling the `+addContextToolbar+` API in the registry. The specification is as follows:
@@ -20,12 +25,6 @@ A context toolbar is registered by calling the `+addContextToolbar+` API in the 
 |===
 
 include::partial$context/positioning.adoc[]
-
-== Example configuration
-
-This example shows how the quickbars plugin adds the standard selection context toolbar and an example of a custom toolbar for image alignment. The context toolbar will show whenever any content is selected.
-
-liveDemo::context-toolbar[height="600", tab="js"]
 
 [[add-labels-and-groups-for-context-toolbar-buttons]]
 == Add labels and groups for context toolbar buttons
@@ -88,7 +87,7 @@ tinymce.init({
 });
 ----
 
-liveDemo::context-toolbar-labels[height="600", tab="js"]
+The xref:interactive-example[interactive example] at the top of this page shows a group with a `+label+`, a group with a `+name+`, and a second-level toolbar with the `+navigateback+` button.
 
 == Launching a context toolbar programmatically
 

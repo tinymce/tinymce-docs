@@ -8,7 +8,7 @@ A nested menu item is a menu item with a submenu. Registering a submenu this way
 [cols="1,2,1,4",options="header"]
 |===
 |Name |Value |Requirement |Description
-|text |string |optional |Text to display if no icon is found.
+|text |string |optional |Text to display in the menu item. When `+icon+` is also set, the menu item shows both.
 |icon |string |optional |
 include::partial$misc/admon-predefined-icons-only.adoc[]
 |value |string |optional |A value to associate with the menu item.
@@ -50,4 +50,9 @@ tinymce.init({
 });
 ----
 
-include::partial$misc/onSetup.adoc[]
+[[using-onsetup]]
+== Using `+onSetup+`
+
+`+onSetup+` runs when the menu item is rendered, each time the parent menu is opened. It returns a function that runs when the menu item is destroyed. Use that function to unbind any event listeners that `+onSetup+` bound.
+
+For details and an example, see xref:ui-concepts-setup-and-api.adoc#using-onsetup[Setup and instance API].

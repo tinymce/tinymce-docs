@@ -1,20 +1,34 @@
 tinymce.init({
   selector: 'textarea#context-toolbar',
-  height: 350,
+  height: 250,
+  menubar: false,
+  toolbar: 'undo redo | bold italic | blockquote',
   setup: (editor) => {
-    editor.ui.registry.addContextToolbar('imagealignment', {
-      predicate: (node) => node.nodeName.toLowerCase() === 'img',
-      items: 'alignleft aligncenter alignright',
-      position: 'node',
-      scope: 'node'
-    });
-
+    // Shown when text is selected. The buttons are in two groups:
+    // `label` shows text before the group's buttons, and `name` is the group's accessible name.
     editor.ui.registry.addContextToolbar('textselection', {
-      predicate: (node) => !editor.selection.isCollapsed(),
-      items: 'bold italic | blockquote',
+      predicate: () => !editor.selection.isCollapsed(),
+      items: [
+        { label: 'Format', items: [ 'bold', 'italic', 'underline' ] },
+        { name: 'More formatting', items: [ 'moreformats' ] }
+      ],
       position: 'selection',
       scope: 'node'
     });
-  },
-  content_style: 'body { font-family:Helvetica,Arial,sans-serif; font-size:16px }'
+
+    // A second-level toolbar, opened from the More button above.
+    // `navigateback` returns to the first toolbar.
+    editor.ui.registry.addContextToolbar('moreformats', {
+      launch: { text: 'More' },
+      items: 'navigateback strikethrough superscript subscript'
+    });
+
+    // Shown when the cursor is in a quote.
+    editor.ui.registry.addContextToolbar('quote', {
+      predicate: (node) => editor.dom.getParent(node, 'blockquote') !== null,
+      items: 'alignleft aligncenter alignright | blockquote',
+      position: 'node',
+      scope: 'node'
+    });
+  }
 });

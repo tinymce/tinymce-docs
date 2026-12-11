@@ -1,88 +1,75 @@
-= User interface components
-:navtitle: Creating custom UI components
-:description: The configurable UI components available for customization.
-:keywords: toolbar toolbarbuttons buttons toolbarbuttonsapi
+= Custom UI
+:navtitle: Custom UI
+:description: Create custom toolbar buttons, menu items, dialogs, contextual UI, and other UI components for {productname}.
+:keywords: custom ui, ui components, toolbar buttons, menu items, dialogs, context toolbar, autocompleter, notifications, sidebar, view, annotations
 :title_nav: UI components
 :type: folder
 
 
-// 2 Columns, both asciidoc
-[cols=2*a]
+
+Use the {productname} UI API to add custom toolbar buttons, menu items, dialogs, and other UI to the editor. Custom UI components get the same accessibility, keyboard navigation, and translation as the editor's own UI. See xref:ui-concepts-built-in.adoc[Built-in functionality].
+
+[cols="1,1"]
 |===
 
-|
+a|
+[.lead]
+xref:ui-concepts.adoc[Concepts]
+
+Concepts that apply to all custom UI components: registering components, `+onSetup+` and instance APIs, enabling and disabling, icons, text, and built-in functionality.
+
+a|
 [.lead]
 xref:custom-toolbarbuttons.adoc[Toolbar buttons]
 
-Add a custom buttons to the {productname} toolbar.
+Basic, toggle, menu, split, and group buttons for the toolbar and context toolbars.
 
-|
+a|
 [.lead]
-xref:creating-custom-menu-items.adoc[Custom menu items]
+xref:creating-custom-menu-items.adoc[Menu items]
 
-This section demonstrates different types of menu items.
+Basic, nested, and toggle menu items for menubar menus and the context menu.
 
-|
+a|
 [.lead]
-xref:dialog.adoc[Dialog]
+xref:dialog.adoc[Dialogs]
 
-An overview of {productname} dialogs and how to create custom dialogs.
+Pop-ups with a header, a body, and a footer, opened with `+editor.windowManager.open()+`. URL dialogs load an external web page instead.
 
-|
+a|
 [.lead]
-xref:dialog-components.adoc[Dialog components]
+xref:contextual-ui.adoc[Contextual UI]
 
-A reference list of all {productname} dialog components.
+Context toolbars, context forms, and context menus, which show only when they are relevant to where the user is in the content.
 
-|
-[.lead]
-xref:urldialog.adoc[URL dialog]
-
-URL dialogs are a {productname} UI component used to display an external page.
-
-|
-[.lead]
-xref:autocompleter.adoc[Autocompleter]
-
-Add a custom autocompleter to {productname} {productmajorversion}.
-
-|
-[.lead]
-xref:creating-custom-notifications.adoc[Notifications]
-
-Learn how to make custom notifications.
-
-|
+a|
 [.lead]
 xref:customsidebar.adoc[Sidebars]
 
-Introducing sidebar panel creation.
+A panel in the editor for extra tools. Registering a sidebar also creates a toolbar button that opens and closes it.
 
-|
+a|
+[.lead]
+xref:autocompleter.adoc[Autocompleter]
+
+Suggestions shown while the user types, after a trigger string such as `+:+`.
+
+a|
+[.lead]
+xref:creating-custom-notifications.adoc[Notifications]
+
+Messages for users, opened with `+editor.notificationManager.open()+`. Set the text, type, timeout, icon, and a progress bar.
+
+a|
 [.lead]
 xref:custom-view.adoc[Views]
 
-How to create a custom view in TinyMCE.
+A custom view that replaces the editor while it is shown. Show and hide it with the `+ToggleView+` command.
 
-|
+a|
 [.lead]
-xref:contextform.adoc[Context forms]
+xref:annotations.adoc[Annotations]
 
-Creating custom context forms for {productname} {productmajorversion}.
-
-|
-[.lead]
-xref:contextmenu.adoc[Context menus]
-
-Creating custom context menus for {productname} {productmajorversion}.
-
-|
-[.lead]
-xref:contexttoolbar.adoc[Context toolbars]
-
-Creating custom context toolbars for {productname} {productmajorversion}.
-
-// Empty cell to even out rows
-// | 
+Mark parts of the content with annotations, and add, change, or remove them with the Annotations API.
 
 |===

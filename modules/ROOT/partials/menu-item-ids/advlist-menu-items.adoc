@@ -1,8 +1,8 @@
 [cols="1,1,2",options="header"]
 |===
 |Menu item identifier |xref:menus-configuration-options.adoc#example-the-tinymce-default-menu-items[Default Menu Location] |Description
-|`+bullist+` |Format |Formats the current selection as a bullet list with dropdown options for different bullet styles.
-|`+numlist+` |Format |Formats the current selection as a numbered list with dropdown options for different number styles.
+|`+bullist+` |Format |Opens a grid of the bullet styles set by the xref:advlist.adoc#advlist_bullet_styles[`+advlist_bullet_styles+`] option, and formats the current selection as a bullet list in the selected style. Available in {productname} 8.12 and later.
+|`+numlist+` |Format |Opens a grid of the number styles set by the xref:advlist.adoc#advlist_number_styles[`+advlist_number_styles+`] option, and formats the current selection as a numbered list in the selected style. Available in {productname} 8.12 and later.
 |===
 
-NOTE: The {pluginname} plugin extends the core list menu items in the *Format* menu by adding dropdown functionality that allows users to select from different list styles. These menu items are provided by the core `+lists+` plugin, but the dropdown functionality is added by the {pluginname} plugin.
+NOTE: The {pluginname} plugin extends the `+bullist+` and `+numlist+` menu items of the `+lists+` plugin with a grid of list styles. Selecting the style of the current list removes the list. When the option for a list type sets only one style, the menu item for that list type applies the style without showing a grid.

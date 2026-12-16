@@ -148,7 +148,7 @@ Conversations and Document Processing requests use servers connected either way.
 [[mcp-resources]]
 === MCP resources
 
-An MCP server can publish resources, such as documents and files, as well as tools. The AI service calls the tools of a connected server, but it does not offer the resources to the model. In image version 1.1.0 and later, resources are used through the xref:tinymceai-api-overview.adoc#contexts[context library]:
+An MCP server can publish resources, such as documents and files, as well as tools. The AI service calls the tools of a connected server, but it does not offer the resources to the model. In image version 1.1.0 and later, resources are used through the xref:tinymceai-context-library.adoc[Context Library]:
 
 * Connect the MCP server through `+MCP_SERVERS+` or the <<mcp-admin-api,MCP server admin API>>.
 * Set `+mcpServerId+` to the server name when creating or updating a context. The resources of the server become file items of that context, alongside its prompts and uploaded files. Connecting a context to an unavailable server is rejected. Set `+mcpServerId+` to `+null+` in an update to disconnect the server.
@@ -565,7 +565,7 @@ Content-Type: application/json
 { "url": "https://example.com/page-to-fetch" }
 ----
 
-The {productname} editor sends this request when a user adds a link as a source in the Chat sidebar (the *Add context source* button, then *Link*), or selects an integrator-provided source that resolves to a URL (see xref:tinymceai.adoc#tinymceai_chat_fetch_sources[`+tinymceai_chat_fetch_sources+`]). A URL typed into the chat message itself does not trigger a fetch. Custom integrations must call this endpoint explicitly to trigger a page fetch.
+The {productname} editor sends this request when a user adds a link as a source in the Chat sidebar (the *Add context source* button, then *Link*), or selects an integrator-provided source that resolves to a URL (see xref:tinymceai.adoc#tinymceai_chat_fetch_sources[`+tinymceai_chat_fetch_sources+`]). A URL typed into the chat message itself does not trigger a fetch. Custom integrations must call this endpoint explicitly to trigger a page fetch, with a token that grants `+ai:conversations:context:urls+`. See xref:tinymceai-permissions.adoc#context-permissions[Conversation attachment permissions] and https://tinymceai.api.tiny.cloud/v1/docs#tag/Conversation-Web-Resources/operation/downloadWebResources[Download a web resource] in the API reference.
 
 The response is stored against the conversation. The `type` field in the scrape response must be `text/html` or `text/markdown`, and `data` must not be empty. Other MIME types (for example, `application/pdf`) and an empty `data` field are rejected with a `422 web-resource-download-error`.
 
@@ -696,7 +696,7 @@ For production clusters, the MCP server Deployments should have dedicated resour
 |MCP tools not appearing for a user after OAuth is configured
 |The user has not completed the authorization flow. OAuth connections are per user -- each user must authorize independently through `initialize` and `complete`. Check the connection status with `GET /v1/mcp/oauth/status`.
 
-|[[mcp-troubleshooting]]`initializeMcpOAuth` hangs for 60+ seconds with no response
+|[[mcp-troubleshooting]]The `initialize` call (`POST /v1/mcp/oauth/\{serverName}/initialize`) hangs for 60+ seconds with no response
 |The MCP server `url` in `MCP_SERVERS` does not return OAuth resource discovery metadata (https://datatracker.ietf.org/doc/html/rfc9728[RFC 9728]). The AI service sends an unauthenticated request to the URL and expects a `401` response with a `WWW-Authenticate` header containing a `resource_metadata` link. If the header is missing, the service hangs indefinitely. Verify the correct endpoint with: `curl -sI -X POST \https://mcp.example.com/endpoint -H "Content-Type: application/json"` and check for `resource_metadata` in the `WWW-Authenticate` header. Some MCP servers expose separate URLs for authenticated and OAuth-protected access. See <<mcp-oauth-url>>.
 |===
 

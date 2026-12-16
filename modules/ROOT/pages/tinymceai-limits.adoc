@@ -28,9 +28,11 @@ A request over a rate limit fails with HTTP status `+429 Too Many Requests+` and
 When the usage of an environment exceeds its limit for the current billing period, the service blocks the environment. Requests then fail with HTTP status `+403+` and the error code `+usage-limits-exceeded+`. The error body includes the environment ID and a `+data.usageExceededTo+` timestamp, and the `+action+` field asks to contact customer support or upgrade the plan. To track usage before the limit is reached, see xref:tinymceai-usage.adoc[Usage].
 
 [[context-limits]]
-== Context Limits
+== Conversation attachment limits
 
-Context limits control how much content can be attached to conversations to ensure AI models can process all information effectively. These limits vary by model based on their specific capabilities and processing requirements.
+Conversation attachment limits control how much content can be attached to conversations to ensure AI models can process all information effectively. These limits vary by model based on their specific capabilities and processing requirements.
+
+Files stored in the xref:tinymceai-context-library.adoc[Context Library] have their own limits. See xref:tinymceai-context-library.adoc#prompt-and-file-limits[Prompt and file limits]. Prompts and files from contexts, including xref:tinymceai-context-library.adoc#apply-contexts-automatically[automatically applied contexts], use part of the model context window on every request that uses them.
 
 [[file-limits]]
 === File Limits

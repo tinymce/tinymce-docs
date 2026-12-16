@@ -6,7 +6,7 @@ The {pluginname} plugin uses an HTML-to-DOCX converter service to generate Word 
 This option is **required** when configuring the {pluginname} plugin for `on-premise` setups. If you require access to this feature, please link:https://www.tiny.cloud/contact/[contact us]. For detailed instructions on deploying the {pluginname} service server-side component using Docker, refer to the xref:individual-import-from-word-and-export-to-word-on-premises.adoc[on-premises documentation].
 
 [TIP]
-When using a custom host, set the `exportword_service_url` option in your {productname} configuration to match your host. For example, if your custom host is `mycustomhost.com`, set the URL to `https://mycustomhost.com/`.
+When using a custom host, set the `exportword_service_url` option in your {productname} configuration to match your host. For example, if your custom host is `mycustomhost.com`, set the URL to `https://mycustomhost.com/`. Do not add a path to the URL, because the {pluginname} plugin ignores it. For a service behind a path prefix, set the xref:#exportword-service-prefix[`+exportword_service_prefix+`] option.
 
 *Type:* `+String+`
 

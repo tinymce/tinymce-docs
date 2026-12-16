@@ -1,0 +1,42 @@
+[[sidebar_type]]
+== `+sidebar_type+`
+
+include::partial$misc/admon-requires-8.12v.adoc[]
+
+This option sets how {productname} displays sidebars. With `+'static'+`, sidebars render inside the editor, next to the editable area. With `+'floating'+`, each sidebar renders as a panel that floats above the page and that a user can drag to a new position. For information on making a floating sidebar draggable, see xref:customsidebar.adoc#floating-sidebars[Floating sidebars].
+
+The option applies to every sidebar in the editor, including the sidebars of the xref:introduction-to-tiny-comments.adoc[Comments] and xref:tinymceai.adoc[{productname} AI] plugins and sidebars registered with `+addSidebar+`. {productname} cannot show one sidebar as floating and another as static in the same editor.
+
+When the option is set to `+'floating'+`, {productname} ignores the xref:customsidebar.adoc#resizable[`+resizable+`] property and the xref:customsidebar.adoc#sidebar_width[`+sidebar_width+`], xref:customsidebar.adoc#sidebar_min_width[`+sidebar_min_width+`], and xref:customsidebar.adoc#sidebar_max_width[`+sidebar_max_width+`] options. The xref:customsidebar.adoc#sidebar_show[`+sidebar_show+`] option works with both values.
+
+include::partial$misc/admon-iframe-only.adoc[]
+
+*Type:* `+String+`
+
+*Possible values:* `+'static'+`, `+'floating'+`
+
+*Default value:* `+'static'+`
+
+=== Example: using `+sidebar_type+`
+
+[source,js]
+----
+tinymce.init({
+  selector: 'textarea', // change this value according to your HTML
+  toolbar: 'mysidebar',
+  sidebar_type: 'floating',
+  setup: (editor) => {
+    editor.ui.registry.addSidebar('mysidebar', {
+      tooltip: 'My sidebar',
+      icon: 'comment',
+      onSetup: (api) => {
+        const header = document.createElement('div');
+        header.setAttribute('data-mce-floating-sidebar-handle', '');
+        header.textContent = 'My sidebar';
+        api.element().appendChild(header);
+        return () => {};
+      }
+    });
+  }
+});
+----

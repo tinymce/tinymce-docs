@@ -19,22 +19,21 @@ include::partial$misc/admon-iframe-only.adoc[]
 
 == How it works
 
-The {pluginname} view is accessible via either the `revisionhistory` toolbar button or menu button within the `View` menu.
+The {pluginname} view opens from the `revisionhistory` toolbar button or the {pluginname} menu item in the *View* menu. The editor toolbar stays visible while the view is open, and the editing controls are disabled until the view closes.
 
-The key components are:
+The view has two parts:
 
-1. In the {pluginname} view header, there are two buttons.
-* `Restore this version`: Sets the selected revision's content to the editor and closes the view. Note: the button is disabled for the `initial` and `draft` revisions.
-* `Close`: Closes the **Revision History** view.
-
-2. The readonly diff view presents the changes between the selected revision and its immediate predecessor, clearly highlighting for easy recognition. The changes are also color-coded for clarity:
-* Red: Removed content.
-* Green: New content.
-* Yellow: Content being modified. Modifications to HTML content implies attributes or formatting (e.g. bold, italic, etc.).
-3. The revisions sidebar displays all available document revisions. When a revision is selected, the diff view is updated accordingly.
+1. The revisions sidebar lists all available document revisions as cards. Selecting a card updates the preview. The *Close* button in the sidebar header closes the view.
+* The selected card shows a *Restore this version* button. Selecting it opens a confirmation dialog. Selecting *Restore* in the dialog sets the revision's content in the editor and closes the view. The button is disabled for the `initial` and `draft` revisions, and setting xref:revisionhistory_allow_restore[`+revisionhistory_allow_restore+`] to `+false+` hides it.
+2. The read-only preview shows the selected revision. A toggle at the bottom of the preview switches between two modes:
+* *Diff mode*: highlights the changes between the selected revision and its immediate predecessor, color-coded for clarity:
+** Green: New content.
+** Red, with a line through it: Removed content.
+** Blue: Modified content. Modifications to HTML content are changes to attributes or formatting, such as bold or italic.
+* *Preview*: shows the revision content with the removed content hidden, and added or modified content underlined in blue.
 
 [NOTE]
-The default highlighting colors can be customized using the xref:revisionhistory_css_url[`+revisionhistory_css_url+`] option.
+The default *Diff mode* colors come from the skin content CSS. The default stylesheet at xref:revisionhistory_css_url[`+revisionhistory_css_url+`] repeats them for editors that do not load the skin content CSS, such as editors with `+skin: false+`. A stylesheet set with `+revisionhistory_css_url+` replaces the default file and can override the skin colors.
 
 [NOTE]
 The {pluginname} plugin processes commented HTML as valid content but disregards it during the revision comparison process. Revisions containing only commented content appear as empty in the view.
@@ -110,7 +109,7 @@ The metadata is an `+Object+` that holds additional information about a revision
 |===
 | Field      | Type       | Required? | Description
 | `+source+` | `+string+` | optional  | The origin of the revision's content. A value of `+'ai'+` marks the revision as AI-assisted and displays an AI badge on the revision card by default. Set xref:revisionhistory_ai_attribution[`+revisionhistory_ai_attribution+`] to `+false+` to hide the badge.
-| `+tags+`   | `+Array+` of xref:#tag[Tag] `+Object+` | optional  | The tags that appear on the revision card. Each tag appears as a label in the same style as the revision type label, such as `+DRAFT+`.
+| `+tags+`   | `+Array+` of xref:#tag[Tag] `+Object+` | optional  | The tags that appear on the revision card. By default, each tag appears as a label in the same style as the revision type label, such as `+DRAFT+`. To change the style of a tag, see xref:#styling-tags[Styling tags].
 |===
 
 === Tag
@@ -121,6 +120,7 @@ The tag is an `+Object+` that represents a label displayed on a revision card. I
 |===
 | Field     | Type       | Required? | Description
 | `+label+` | `+string+` | required  | The text of the tag. The plugin displays the text exactly as provided, without changes to capitalization.
+| `+classes+` | `+Array+` of `+string+` | optional | CSS class names that the plugin adds to the tag element. Available in {productname} 8.12 and later. See xref:#styling-tags[Styling tags].
 |===
 
 The following example defines a saved revision that has two tags:
@@ -141,6 +141,48 @@ const revision = {
 ----
 
 Tags appear only on `+saved+` revisions. The `+draft+` and `+initial+` revisions are generated from the editor's current content and do not carry `+metadata+`. See xref:#understanding-revision-types[Understanding revision types].
+
+[[styling-tags]]
+==== Styling tags
+
+NOTE: The `+classes+` field of a tag is available in {productname} 8.12 and later.
+
+To style a tag, list CSS class names in the `+classes+` field of the tag, and define CSS rules for those classes on the page that contains the editor. The plugin adds the classes to the tag element.
+
+Scope each rule to the `+.tox+` class, such as `+.tox .reviewed+`, so that the rule overrides the default styles of the editor user interface. A rule scoped this way can set properties that the default tag style does not set, such as `+border+`. To change a property that the default tag style sets, such as `+color+`, `+background+`, `+padding+`, or `+font-weight+`, add `+!important+` to the declaration or use a more specific selector.
+
+Use class names that do not start with `+tox-+`, which is the prefix of the class names that {productname} uses for its own user interface.
+
+The following example gives each tag of a saved revision its own class:
+
+[source,js]
+----
+const revision = {
+  revisionId: '3',
+  createdAt: '2026-10-14T10:11:21.578Z',
+  content: '<p>Approved content.</p>',
+  metadata: {
+    tags: [
+      { label: 'REVIEWED', classes: [ 'reviewed' ] },
+      { label: 'Legal', classes: [ 'legal' ] }
+    ]
+  }
+};
+----
+
+The following CSS styles the two tags:
+
+[source,css]
+----
+.tox .reviewed {
+  color: #1b5e20 !important;
+  border: 1px solid #2e7d32;
+}
+
+.tox .legal {
+  background: #fff3e0 !important;
+}
+----
 
 == Attributing AI-assisted revisions
 

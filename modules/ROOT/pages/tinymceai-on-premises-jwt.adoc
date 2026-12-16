@@ -108,7 +108,7 @@ The following table lists the permissions that most on-premises tokens use. For 
 |`ai:models:<provider>:<model-id>` |Access one specific model, from the default configuration or from the `MODELS` env var
 |`ai:actions:system:*` |All system actions: `continue`, `fix-grammar`, `improve-writing`, `make-longer`, `make-shorter`, the `make-tone-*` actions, and `translate`. Chat actions, such as Summarize and Explain, use the conversation permissions instead. See xref:tinymceai-actions.adoc#default-actions[Default actions].
 |`ai:reviews:system:*` |All built-in review features (correctness, clarity, readability, tone, and related checks)
-|`ai:contexts:<contextId>` |Use one context from the xref:tinymceai-api-overview.adoc#contexts[context library]. `ai:contexts:*` covers every context. A context created with `autoApply` applies only to requests whose token covers it. For any other request, the service skips the context and returns no error.
+|`ai:contexts:<contextId>` |Use one context from the xref:tinymceai-context-library.adoc[Context Library]. `ai:contexts:*` covers every context. A context created with `autoApply` applies only to requests whose token covers it. For any other request, the service skips the context and returns no error. See xref:tinymceai-permissions.adoc#context-library-permissions[Context Library permissions].
 |===
 
 === Model permission syntax
@@ -137,7 +137,7 @@ For Bedrock models with an inference profile prefix (`us.`, `eu.`, `apac.`) and 
 [cols=",",options="header",]
 |===
 |Do not use |Reason
-|`ai:admin` |Back-end administration requests need `ai:admin`: the Context Admin operations of the xref:tinymceai-api-overview.adoc#contexts[context library] (image version 1.1.0 and later) and the xref:tinymceai-on-premises-mcp.adoc#mcp-admin-api[MCP server admin API] (image version 1.2.0 and later). `ai:admin` passes every permission check, so never include it in a token returned to the editor.
+|`ai:admin` |Back-end administration requests need `ai:admin`: the https://tinymceai.api.tiny.cloud/v1/docs#tag/Context-Admin[Context Admin API] of the xref:tinymceai-context-library.adoc[Context Library] (image version 1.1.0 and later) and the xref:tinymceai-on-premises-mcp.adoc#mcp-admin-api[MCP server admin API] (image version 1.2.0 and later). `ai:admin` passes every permission check, so never include it in a token returned to the editor.
 |`"*"` (the bare string) |Fails with an HTTP 500 error on every endpoint, like any other value that is not an array of strings. In an array, `["*"]` is accepted but grants no permissions, because the service ignores strings that are not in the `ai:<permission-type>:<permission-value>` form.
 |`useAllFeatures: true` |The on-premises service requires the explicit `auth.ai.permissions` array.
 |A single string, an object, a number, `null`, or an array that contains a non-string value |Fails with an HTTP 500 error on every endpoint. `auth.ai.permissions` must be an array of strings (``string[]``).

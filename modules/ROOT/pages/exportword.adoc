@@ -74,7 +74,7 @@ tinymce.init({
 
 [IMPORTANT]
 ====
-The `exportword_service_url` option automatically appends `/v2/convert/html-docx` to the URL provided, so only the base URL is required. For example, if the service is hosted at `http://localhost:8080/v2/convert/html-docx`, the `exportword_service_url` option should be set to `http://localhost:8080/`. When using in production, ensure that `exportword_service_url` is updated to the production URL such as `https://myserver.com/`.
+Set `exportword_service_url` to the base URL of the service, without a path. The {pluginname} plugin sends each request to the `/v2/convert/html-docx` endpoint path on that host and ignores any path in the URL. For example, if the service is hosted at `http://localhost:8080/v2/convert/html-docx`, set `exportword_service_url` to `http://localhost:8080/`. In production, update `exportword_service_url` to the production URL, such as `https://myserver.com/`. If the service is behind a path prefix, such as a path on a reverse proxy or API gateway, set the path with the xref:#exportword-service-prefix[`+exportword_service_prefix+`] option.
 ====
 
 == Additional Configuration
@@ -88,6 +88,8 @@ include::partial$misc/export-specific-content-filtering.adoc[]
 The following configuration options affect the behavior of the {pluginname} plugin.
 
 include::partial$configuration/exportword_service_url.adoc[leveloffset=+1]
+
+include::partial$configuration/exportword_service_prefix.adoc[leveloffset=+1]
 
 include::partial$configuration/exportword_token_provider.adoc[leveloffset=+1]
 

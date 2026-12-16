@@ -1,0 +1,91 @@
+= TinyMCE AI Skills
+:navtitle: Skills
+:pluginname: TinyMCE AI
+:plugincode: tinymceai
+:description: Built-in skills that let TinyMCE AI create, change, and remove content for TinyMCE features in the format each feature uses.
+:description_short: Skills
+:keywords: AI, skills, editorConfig, editor configuration, editorVersion, tinymceai
+
+include::partial$misc/admon-requires-8.12v.adoc[]
+
+A skill is a set of instructions in the {pluginname} service that describes the markup a {productname} feature uses. When a skill is enabled for a request, the AI creates, changes, and removes content for that feature in the format {productname} expects, such as the markup of a checklist or a footnote.
+
+The `+tinymceai+` plugin enables skills by sending the editor configuration to the {pluginname} service. Skills need no plugin options.
+
+xref:tinymceai-chat.adoc[Chat] and xref:tinymceai-document-processing.adoc[Document Processing] use skills, but Quick Actions and Review do not.
+
+[[requirements]]
+== Requirements
+
+* *{productname}*: 8.12 or later. Earlier versions of the `+tinymceai+` plugin do not send the editor configuration.
+* *Deployment*: the {cloudname}-hosted AI service.
+
+NOTE: The built-in skills are not yet available in the xref:tinymceai-on-premises.adoc[on-premises AI service].
+
+[[built-in-skills]]
+== Built-in skills
+
+The {pluginname} service provides a skill for each of the following features:
+
+* xref:checklist.adoc[Checklist]
+* xref:introduction-to-tiny-comments.adoc[Comments]
+* xref:footnotes.adoc[Footnotes]
+* xref:image.adoc[Image]
+* Lists, from the xref:lists.adoc[Lists] and xref:advlist.adoc[List Styles] plugins
+* xref:math.adoc[Math]
+* xref:introduction-to-mediaembed.adoc[Media embed]
+* xref:mentions.adoc[Mentions]
+* xref:pageembed.adoc[Page embed]
+* xref:tableofcontents.adoc[Table of contents]
+
+[[editor-configuration-in-chat]]
+== Editor configuration in Chat
+
+When a Chat message includes the xref:tinymceai-chat.adoc#current-document-and-selection[current document], the `+tinymceai+` plugin adds the editor configuration to that document as `+editorConfig+`. The editor configuration contains:
+
+* a key for each of the <<built-in-skills,built-in skill>> features that the editor loads, such as `+lists+` when the editor loads the Lists or List Styles plugin. Each key holds the values of the plugin options that affect the content of that feature, such as `+list_max_depth+`. An option without a value is left out, and so is a value that cannot be represented as JSON, such as a function. A feature with no such options has an empty object;
+* `+editorVersion+`: the {productname} version, such as `+8.12.0+`.
+
+The editor configuration has no key for a feature whose plugins the editor does not load, so the {pluginname} service does not use the skill for that feature. The AI can still generate content for that feature, such as a checklist, but the content might not match the format of the plugin.
+
+In xref:tinymceai-multi-editor.adoc[multi-editor mode], each editor in the group sends its own editor configuration with its document.
+
+For example, the following editor loads the Lists, List Styles, and Enhanced Media Embed plugins and sets `+list_max_depth+`:
+
+[source,js]
+----
+tinymce.init({
+  selector: 'textarea',  // change this value according to your HTML
+  plugins: 'tinymceai lists advlist mediaembed',
+  toolbar: 'tinymceai-chat bullist numlist',
+  list_max_depth: 3,
+  tinymceai_token_provider: () => {
+    return fetch('/api/token').then(r => r.json());
+  }
+});
+----
+
+With the default values of the other options, the plugin sends the following editor configuration:
+
+[source,json]
+----
+{
+  "lists": {
+    "list_max_depth": 3,
+    "advlist_number_styles": [ "default", "lower-alpha", "lower-greek", "lower-roman", "upper-alpha", "upper-roman" ],
+    "advlist_bullet_styles": [ "default", "disc", "circle", "square" ]
+  },
+  "mediaembed": {
+    "mediaembed_max_width": 650,
+    "mediaembed_inline_styles": false
+  },
+  "editorVersion": "8.12.0"
+}
+----
+
+[[related-features]]
+== Related features
+
+* xref:tinymceai-chat.adoc[AI Chat]: Conversations, and the current document.
+* xref:tinymceai-document-processing.adoc[Document Processing]: Edit HTML documents from a back end.
+* xref:tinymceai-multi-editor.adoc[Multi-editor mode]: Share Chat, Review, and Quick Actions across several editors on one page.

@@ -513,6 +513,25 @@ A *sizeinput* is a specialized composite component with two input fields labelle
 }
 ----
 
+[[sizeinput-ratio]]
+==== ratio
+
+NOTE: The `+ratio+` option is only available in {productname} 8.12 and later.
+
+`+ratio+` is an optional property of `+sizeinput+`.
+
+Use `+ratio+` to keep proportions when the width or height field is empty. Set it to the width divided by the height, as a number or as a function that returns a number.
+
+[source,js]
+----
+{
+  type: 'sizeinput', // component type
+  name: 'size', // identifier
+  label: 'Dimensions',
+  ratio: 16 / 9 // width divided by height
+}
+----
+
 [[slider]]
 === slider
 

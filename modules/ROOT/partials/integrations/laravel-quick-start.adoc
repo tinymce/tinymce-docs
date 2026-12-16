@@ -64,6 +64,21 @@ _File:_ `+webpack.mix.js+`
 ----
 mix.copyDirectory('vendor/tinymce/tinymce', 'public/js/tinymce');
 ----
+. (Optional) For premium plugins, add the `+tinymce/tinymce-premium+` package and copy it to the public files in the same Laravel Mix task:
++
+[source,sh]
+----
+composer require tinymce/tinymce-premium
+----
++
+_File:_ `+webpack.mix.js+`
++
+[source,js]
+----
+mix.copyDirectory('vendor/tinymce/tinymce-premium', 'public/js/tinymce-premium');
+----
++
+For information on loading the premium plugins, see: xref:php-projects.adoc#install-premium-plugins[Install premium plugins].
 
 endif::[]
 ifeval::["{productSource}" == "zip"]

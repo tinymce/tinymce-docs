@@ -19,14 +19,14 @@ tinymce.activeEditor.execCommand('ToggleSidebar', false, 'tinymceai-chat');
 tinymce.activeEditor.execCommand('ToggleSidebar', false, 'tinymceai-review');
 ----
 
-NOTE: These commands work regardless of xref:tinymceai.adoc#tinymceai_sidebar_type[`tinymceai_sidebar_type`] (`+'static'+` or `+'floating'+`). The `+ToggleSidebar+` event and `+queryCommandValue('ToggleSidebar')+` also behave the same for both sidebar types. In xref:tinymceai.adoc#decoupled-mode[decoupled mode], use the <<tinymceai-toggling-apps-decoupled,`+TinyMCEAIToggleApp+`>> command instead.
+NOTE: These commands work regardless of xref:tinymceai.adoc#tinymceai_sidebar_type[`tinymceai_sidebar_type`] (`+'static'+` or `+'floating'+`). The `+ToggleSidebar+` event and `+queryCommandValue('ToggleSidebar')+` also behave the same for both sidebar types. In xref:tinymceai-decoupled-mode.adoc[decoupled mode], use the <<tinymceai-toggling-apps-decoupled,`+TinyMCEAIToggleApp+`>> command instead.
 
 [[tinymceai-toggling-apps-decoupled]]
 == Toggling AI Chat and AI Review in decoupled mode
 
 include::partial$misc/admon-requires-8.11v.adoc[]
 
-In xref:tinymceai.adoc#decoupled-mode[decoupled mode], the `+TinyMCEAIToggleApp+` command opens or closes AI Chat or AI Review in the element set by xref:tinymceai.adoc#tinymceai_decoupled_container[`+tinymceai_decoupled_container+`]. The plugin registers this command only in decoupled mode. Pass the app identifier as the third argument:
+In xref:tinymceai-decoupled-mode.adoc[decoupled mode], the `+TinyMCEAIToggleApp+` command opens or closes AI Chat or AI Review in the element set by xref:tinymceai.adoc#tinymceai_decoupled_container[`+tinymceai_decoupled_container+`]. The plugin registers this command only in decoupled mode. Pass the app identifier as the third argument:
 
 [cols="1,3",options="header"]
 |===
@@ -123,7 +123,7 @@ The xref:tinymceai.adoc[`tinymceai`] plugin registers the following editor comma
 |`+TinyMCEAIQuickActionToneConfident+` | |Runs **More confident** tone.
 |`+TinyMCEAIQuickActionToneProfessional+` | |Runs **More professional** tone.
 |`+TinyMCEAIQuickActionTranslate+` |`+string+` |Runs **Translate** with the given language label (same string family as xref:tinymceai.adoc#tinymceai_languages[`tinymceai_languages`] `+language+` values).
-|`+TinyMCEAIQuickActionCustom+` |`+{ prompt, model }+` |Runs a custom quick action with the given prompt and model (same behavior as xref:tinymceai.adoc#tinymceai_quickactions_custom[`tinymceai_quickactions_custom`] preview actions).
+|`+TinyMCEAIQuickActionCustom+` |`+{ prompt, model, contexts? }+` |Runs a custom quick action with the given prompt and model (same behavior as xref:tinymceai.adoc#tinymceai_quickactions_custom[`tinymceai_quickactions_custom`] preview actions). The optional `+contexts+` array references xref:tinymceai-context-library.adoc[Context Library] contexts, in the same format as the `+contexts+` property of a custom action ({productname} 8.12 or later).
 |`+TinyMCEAIQuickActionsExplain+` | |Opens Chat with the built-in **Explain** prompt.
 |`+TinyMCEAIQuickActionsSummarize+` | |Opens Chat with the built-in **Summarize** prompt.
 |`+TinyMCEAIQuickActionsHighlightKeyPoints+` | |Opens Chat with the built-in **Highlight key points** prompt.
@@ -157,6 +157,18 @@ tinymce.activeEditor.execCommand('TinyMCEAIQuickActionTranslate', false, 'swedis
 tinymce.activeEditor.execCommand('TinyMCEAIQuickActionCustom', false, {
   prompt: 'Uppercase text',
   model: 'gpt-4.1'
+});
+----
+
+.Example: custom quick action that uses a Context Library context
+[source,js]
+----
+tinymce.activeEditor.execCommand('TinyMCEAIQuickActionCustom', false, {
+  prompt: 'Rewrite the selected text so it follows the attached style guide.',
+  model: 'agent-1',
+  contexts: [
+    { type: 'context', id: 'house-style' }
+  ]
 });
 ----
 

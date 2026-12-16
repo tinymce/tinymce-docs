@@ -67,6 +67,18 @@ To upgrade to {productname} {productminorversion} using Composer, run:
 composer require tinymce/tinymce
 ----
 
+For commercial customers using premium plugins, also upgrade the `+tinymce/tinymce-premium+` package:
+
+[source,sh]
+----
+composer require tinymce/tinymce-premium
+----
+
+[NOTE]
+====
+Upgrade the `+tinymce/tinymce+` and `+tinymce/tinymce-premium+` packages to the same version. If the `+tinymce/tinymce+` package is an earlier minor version than the `+tinymce/tinymce-premium+` package, the premium plugins do not load and the editor is disabled.
+====
+
 [[nuget]]
 ==== NuGet
 

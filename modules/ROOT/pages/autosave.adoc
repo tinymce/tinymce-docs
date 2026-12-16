@@ -1,19 +1,11 @@
 = Autosave plugin
 :navtitle: Autosave
 :description: Automatically save content in your local browser.
-:keywords: autosave_ask_before_unload, autosave_interval, autosave_prefix, autosave_prefix, autosave_restore_when_empty, autosave_retention
+:keywords: autosave_ask_before_unload, autosave_interval, autosave_prefix, autosave_restore_when_empty, autosave_retention, StoreDraft, RestoreDraft, RemoveDraft, storeDraft, restoreDraft, removeDraft, hasDraft
 :pluginname: Autosave
 :plugincode: autosave
 
-The autosave plugin gives the user a warning if they have unsaved changes in the editor and either:
-
-* Try to close the browser window or tab, or
-* Try to navigate away from the current page.
-
-The autosave plugin adds:
-
-* A menu item, "Restore last draft" under the `+File+` menu, and
-* An optional toolbar button.
+The autosave plugin periodically stores the editor content in the browser's local storage, so the user can restore the last draft. The plugin also warns the user when they have unsaved changes in the editor and try to leave or close the current page.
 
 == Basic setup
 
@@ -46,3 +38,17 @@ include::partial$configuration/autosave_retention.adoc[leveloffset=+1]
 include::partial$misc/plugin-toolbar-button-id-boilerplate.adoc[]
 
 include::partial$misc/plugin-menu-item-id-boilerplate.adoc[]
+
+[[events]]
+== Events
+
+The {pluginname} plugin provides the following events.
+
+include::partial$events/{plugincode}-events.adoc[]
+
+[[apis]]
+== APIs
+
+The {pluginname} plugin provides the following APIs.
+
+include::partial$plugin-apis/{plugincode}-apis.adoc[]

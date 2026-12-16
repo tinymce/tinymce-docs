@@ -24,7 +24,7 @@ liveDemo::tinymceai[]
 * **xref:tinymceai.adoc[{pluginname} plugin]**: Integrates the AI directly into {productname}, providing instant text rewriting, summarization, correction, and contextual chat help based on organizational style guides. It includes automated review tools and enterprise-ready functionality that integrates with existing systems without requiring custom infrastructure. The plugin is available for both {cloudname} and self-hosted {productname}; from {productname} 8.7.0, it can be installed from the `+tinymce-premium+` NPM package or as an addon `.zip`.
 * **xref:tinymceai-api-overview.adoc[TinyMCE AI API]**: A state-of-the-art back-end AI engine that incorporates multiple models and delivers high-quality content. Any functionality available in the plugin is also available in the API, plus more, and the API can be used anywhere in your application -- not just in {productname}. *The hosted AI service is currently available in Cloud setup only.* The API is also available from the self-hosted xref:tinymceai-on-premises.adoc[on-premises service].
 
-These components enable teams to implement a full suite of AI writing tools quickly, delivering efficient content workflows that maintain brand consistency and integrate smoothly with document management systems. In addition, the plugin and API use the same authorisation mechanisms and share conversation history, enabling ease of integration with your application's broader content authoring workflow -- not just within {productname}.
+These components enable teams to implement a full suite of AI writing tools quickly, delivering efficient content workflows that maintain brand consistency and integrate smoothly with document management systems. In addition, the plugin and API use the same authorization mechanisms and share conversation history, enabling ease of integration with your application's broader content authoring workflow -- not just within {productname}.
 
 Both components support multiple AI models, enabling a unified UI and API across the models your application needs. See xref:tinymceai-models.adoc[AI Models] for more information.
 
@@ -36,6 +36,8 @@ There are three main features of {pluginname}.
 * xref:tinymceai-chat.adoc[**Chat**]: Interactive AI chats with history and persistent context.
 * xref:tinymceai-review.adoc[**Review**]: Content analysis and proofreading, optimized for larger content.
 * xref:tinymceai-actions.adoc[**Actions**]: Fast, stateless operations for specific tasks.
+
+All three features can use the xref:tinymceai-context-library.adoc[**Context Library**]: prompts and reference files, such as a style guide, stored in the service and attached to requests by ID.
 
 [NOTE]
 Existing customers on paid plans can request a full featured free trial through the link:{accountpageurl}[Customer Portal].
@@ -88,3 +90,5 @@ On-premises deployment allows the AI service to run within an organization's inf
 * xref:tinymceai-api-overview.adoc[API Overview]: Call the REST API from application code outside the editor.
 * xref:tinymceai-api-quick-start.adoc[API Quick Start]: Obtain API credentials and connect to the service.
 * xref:tinymceai-integration-options.adoc[Integration Options]: Compare plugin-first and API-first integration paths.
+* xref:tinymceai-skills.adoc[Skills]: See how Chat creates content for {productname} features in the format each feature uses.
+* xref:tinymceai-context-library.adoc[Context Library]: Store reusable prompts and reference files and attach them to Chat, Quick Actions, and Review.

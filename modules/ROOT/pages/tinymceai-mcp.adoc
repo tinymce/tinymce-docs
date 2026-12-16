@@ -1,0 +1,188 @@
+= TinyMCE AI MCP servers
+:navtitle: MCP servers
+:pluginname: TinyMCE AI
+:plugincode: tinymceai
+:description: Register Model Context Protocol (MCP) servers for a Tiny Cloud environment, so that TinyMCE AI can call their tools in Chat and Document Processing.
+:description_short: MCP servers
+:keywords: AI, MCP, Model Context Protocol, MCP server, tools, OAuth, ai:admin, adminCreateMcpServer, tinymceai
+
+A https://modelcontextprotocol.io/[Model Context Protocol] (MCP) server gives the AI model tools that reach other systems, such as a knowledge base, a ticketing system, or a customer database. When MCP servers are registered for an environment, the model can call their tools while it answers a Chat message or processes a document.
+
+MCP servers are registered for one environment at a time through the MCP Server Admin operations of the REST API. These are administration operations: back-end code calls them with an administration token. A registered server is available to new conversations immediately, with no deployment step and no change to the editor configuration. The `+tinymceai+` plugin does not call the MCP Server Admin operations.
+
+On {cloudname}, the MCP Server Admin operations are the only way to register MCP servers. On premises, MCP servers can also be defined in the service configuration with `+MCP_SERVERS+`. See xref:tinymceai-on-premises-mcp.adoc[MCP and web integrations].
+
+[[demo]]
+== Demo
+
+The AI service behind the following demo has an MCP server connected to a sample database of acquisition deals and company records. Choosing one of the suggested actions in the Chat sidebar prompts the model to call the tools of the MCP server, then either fill in the document placeholders or answer in Chat. The MCP server is registered on the AI service, so the editor configuration in the *JS* tab has no MCP settings.
+
+liveDemo::tinymceai-mcp[script_url_override="{tinymceai_mcp_live_demo_url}"]
+
+[[how-mcp-tools-work]]
+== How MCP tools work
+
+* *Chat*: the model can call the tools of every connected server while it answers a message, in the `+tinymceai+` plugin and through the Conversations REST API. A reply that used a tool shows *Used connected tools for this response*.
+* *Document Processing*: the model can call the tools of servers that use a shared header. Servers that use OAuth are skipped, because Document Processing runs without a signed-in user. See xref:tinymceai-document-processing.adoc[Document Processing].
+* *Quick Actions and Review*: do not call MCP tools.
+
+The model sees each tool under the server name and the tool name, joined by a hyphen: the `+lookup+` tool of the `+deals-db+` server is `+deals-db-lookup+`. When a tool returns or sends a notification, the response stream carries an `+mcp-tool-result+` or `+mcp-tool-notification+` event, and the Chat sidebar updates its status message. To set that message, use the xref:tinymceai.adoc#tinymceai_tool_data_callback[`+tinymceai_tool_data_callback+`] option. See xref:tinymceai-streaming.adoc[Streaming].
+
+[CAUTION]
+====
+The model calls MCP tools without asking the user for confirmation, and any tool that a connected server exposes can run during a reply. Before registering a server, list each tool that must not run unattended in `+disabledTools+`.
+====
+
+[[requirements]]
+== Requirements
+
+* *Deployment*: the {cloudname}-hosted {pluginname} service, at `+https://tinymceai.api.tiny.cloud+`. The servers are registered for the environment that the token identifies in its `+aud+` claim, and each environment keeps its own servers.
+* *MCP server*: reachable from the internet at an HTTPS URL, using the Streamable HTTP transport. A server that only supports the stdio transport needs an HTTP adapter. See xref:tinymceai-on-premises-mcp.adoc#mcp-integration[Model Context Protocol (MCP)], and for a server built with the MCP TypeScript SDK, xref:tinymceai-on-premises-mcp.adoc#mcp-server-example[MCP server example].
+* *Editor*: the `+tinymceai+` plugin sends its requests to the {cloudname} AI service. A self-hosted editor with a standard license key sets xref:tinymceai.adoc#tinymceai_service_url[`+tinymceai_service_url+`] to `+https://tinymceai.api.tiny.cloud+`. The editor needs no MCP settings.
+* *Token*: a token that grants `+ai:admin+`, signed and used only on a back end, with a JWT signing key of the API key from link:{accountjwturl}[JWT Keys] in the {accountpage}. See xref:tinymceai-permissions.adoc#admin-permissions[Admin permissions].
+* *Origin header*: every request, including requests from a back end or a script, sends an `+Origin+` header set to one of the approved domains of the {cloudname} API key. The approved domains are set for the API key in the link:{accountpageurl}/[{accountpage}].
+* *Server limit*: an environment holds up to five MCP servers.
+
+[[set-up-mcp-servers]]
+== Set up MCP servers
+
+. Run the MCP server at a public HTTPS URL. See xref:#requirements[Requirements].
+. Choose how the server authenticates: a shared header, or OAuth for each user. See xref:#choose-how-the-server-authenticates[Choose how the server authenticates].
+. On a back end, sign an administration token and register the server. See xref:#register-a-server[Register a server].
+. For an OAuth server, add the connect and callback pages to the integrating application. See xref:#connect-users-to-an-oauth-server[Connect users to an OAuth server].
+. Check that Chat uses the tools of the server. See xref:#check-the-setup[Check the setup].
+
+[[choose-how-the-server-authenticates]]
+== Choose how the server authenticates
+
+A server authenticates in one of two ways:
+
+* *Shared header*: the service sends the same `+headers+`, usually a bearer token, with every request to the server. Use it when the server does not need to know which user is asking.
+* *OAuth*: each user authorizes the server with their own account in the connected system, and the server acts as that user. Register the server with `+oauth+` in place of `+headers+`, and follow xref:#connect-users-to-an-oauth-server[Connect users to an OAuth server].
+
+A server definition uses one method or the other, never both, and the method cannot change after registration. To change the method, delete the server and register it again. Document Processing only uses servers with a shared header.
+
+[[register-a-server]]
+== Register a server
+
+. Sign an administration token on the back end. Sign it with a JWT signing key of the {cloudname} API key, in the same way as user tokens (see xref:tinymceai-jwt-authentication-intro.adoc[JWT authentication]), with `+ai:admin+` as the permission:
++
+[source,json]
+----
+{
+  "aud": "<api-key>",
+  "sub": "mcp-admin",
+  "iat": 1796600000,
+  "exp": 1796603600,
+  "auth": { "ai": { "permissions": ["ai:admin"] } }
+}
+----
+. Send `+POST /v1/admin/mcp-servers+` to `+https://tinymceai.api.tiny.cloud+` with the server `+name+`, its `+url+`, and either `+headers+` or `+oauth+`. The name can contain letters, digits, hyphens, and underscores.
+. Optionally, set `+disabledTools+` to the names of the tools, as the MCP server defines them, that the model must not call, and `+callToolTimeout+` to the timeout of one tool call, in seconds.
+
+[source,sh]
+----
+curl -X POST https://tinymceai.api.tiny.cloud/v1/admin/mcp-servers \
+  -H "Authorization: Bearer <admin-token>" \
+  -H "Origin: https://app.example.com" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "deals-db",
+    "url": "https://mcp.example.com/mcp",
+    "headers": { "Authorization": "Bearer <mcp-server-token>" },
+    "disabledTools": ["delete_record"]
+  }'
+----
+
+The service responds with `+201 Created+` and the server `+name+`. The service never returns `+headers+` or `+oauth.clientSecret+` in a response.
+
+Registration is a one-off call for each server and environment. Make it from a back end or an administration script, not from the editor.
+
+For the request fields, see https://tinymceai.api.tiny.cloud/v1/docs#tag/MCP-Server-Admin/operation/adminCreateMcpServer[Create an MCP server] in the API reference.
+
+[[connect-users-to-an-oauth-server]]
+== Connect users to an OAuth server
+
+A server registered with `+oauth+` exposes its tools to a user only after that user authorizes it. Until then, the other servers of the environment stay available to the user.
+
+. Register the server with `+oauth.callbackUrl+` set to a page of the integrating application that receives the OAuth redirect. Each OAuth server registration sets its own `+callbackUrl+`: {cloudname} has no service-wide callback URL like the on-premises `+MCP_OAUTH_CALLBACK_URL+`. Omit `+oauth.clientId+` and `+oauth.clientSecret+` when the MCP server supports Dynamic Client Registration, and the service registers itself as a client. Otherwise, register `+oauth.callbackUrl+` as a redirect URI with the OAuth provider.
+. For each user, call `+POST /v1/mcp/oauth/{serverName}/initialize+` from the back end with a token of that user. If the response has `+connected: false+`, send the user's browser to its `+authorizationUrl+`.
+. On the callback page, read the `+code+` and `+state+` query parameters and send them to `+POST /v1/mcp/oauth/{serverName}/complete+` from the back end, with a token of the same user.
+
+The tokens for these calls are user tokens, with the same `+sub+` as the tokens that the editor uses, and they need `+ai:conversations:read+` and `+ai:conversations:write+`. Each user connects separately. To show whether a user is connected, use `+GET /v1/mcp/oauth/status+`. To disconnect a user, use `+DELETE /v1/mcp/oauth/{serverName}+`.
+
+The `+tinymceai+` plugin has no interface for authorizing a server, so the integrating application provides two pages, and its back end makes the calls so that the tokens stay on the server:
+
+* *A connect page or button*: the back end calls `+initialize+` for the signed-in user and redirects the browser to the returned `+authorizationUrl+`, the authorization page of the MCP server. A response with `+connected: true+` means the user is already connected.
+* *The callback page*, at `+oauth.callbackUrl+`: the MCP server redirects the browser here after the user approves. The page reads `+code+` and `+state+` from the query string, and the back end sends them to `+complete+`. A response with `+connected: true+` finishes the connection.
+
+For a sample callback page and the back-end proxy routes, see xref:tinymceai-on-premises-mcp.adoc#mcp-oauth-callback-page[Callback page implementation] and xref:tinymceai-on-premises-mcp.adoc#mcp-oauth-proxy[Browser integration and proxy endpoints]. On {cloudname}, the `+my-server+` placeholder in those samples is the `+name+` of the registered server. The MCP server URL must support OAuth discovery, as described in xref:tinymceai-on-premises-mcp.adoc#mcp-oauth-url[MCP server URL for OAuth].
+
+For each operation, see https://tinymceai.api.tiny.cloud/v1/docs#tag/MCP-OAuth[MCP OAuth] in the API reference.
+
+[[check-the-setup]]
+== Check the setup
+
+. List the servers of the environment with `+GET /v1/admin/mcp-servers+`. Each registered server appears, without its secrets.
+. For an OAuth server, check the connection of a user with `+GET /v1/mcp/oauth/status+` and a token of that user. The entry for the server has `+connected: true+`.
+. In the Chat sidebar, start a new conversation and ask a question that only the tools of the server can answer. The reply shows *Used connected tools for this response*.
+
+The service loads the tools of the connected servers when a conversation starts, so start a new conversation after registering or changing a server.
+
+[[change-or-remove-a-server]]
+== Change or remove a server
+
+* *List and read*: `+GET /v1/admin/mcp-servers+` lists the servers of the environment, and `+GET /v1/admin/mcp-servers/{mcpServerName}+` returns one server.
+* *Change*: `+PUT /v1/admin/mcp-servers/{mcpServerName}+` replaces the server definition, and `+url+` is required. An update that leaves out `+disabledTools+` or `+callToolTimeout+` clears it. An update that leaves out `+headers+` or `+oauth+` keeps the stored values, so the secrets do not need to be sent again.
+* *Remove*: `+DELETE /v1/admin/mcp-servers/{mcpServerName}+` removes the server.
+
+IMPORTANT: Changing the `+url+` or the `+oauth+` settings of a server revokes the OAuth tokens stored for it, and each user must authorize the server again. Removing the server also revokes them.
+
+For each operation, see https://tinymceai.api.tiny.cloud/v1/docs#tag/MCP-Server-Admin[MCP Server Admin] in the API reference.
+
+[[error-codes]]
+== Error codes
+
+[cols="1,1,3",options="header"]
+|===
+|Status |Error |Cause
+
+|`+400+`
+|`+invalid-request-data+`
+|The definition is not valid: for example, a `+url+` that does not use HTTPS, a name with other characters than letters, digits, hyphens, and underscores, `+headers+` and `+oauth+` together, or `+oauth+` without `+callbackUrl+`.
+
+|`+400+`
+|`+origin_header_missing+`
+|The request has no `+Origin+` header.
+
+|`+403+`
+|`+domain_not_trusted+`
+|The `+Origin+` header is not one of the approved domains of the API key.
+
+|`+403+`
+|`+missing-permissions+`
+|The token does not grant `+ai:admin+`.
+
+|`+403+`
+|`+mcp-server-definitions-limit-exceeded+`
+|The environment already has five servers. `+data.limit+` gives the limit. Remove a server before registering another one.
+
+|`+409+`
+|`+mcp-server-definition-already-exists+`
+|The environment already has a server with that name.
+
+|`+422+`
+|`+mcp-server-authentication-change-not-allowed+`
+|An update sends `+oauth+` for a server that uses `+headers+`, or the reverse.
+|===
+
+The `+origin_header_missing+` and `+domain_not_trusted+` errors use a different body from the other errors: an `+error+` object whose `+type+` is the error. The other errors use the body described in xref:tinymceai-api-overview.adoc#error-responses[Error responses].
+
+[[related-features]]
+== Related features
+
+* xref:tinymceai-permissions.adoc#admin-permissions[Admin permissions]: The `+ai:admin+` permission and how to handle administration tokens.
+* xref:tinymceai-jwt-authentication-intro.adoc[JWT authentication]: Token claims, including `+aud+` and `+sub+`.
+* xref:tinymceai-chat.adoc[Chat]: The Chat sidebar, where the model calls MCP tools.
+* xref:tinymceai-on-premises-mcp.adoc[MCP and web integrations]: MCP servers on an on-premises deployment, including servers defined in the service configuration.
+* https://tinymceai.api.tiny.cloud/v1/docs#tag/MCP-Server-Admin[MCP Server Admin API]: Request and response schemas, and error codes.

@@ -4,7 +4,7 @@
 // and template storage) is omitted below to keep the AI configuration in focus.
 tinymce.init({
   selector: 'textarea#tinymceai-mcp',
-  height: 'clamp(650px, 80vh, 1200px)',
+  height: '800px',
   plugins: [
     'autolink', 'link', 'emoticons', 'lists', 'table', 'advlist', 'searchreplace', 'wordcount', 'autocorrect', 'tinymcespellchecker', 'charmap', 'fullscreen', 'advcode', 'accordion', 'anchor', 'footnotes', 'powerpaste', 'importword', 'exportpdf', 'exportword', 'markdown', 'a11ychecker', 'typography', 'casechange', 'checklist', 'advtable', 'formatpainter', 'permanentpen', 'tableofcontents', 'help', 'math', 'linkchecker', 'media', 'mediaembed',
     'quickbars', 'tinymceai', 'tinycomments', 'uploadcare'

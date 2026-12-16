@@ -111,6 +111,46 @@ If using Windows fonts like Calibri, Verdana, etc. in PDF files, use the `pdf-co
 
 See xref:individual-export-to-pdf-on-premises.adoc#fonts[Fonts] section for more details.
 
+=== Checking the deployed version
+
+The Docker image stores its version number in the `+org.opencontainers.image.version+` label. Read this label to confirm which version of the service is deployed, for example, after pulling the image with the `latest` tag.
+
+To check the version of a running container:
+
+. List the running containers and copy the ID of the {pluginname} container:
++
+[source, sh]
+----
+docker ps
+----
+. Read the version label of the container:
++
+[source, sh]
+----
+docker inspect [container-id] --format '{{index .Config.Labels "org.opencontainers.image.version"}}'
+----
+
+To check the version of a pulled image without starting a container, read the label from the image:
+
+[source, sh, subs="attributes+"]
+----
+docker image inspect {dockerimageexporttopdf}:latest --format '{{index .Config.Labels "org.opencontainers.image.version"}}'
+----
+
+Both commands print the version number, for example, `+2.0.12+`.
+
+To list the versions available in the {companyname} Docker registry, use one of the following commands with the same access token used to pull the image. The `+skopeo+` and `+podman+` commands require a login to the registry first, in the same way as `+docker login+`.
+
+[source, sh, subs="attributes+"]
+----
+skopeo list-tags docker://{dockerimageexporttopdf}
+
+podman search --list-tags {dockerimageexporttopdf}
+
+curl -s -u tiny:[access-token] https://registry.containers.tiny.cloud/v2/pdf-converter-tiny/tags/list
+----
+
+
 === Next steps
 
 Use the link:http://localhost:8080/v1/convert[http://localhost:8080/v1/convert] endpoint to export PDF files. Check out the xref:individual-export-to-pdf-on-premises.adoc#authorization[authorization] section to learn more about tokens and token endpoints.

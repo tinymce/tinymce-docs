@@ -102,6 +102,46 @@ docker compose up
 * It is advisable to override the `+SECRET_KEY+` variable using a unique and hard to guess string for security reasons.
 ====
 
+=== Checking the deployed version
+
+The Docker image stores its version number in the `+org.opencontainers.image.version+` label. Read this label to confirm which version of the service is deployed, for example, after pulling the image with the `latest` tag.
+
+To check the version of a running container:
+
+. List the running containers and copy the ID of the {pluginname} container:
++
+[source, sh]
+----
+docker ps
+----
+. Read the version label of the container:
++
+[source, sh]
+----
+docker inspect [container-id] --format '{{index .Config.Labels "org.opencontainers.image.version"}}'
+----
+
+To check the version of a pulled image without starting a container, read the label from the image:
+
+[source, sh, subs="attributes+"]
+----
+docker image inspect {dockerimageimportfromwordexporttoword}:latest --format '{{index .Config.Labels "org.opencontainers.image.version"}}'
+----
+
+Both commands print the version number, for example, `+1.7.6+`.
+
+To list the versions available in the {companyname} Docker registry, use one of the following commands with the same access token used to pull the image. The `+skopeo+` and `+podman+` commands require a login to the registry first, in the same way as `+docker login+`.
+
+[source, sh, subs="attributes+"]
+----
+skopeo list-tags docker://{dockerimageimportfromwordexporttoword}
+
+podman search --list-tags {dockerimageimportfromwordexporttoword}
+
+curl -s -u tiny:[access-token] https://registry.containers.tiny.cloud/v2/docx-converter-tiny/tags/list
+----
+
+
 === Next steps
 
 Use the link:http://localhost:8080/v2/convert/html-docx[http://localhost:8080/v2/convert/html-docx] endpoint to export DOCX files. Check out the xref:individual-import-from-word-and-export-to-word-on-premises.adoc#authorization[authorization] section to learn more about tokens and token endpoints.

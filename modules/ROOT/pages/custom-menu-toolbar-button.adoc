@@ -7,13 +7,14 @@ A toolbar menu button is a toolbar button that opens a menu when clicked. This m
 
 For example: The table plugin's `+table+` toolbar button opens a menu similar to the menubar Table menu.
 
+[[options]]
 == Options
 
 [cols="1,2,1,4",options="header"]
 |===
 |Name |Value |Requirement |Description
 |fetch |`+(success: (menu) => void, fetchContext) => void+` |required |Function that takes a callback and a `+fetchContext+` object. The callback function must be passed the list of options for the button's dropdown. The `+fetchContext+` object provides information which is useful for choosing which items should be passed to the callback. For more details on `fetchContext`, see xref:searchable-menu-buttons[Searchable Menu Buttons]
-|text |string |optional |Text to display if no icon is found.
+|text |string |optional |Text to display on the button. When `+icon+` is also set, the button shows both.
 |icon |string |optional |
 include::partial$misc/admon-predefined-icons-only.adoc[]
 |search|boolean or object|optional |If not false, adds a search field to the menu. For more details, see xref:searchable-menu-buttons[Searchable Menu Buttons]
@@ -105,4 +106,9 @@ tinymce.init({
 });
 ----
 
-include::partial$misc/onSetup.adoc[]
+[[using-onsetup]]
+== Using `+onSetup+`
+
+`+onSetup+` runs when the button is rendered. It returns a function that runs when the button is destroyed. Use that function to unbind any event listeners that `+onSetup+` bound.
+
+For details and an example, see xref:ui-concepts-setup-and-api.adoc#using-onsetup[Setup and instance API].

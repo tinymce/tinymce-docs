@@ -1,108 +1,140 @@
 tinymce.init({
   selector: 'textarea#toolbar-button',
-  toolbar: 'basicDateButton selectiveDateButton toggleDateButton splitDateButton menuDateButton',
+  height: 400,
+  menubar: false,
+  toolbar: 'inserttime dateformat weekday relativedate',
   setup: (editor) => {
+    // Shared settings, changed by the split button and the toggle button.
+    let dateFormat = 'long';
+    let includeWeekday = false;
 
-    /* Helper functions */
-    const toDateHtml = (date) => `<time datetime="${date.toString()}">${date.toDateString()}</time>`;
-    const toGmtHtml = (date) => `<time datetime="${date.toString()}">${date.toGMTString()}</time>`;
-    const toIsoHtml = (date) => `<time datetime="${date.toString()}">${date.toISOString()}</time>`;
+    const formatNames = { short: 'Short date', long: 'Long date', iso: 'ISO date' };
 
-    /* Basic button that just inserts the date */
-    editor.ui.registry.addButton('basicDateButton', {
-      text: 'Insert Date',
-      tooltip: 'Insert Current Date',
-      onAction: (_) => editor.insertContent(toDateHtml(new Date()))
-    });
+    const formatDate = (date) => {
+      if (dateFormat === 'iso') {
+        return date.toISOString().slice(0, 10);
+      }
+      const options = dateFormat === 'short'
+        ? { year: 'numeric', month: 'numeric', day: 'numeric' }
+        : { year: 'numeric', month: 'long', day: 'numeric' };
+      if (includeWeekday) {
+        options.weekday = 'long';
+      }
+      return date.toLocaleDateString(undefined, options);
+    };
 
-    /* Basic button that inserts the date, but only if the cursor isn't currently in a "time" element */
-    editor.ui.registry.addButton('selectiveDateButton', {
+    const insertDate = (date) => {
+      editor.insertContent(`<time datetime="${date.toISOString().slice(0, 10)}">${formatDate(date)}</time>&nbsp;`);
+    };
+
+    const daysFromToday = (days) => {
+      const date = new Date();
+      date.setDate(date.getDate() + days);
+      return date;
+    };
+
+    // Basic button: inserts the current time.
+    // onSetup disables it when the cursor is already in a <time> element.
+    editor.ui.registry.addButton('inserttime', {
       icon: 'insert-time',
-      tooltip: 'Insert Current Date',
-      enabled: false,
-      onAction: (_) => editor.insertContent(toDateHtml(new Date())),
-      onSetup: (buttonApi) => {
-        const editorEventCallback = (eventApi) => {
-          buttonApi.setEnabled(eventApi.element.nodeName.toLowerCase() !== 'time');
+      tooltip: 'Insert current time',
+      onAction: () => {
+        const now = new Date();
+        const time = now.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+        editor.insertContent(`<time datetime="${now.toISOString()}">${time}</time>&nbsp;`);
+      },
+      onSetup: (api) => {
+        const editorEventCallback = (event) => {
+          api.setEnabled(event.element.closest('time') === null);
         };
         editor.on('NodeChange', editorEventCallback);
         return () => editor.off('NodeChange', editorEventCallback);
       }
     });
 
-    /* Toggle button that inserts the date, but becomes inactive when the cursor is in a "time" element */
-    /* so you can't insert a "time" element inside another one. Also gives visual feedback. */
-    editor.ui.registry.addToggleButton('toggleDateButton', {
-      icon: 'insert-time',
-      tooltip: 'Insert Current Date',
-      onAction: (_) => editor.insertContent(toDateHtml(new Date())),
-      onSetup: (buttonApi) => {
-        const editorEventCallback = (eventApi) => {
-          buttonApi.setActive(eventApi.element.nodeName.toLowerCase() === 'time');
-        };
-        editor.on('NodeChange', editorEventCallback);
-        return () => editor.off('NodeChange', editorEventCallback);
+    // Split button: the main part inserts today's date in the current format.
+    // The menu changes the format, inserts a date, and updates the button text.
+    editor.ui.registry.addSplitButton('dateformat', {
+      text: formatNames[dateFormat],
+      tooltip: 'Insert today\'s date',
+      onAction: () => insertDate(new Date()),
+      onItemAction: (api, value) => {
+        dateFormat = value;
+        api.setText(formatNames[value]);
+        insertDate(new Date());
+      },
+      select: (value) => value === dateFormat,
+      fetch: (callback) => {
+        callback([
+          { type: 'choiceitem', text: 'Short date', value: 'short' },
+          { type: 'choiceitem', text: 'Long date', value: 'long' },
+          { type: 'choiceitem', text: 'ISO date', value: 'iso' }
+        ]);
       }
     });
 
-    /* Split button that lists 3 formats, and inserts the date in the selected format when clicked */
-    editor.ui.registry.addSplitButton('splitDateButton', {
-      text: 'Insert Date',
-      onAction: (_) => editor.insertContent('<p>Its Friday!</p>'),
-      onItemAction: (buttonApi, value) => editor.insertContent(value),
-      fetch: (callback) => {
-        const items = [
-          {
-            type: 'choiceitem',
-            text: 'Insert Date',
-            value: toDateHtml(new Date())
-          },
-          {
-            type: 'choiceitem',
-            text: 'Insert GMT Date',
-            value: toGmtHtml(new Date())
-          },
-          {
-            type: 'choiceitem',
-            text: 'Insert ISO Date',
-            value: toIsoHtml(new Date())
-          }
-        ];
-        callback(items);
+    // Toggle button: turns the weekday on and off in inserted dates.
+    editor.ui.registry.addToggleButton('weekday', {
+      text: 'Weekday',
+      tooltip: 'Include the weekday in dates',
+      onAction: (api) => {
+        api.setActive(!api.isActive());
+        includeWeekday = api.isActive();
       }
     });
 
-    /* Menu button that has a simple "insert date" menu item, and a submenu containing other formats. */
-    /* Clicking the first menu item or one of the submenu items inserts the date in the selected format. */
-    editor.ui.registry.addMenuButton('menuDateButton', {
-      text: 'Date',
+    // Basic buttons for the context toolbar below.
+    const getTimeElement = () => editor.selection.getNode().closest('time');
+
+    editor.ui.registry.addButton('updatedate', {
+      icon: 'reload',
+      tooltip: 'Change to today\'s date',
+      onAction: () => {
+        const timeElement = getTimeElement();
+        if (timeElement) {
+          editor.selection.select(timeElement);
+          insertDate(new Date());
+        }
+      }
+    });
+
+    editor.ui.registry.addButton('removedate', {
+      icon: 'remove',
+      tooltip: 'Remove date',
+      onAction: () => {
+        const timeElement = getTimeElement();
+        if (timeElement) {
+          editor.undoManager.transact(() => editor.dom.remove(timeElement));
+          editor.nodeChanged();
+        }
+      }
+    });
+
+    // Context toolbar: shown when the cursor is in a date or time.
+    editor.ui.registry.addContextToolbar('dateactions', {
+      predicate: (node) => node.nodeName.toLowerCase() === 'time',
+      items: 'updatedate removedate',
+      position: 'node',
+      scope: 'node'
+    });
+
+    // Menu button: inserts relative dates, with a nested submenu.
+    editor.ui.registry.addMenuButton('relativedate', {
+      text: 'Relative date',
       fetch: (callback) => {
-        const items = [
-          {
-            type: 'menuitem',
-            text: 'Insert Date',
-            onAction: (_) => editor.insertContent(toDateHtml(new Date()))
-          },
+        callback([
+          { type: 'menuitem', text: 'Yesterday', onAction: () => insertDate(daysFromToday(-1)) },
+          { type: 'menuitem', text: 'Tomorrow', onAction: () => insertDate(daysFromToday(1)) },
           {
             type: 'nestedmenuitem',
-            text: 'Other formats',
+            text: 'Later',
             getSubmenuItems: () => [
-              {
-                type: 'menuitem',
-                text: 'GMT',
-                onAction: (_) => editor.insertContent(toGmtHtml(new Date()))
-              },
-              {
-                type: 'menuitem',
-                text: 'ISO',
-                onAction: (_) => editor.insertContent(toIsoHtml(new Date()))
-              }
+              { type: 'menuitem', text: 'In one week', onAction: () => insertDate(daysFromToday(7)) },
+              { type: 'menuitem', text: 'In 30 days', onAction: () => insertDate(daysFromToday(30)) }
             ]
           }
-        ];
-        callback(items);
+        ]);
       }
     });
-  },
-  content_style: 'body { font-family:Helvetica,Arial,sans-serif; font-size:16px }'
+  }
 });

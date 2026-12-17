@@ -12,7 +12,7 @@ NOTE: The group toolbar button is _only_ supported when using the `+floating+` t
 [cols="1,2,1,4",options="header"]
 |===
 |Name |Value |Requirement |Description
-|text |string |optional |Text to display if no icon is found.
+|text |string |optional |Text to display on the button. When `+icon+` is also set, the button shows both.
 |icon |string |optional |
 include::partial$misc/admon-predefined-icons-only.adoc[]
 |tooltip |string |optional |Text for button tooltip.
@@ -40,4 +40,9 @@ liveDemo::custom-toolbar-group-button[tab="js"]
 
 The example above configures a custom *alignment* group toolbar button. When clicked the button will show a floating shelf containing the align left, center, right and justify toolbar buttons.
 
-include::partial$misc/onSetup.adoc[]
+[[using-onsetup]]
+== Using `+onSetup+`
+
+`+onSetup+` runs when the button is rendered. It returns a function that runs when the button is destroyed. Use that function to unbind any event listeners that `+onSetup+` bound.
+
+For details and an example, see xref:ui-concepts-setup-and-api.adoc#using-onsetup[Setup and instance API].

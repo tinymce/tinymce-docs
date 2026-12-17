@@ -1,53 +1,46 @@
 tinymce.init({
-  selector: "textarea#custom-view",
-  toolbar: "showCodeView",
-  height: 600,
-  setup: (ed) => {
-    ed.ui.registry.addView('code', {
+  selector: 'textarea#custom-view',
+  height: 300,
+  menubar: false,
+  toolbar: 'htmlview | undo redo | bold italic',
+  setup: (editor) => {
+    let textarea = null;
+
+    // A view replaces the editor area. Its buttons show above the view's container.
+    editor.ui.registry.addView('htmlview', {
       buttons: [
         {
           type: 'button',
           text: 'Cancel',
           buttonType: 'secondary',
-          onAction: () => {
-            ed.execCommand('ToggleView', false, 'code');
-            console.log('close');
-          }
+          onAction: () => editor.execCommand('ToggleView', false, 'htmlview')
         },
         {
           type: 'button',
-          text: 'Save code',
+          text: 'Save HTML',
           buttonType: 'primary',
           onAction: () => {
-            const codeContent = document.querySelector('.my-textarea').value;
-            ed.setContent(codeContent);
-            ed.execCommand('ToggleView', false, 'code');
-            console.log('save');
+            editor.setContent(textarea.value);
+            editor.execCommand('ToggleView', false, 'htmlview');
           }
-        },
+        }
       ],
       onShow: (api) => {
-        const editorContent = ed.getContent();
+        // Build the view's UI inside its own container.
         const container = api.getContainer();
-        container.innerHTML = `
-          <div style="height: 100%">
-            <textarea class="my-textarea" style="width: 100%; height: 100%; resize: none; padding: 0.5em"></textarea>
-          </div>`;
-        container.querySelector('.my-textarea').value = editorContent;
+        container.innerHTML = '<textarea style="width: 100%; height: 100%; box-sizing: border-box; padding: 8px; resize: none; font-family: monospace;"></textarea>';
+        textarea = container.querySelector('textarea');
+        textarea.value = editor.getContent();
       },
-      onHide: (api) => {
-        console.log('Deactivate code', api.getContainer());
+      onHide: () => {
+        textarea = null;
       }
     });
 
-    ed.ui.registry.addButton('showCodeView', {
+    editor.ui.registry.addButton('htmlview', {
       icon: 'sourcecode',
-      text: 'Show Code View',
-      onAction: (_api) => {
-        console.log('source code editor');
-        ed.execCommand('ToggleView', false, 'code');
-      }
+      text: 'Edit HTML',
+      onAction: () => editor.execCommand('ToggleView', false, 'htmlview')
     });
-  },
-  content_style: 'body { font-family:Helvetica,Arial,sans-serif; font-size:16px }'
+  }
 });

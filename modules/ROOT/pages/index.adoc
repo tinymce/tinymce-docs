@@ -1,5 +1,460 @@
 = {productname} {productmajorversion} Documentation
 :navtitle: {productname} {productmajorversion} documentation
 :description: The {productname} {productmajorversion} documentation covers installation, configuration, plugins, framework integrations, and the API reference.
+:keywords: tinymce, documentation, installation, configuration, plugins, integrations, api
 
-include::partial$what-is-tinymce.adoc[]
+{productname} is a rich text editor for web applications, written in JavaScript and built on native HTML. Choose cloud CDN or self-hosted installation, add plugins for more functionality, configure the UI, schema, formats, behaviors, and more, and build custom plugins, UI, and features with its APIs.
+
+include::partial$misc/admon-account-creation-and-social-option.adoc[]
+
+[[install-and-upgrade]]
+== Install and upgrade
+
+Add {productname} to an application, keep it up to date, and migrate to a new major version.
+
+[cols="1,1"]
+|===
+
+a|
+[.lead]
+xref:installation-cloud.adoc[Cloud install]
+
+Load {productname} from the {cloudname} CDN, with quickstart and integration guides.
+
+a|
+[.lead]
+xref:installation-self-hosted.adoc[Self-hosted install]
+
+Install {productname} with npm, Yarn or another package manager, for a self-hosted installation.
+
+a|
+[.lead]
+xref:introduction-to-bundling-tinymce.adoc[Bundling]
+
+Bundle {productname} into an application with Webpack, Vite, Rollup.js or Browserify.
+
+a|
+[.lead]
+xref:upgrading.adoc[Upgrading]
+
+Upgrade to the latest {productname} {productmajorversion} release.
+
+a|
+[.lead]
+xref:migration-guides.adoc[Migration]
+
+Migrate from an earlier {productname} version, or from another rich text editor.
+
+a|
+// Empty cell to even out the two-column grid.
+
+|===
+
+[[framework-integrations]]
+== Framework integrations
+
+Use the official {productname} components for React, Vue.js and Angular. Guides for other frameworks are on the {cloudname} and Self-hosted pages.
+
+[cols="1,1"]
+|===
+
+a|
+[.lead]
+xref:react-cloud.adoc[React (cloud CDN)]
+
+Add the {productname} React component, and load {productname} from {cloudname}.
+
+a|
+[.lead]
+xref:react-pm-host.adoc[React (self-hosted)]
+
+Add the {productname} React component, and self-host {productname}.
+
+a|
+[.lead]
+xref:vue-cloud.adoc[Vue.js (cloud CDN)]
+
+Add the {productname} Vue.js component, and load {productname} from {cloudname}.
+
+a|
+[.lead]
+xref:vue-pm.adoc[Vue.js (self-hosted)]
+
+Add the {productname} Vue.js component, then self-host and lazy-load {productname}.
+
+a|
+[.lead]
+xref:angular-cloud.adoc[Angular (cloud CDN)]
+
+Add the {productname} Angular component, and load {productname} from {cloudname}.
+
+a|
+[.lead]
+xref:angular-pm.adoc[Angular (self-hosted)]
+
+Add the {productname} Angular component, then self-host and lazy-load {productname}.
+
+|===
+
+[[editor-basics]]
+== Editor basics
+
+Create an editor, then choose its mode, toolbar and menus.
+
+[cols="1,1"]
+|===
+
+a|
+[.lead]
+xref:basic-setup.adoc[Basic setup]
+
+Step-by-step tutorial for a basic editor, covering setting the selector, plugins, toolbar and menu bar.
+
+a|
+[.lead]
+xref:editor-important-options.adoc[Key editor options]
+
+Configuration reference for key editor options: target element, placeholders, read-only, disabled, startup callbacks, resource URLs, and more.
+
+a|
+[.lead]
+xref:use-tinymce-classic.adoc[Classic mode]
+
+{productname}'s default mode, which replaces a page element with a full editor that runs in an iframe.
+
+a|
+[.lead]
+xref:use-tinymce-inline.adoc[Inline mode]
+
+An alternative mode, which makes page elements editable and adds editor UI around them, without an iframe.
+
+a|
+[.lead]
+xref:toolbar-configuration-options.adoc[Toolbars]
+
+Configure the buttons and behaviors on the editor toolbar and context toolbars.
+
+a|
+[.lead]
+xref:menus-configuration-options.adoc[Menus]
+
+Configure the menu items and behaviors of the menu bar and context menus.
+
+|===
+
+[[content]]
+== Content
+
+Get content in and out of the editor, and control what users can add.
+
+[cols="1,1"]
+|===
+
+a|
+[.lead]
+xref:editor-save-and-submit.adoc[Getting and saving content]
+
+Read and write content with `+getContent()+` and `+setContent()+`, and save or autosave it.
+
+a|
+[.lead]
+xref:content-behavior-options.adoc[Content behaviors]
+
+Change editing behaviors such as undo levels, Enter key handling, object resizing and text patterns.
+
+a|
+[.lead]
+xref:content-filtering.adoc[Content filtering]
+
+Control which HTML elements and attributes are allowed, with `+valid_elements+` and related options.
+
+a|
+[.lead]
+xref:non-editable-content-options.adoc[Non-editable content]
+
+Lock parts of the content so that users can or cannot edit them.
+
+a|
+[.lead]
+xref:upload-images.adoc[Image uploads]
+
+Upload images to a server with `+images_upload_url+` or `+images_upload_handler+`.
+
+a|
+[.lead]
+xref:file-image-upload.adoc[Image and file options]
+
+Control which image and file formats are allowed, and add a file browser to dialogs.
+
+a|
+[.lead]
+xref:copy-and-paste.adoc[Copy and paste]
+
+Control how pasted content is handled and filtered, with core paste or PowerPaste.
+
+a|
+[.lead]
+xref:url-handling.adoc[URL handling]
+
+Control how the editor converts and corrects URLs in links and content.
+
+|===
+
+[[features]]
+== Features
+
+See what the editor can do, with and without plugins.
+
+[cols="1,1"]
+|===
+
+a|
+[.lead]
+xref:plugins.adoc[Plugins]
+
+Browse all plugins.
+
+a|
+[.lead]
+xref:creating-a-plugin.adoc[Custom plugins]
+
+Extend {productname} by building custom plugins.
+
+a|
+[.lead]
+xref:tinymceai-introduction.adoc[TinyMCE AI]
+
+Add AI chat, actions, and reviews to the editor, using any OpenAI-compatible LLM. Contexts, MCP, and more also supported.
+
+a|
+[.lead]
+xref:introduction-to-powerpaste.adoc[PowerPaste]
+
+Clean up content pasted from Microsoft Word, Microsoft Excel, Google Docs and other HTML sources.
+
+a|
+[.lead]
+xref:exportpdf.adoc[Export to PDF]
+
+Convert {productname} content to PDF with a dedicated cloud or self-hosted service.
+
+a|
+[.lead]
+xref:a11ychecker.adoc[Accessibility Checker]
+
+Audit content for accessibility issues and help users fix them.
+
+|===
+
+[[formats-and-styling]]
+== Formats and styling
+
+Control which formats users can apply, and how content looks inside and outside the editor.
+
+[cols="1,1"]
+|===
+
+a|
+[.lead]
+xref:customize-ui.adoc[Customizing the UI]
+
+Change the editor's UI style, size and status bar.
+
+a|
+[.lead]
+xref:add-css-options.adoc[Content CSS]
+
+Style the editor content with `+content_css+` and `+content_style+`.
+
+a|
+[.lead]
+xref:content-formatting.adoc[Content formats]
+
+Define and customize how {productname} formats content with the `+formats+` option.
+
+a|
+[.lead]
+xref:user-formatting-options.adoc[User formatting controls]
+
+Configure the UI controls users use to apply formats like blocks, fonts, line heights, colors and styles, and more.
+
+a|
+[.lead]
+xref:importcss.adoc[Import CSS]
+
+Fill the Format menu with the CSS classes from the content CSS file.
+
+a|
+[.lead]
+xref:editor-content-css.adoc[CSS for rendering content]
+
+Some plugins add content that needs CSS in the published page to be rendered correctly.
+
+|===
+
+[[build-your-own]]
+== Build your own
+
+Add custom UI and features with the {productname} APIs.
+
+[cols="1,1"]
+|===
+
+a|
+[.lead]
+xref:ui-components.adoc[Custom UI]
+
+Create custom toolbar buttons, menu items, dialogs, sidebars and other UI.
+
+a|
+[.lead]
+xref:creating-a-plugin.adoc[Custom plugins]
+
+Package custom features as a plugin, with toolbar buttons, commands, translations and more.
+
+a|
+[.lead]
+xref:events.adoc[Events]
+
+Listen for editor, plugin and browser events.
+
+a|
+[.lead]
+xref:editor-command-identifiers.adoc[Commands]
+
+Run editor and plugin commands with `+execCommand()+`.
+
+a|
+[.lead]
+xref:editor-icon-identifiers.adoc[Icons]
+
+Browse {productname}'s icon library, for use in custom UI.
+
+a|
+[.lead]
+xref:apis/tinymce.editor.adoc[Editor API]
+
+Key API methods for integrating and extending {productname}.
+
+|===
+
+[[services-and-authentication]]
+== Services and authentication
+
+Some plugins require a back-end service, either hosted by {cloudname} or self-hosted.
+
+[cols="1,1"]
+|===
+
+a|
+[.lead]
+xref:bundle-intro-setup.adoc[Server-side services]
+
+Deploy the containerized services for premium plugins on Docker, Kubernetes or OpenShift.
+
+a|
+[.lead]
+xref:service-license-keys.adoc[Service license keys]
+
+Get and set the license keys for self-hosted services, such as TinyMCE AI and Export to PDF.
+
+a|
+[.lead]
+xref:generate-rsa-key-pairs.adoc[Key pairs for JWT]
+
+Create the private and public key pair used for JWT authentication with {cloudname} services.
+
+a|
+// Empty cell to even out the two-column grid.
+
+|===
+
+[[quality-and-compliance]]
+== Quality and compliance
+
+Make the editor and its content secure, accessible, and ready for other languages.
+
+[cols="1,1"]
+|===
+
+a|
+[.lead]
+xref:security.adoc[Security]
+
+See how {productname} guards against XSS and other risks, and which risks the application needs to handle.
+
+a|
+[.lead]
+xref:accessibility-overview.adoc[Accessibility]
+
+Configure keyboard and screen reader support, and find the navigation guide, keyboard shortcuts and conformance reports.
+
+a|
+[.lead]
+xref:ui-localization.adoc[UI localization]
+
+Change the language of the editor UI with the `+language+` and `+language_url+` options.
+
+a|
+[.lead]
+xref:content-localization.adoc[Content localization]
+
+Set the language and text direction of the content.
+
+|===
+
+[[licensing-and-billing]]
+== Licensing and billing
+
+Find out which keys each installation needs, and how {cloudname} counts usage.
+
+[cols="1,1"]
+|===
+
+a|
+[.lead]
+xref:invalid-api-key.adoc[Cloud API keys]
+
+Get an API key, and fix invalid API key and unregistered domain errors.
+
+a|
+[.lead]
+xref:understanding-editor-loads.adoc[Cloud editor loads]
+
+See how {cloudname} counts editor loads.
+
+a|
+[.lead]
+xref:license-key.adoc[Self-hosted license keys]
+
+Set up a GPL or commercial license key for self-hosted installations.
+
+a|
+[.lead]
+xref:self-hosted-trial.adoc[Self-hosted trial]
+
+Start a trial with the premium plugins, and optionally connect to {cloudname} services.
+
+|===
+
+[[help-and-releases]]
+== Help and releases
+
+Find out what changed, and where to get help.
+
+[cols="1,1"]
+|===
+
+a|
+[.lead]
+xref:release-notes.adoc[Release notes]
+
+See what changed in each {productname} {productmajorversion} release.
+
+a|
+[.lead]
+xref:support.adoc[Support]
+
+Get premium or community support, and check supported versions and platforms.
+
+|===

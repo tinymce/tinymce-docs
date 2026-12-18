@@ -4,7 +4,7 @@
 <textarea id="inline-css-docs-colours">
 <h1>Lantern Street Books: December newsletter</h1>
 <p>Hi {% raw %}{{Contact.FirstName}}{% endraw %},</p>
-<p>The shop stays open until 9 PM every weekday in December, and gift wrapping is free on every order until December 24.</p>
+<p>The shop stays open until 9 p.m. every weekday in December, and gift wrapping is free on every order until December 24.</p>
 <h2>Staff picks</h2>
 <table style="border-collapse: collapse; width: 100%;">
 <thead>
@@ -18,13 +18,13 @@
 </table>
 <h2>Events this month</h2>
 <ul>
-<li><strong>December 6, 7 PM:</strong> Rosa Delgado reads from <em>The Lighthouse Year</em>.</li>
-<li><strong>December 13, 10 AM:</strong> Story time for ages 3 to 7.</li>
-<li><strong>December 20, 6 PM:</strong> Winter book swap. Bring a book, take a book.</li>
+<li><strong>December 6, 7 p.m.:</strong> Rosa Delgado reads from <em>The Lighthouse Year</em>.</li>
+<li><strong>December 13, 10 a.m.:</strong> Story time for ages 3 to 7.</li>
+<li><strong>December 20, 6 p.m.:</strong> Winter book swap. Bring a book, take a book.</li>
 </ul>
 <p>New winter titles arrive every week, and our reading tables are open late.</p>
 <p><a class="button" href="https://www.example.com/">Reserve a seat</a></p>
-<p style="text-align: center;"><img src="{{imagesdir}}/inline-css-demo/bookshop-banner.jpg" alt="A bookshop with wooden balconies, tall bookshelves and an arched window" width="600" height="200"></p>
+<p style="text-align: center;"><img src="{{imagesdir}}/inline-css-demo/bookshop-banner.jpg" alt="A bookshop with wooden balconies, tall bookshelves and an arched window" style="width: 100%; height: auto;"></p>
 <p class="small-print">Lantern Street Books, 418 Lantern Street, Madison, WI 53703. (555) 010-0175. This email was sent to {% raw %}{{Contact.Email}}{% endraw %}.</p>
 </textarea>
 
@@ -56,7 +56,21 @@
     <span class="inline-css-demo__chevron" aria-hidden="true"></span>
     <h3>Rendered output</h3>
   </summary>
-  <iframe class="inline-css-demo__frame" data-frame title="Rendered output"></iframe>
+  <p class="inline-css-demo__note">These previews fill in the merge tags with sample values.</p>
+  <div class="inline-css-demo__compare">
+    <section class="inline-css-demo__preview">
+      <div class="inline-css-demo__column-header">
+        <h4>Without Inline CSS</h4>
+      </div>
+      <iframe class="inline-css-demo__frame" data-frame="standard" title="Rendered output without Inline CSS"></iframe>
+    </section>
+    <section class="inline-css-demo__preview">
+      <div class="inline-css-demo__column-header">
+        <h4>With Inline CSS</h4>
+      </div>
+      <iframe class="inline-css-demo__frame" data-frame="inlined" title="Rendered output with Inline CSS"></iframe>
+    </section>
+  </div>
 </details>
 </div>
 
@@ -141,7 +155,7 @@
 }
 
 /* Side-by-side HTML boxes. They stack when there isn't room for both.
-   The 2px gap shows the grey background, so it draws the divider either way. */
+   The 2px gap shows the gray background, so it draws the divider either way. */
 .inline-css-demo .inline-css-demo__compare {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -215,7 +229,27 @@
   border: 0;
 }
 
-/* Token colours for the HTML output. These match the docs site's code blocks, so CodePen looks the same. */
+/* Side-by-side previews. Each one has a label and the rendered email.
+   Each preview spans two rows of the parent grid, so side-by-side labels share a height. */
+.inline-css-demo .inline-css-demo__preview {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  min-width: 0;
+  background: #ffffff;
+}
+
+
+.inline-css-demo .inline-css-demo__note {
+  margin: 0;
+  padding: 8px 16px;
+  border-bottom: 2px solid #eee;
+  color: #59636e;
+  font-size: .8rem;
+}
+
+/* Token colors for the HTML output. These match the docs site's code blocks, so CodePen looks the same. */
 .inline-css-demo .hljs-tag,
 .inline-css-demo .hljs-name {
   color: navy;
@@ -238,8 +272,16 @@
   const standardOutput = demoRoot.querySelector('[data-output="standard"]');
   const inlinedOutput = demoRoot.querySelector('[data-output="inlined"]');
   const renderedPanel = demoRoot.querySelector('[data-panel="rendered"]');
-  const renderedOutput = demoRoot.querySelector('[data-frame]');
+  const frames = {
+    standard: demoRoot.querySelector('[data-frame="standard"]'),
+    inlined: demoRoot.querySelector('[data-frame="inlined"]')
+  };
   const latest = { standard: '', inlined: '' };
+
+  // Sample values for the merge tags, used only in the previews. In a real app, the email service fills in the values.
+  const sampleValues = { 'Contact.FirstName': 'Sarah', 'Contact.Email': 'sarah@example.com',
+    'Membership.Level': 'Gold', 'Membership.Points': '320' };
+  const fillMergeTags = (html) => html.replace(/\{\{([\w.]+)\}\}/g, (tag, name) => sampleValues[name] || tag);
 
   // Show HTML in a code box, with syntax highlighting when highlight.js is available
   const showHtml = (element, html) => {
@@ -251,26 +293,32 @@
   };
 
   // Size the iframe to its content. A closed accordion has no height, so only do this while it's open.
-  const resizeFrame = () => {
-    const doc = renderedOutput.contentDocument;
+  const resizeFrame = (frame) => {
+    const doc = frame.contentDocument;
     if (renderedPanel.open && doc && doc.documentElement) {
-      renderedOutput.style.height = Math.ceil(doc.documentElement.getBoundingClientRect().height) + 'px';
+      frame.style.height = Math.ceil(doc.documentElement.getBoundingClientRect().height) + 'px';
     }
   };
-  renderedOutput.addEventListener('load', resizeFrame);
-  renderedPanel.addEventListener('toggle', resizeFrame);
+  Object.values(frames).forEach((frame) => {
+    frame.addEventListener('load', () => resizeFrame(frame));
+  });
+  renderedPanel.addEventListener('toggle', () => Object.values(frames).forEach(resizeFrame));
+
+  // Show HTML in a preview iframe, so the page's own styles don't affect it.
+  // The padding is only for this preview. It isn't part of the email HTML.
+  const showPreview = (frame, html) => {
+    frame.srcdoc = '<base target="_blank"><style>body { padding: 0 15px; }</style>' + fillMergeTags(html);
+  };
 
   const showInlinedContent = (editor) => {
     latest.standard = editor.getContent();
     showHtml(standardOutput, latest.standard);
+    showPreview(frames.standard, latest.standard);
 
     editor.plugins.inlinecss.getContent().then((result) => {
       latest.inlined = result.html;
       showHtml(inlinedOutput, result.html);
-
-      // Show the inlined HTML in an iframe, so the page's own styles don't affect it.
-      // The padding is only for this preview. It isn't part of the email HTML.
-      renderedOutput.srcdoc = '<base target="_blank"><style>body { padding: 0 15px; }</style>' + result.html;
+      showPreview(frames.inlined, result.html);
     });
   };
 

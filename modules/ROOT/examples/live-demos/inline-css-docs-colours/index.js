@@ -6,8 +6,8 @@ tinymce.init({
     'mergetags', 'advtemplate', 'autolink', 'emoticons', 'charmap'
   ],
   toolbar: 'undo redo | blocks | ' +
-    'bold italic backcolor | align bullist numlist outdent indent | ' +
-    'link table | removeformat',
+    'bold italic forecolor backcolor | align bullist numlist outdent indent | ' +
+    'link image table mergetags | removeformat',
   menubar: 'edit insert format table tools',
   menu: {
     edit: { title: 'Edit', items: 'undo redo' },
@@ -37,7 +37,7 @@ tinymce.init({
   // Remove font-family styles from the content, including pasted ones, so all text uses the content CSS font
   invalid_styles: { '*': 'font-family' },
   font_size_formats: '12px 13px 14px 16px 18px 24px 32px',
-  // The colours in the text colour and background colour menus. color_cols sets the number of colours in each row.
+  // The colors in the text color and background color menus. color_cols sets the number of colors in each row.
   color_map: [
     '0c132c', 'Text',
     '17224f', 'Navy',
@@ -71,6 +71,13 @@ tinymce.init({
         { value: 'Contact.FirstName', title: 'First name' },
         { value: 'Contact.Email', title: 'Email' }
       ]
+    },
+    {
+      title: 'Membership',
+      menu: [
+        { value: 'Membership.Level', title: 'Membership level' },
+        { value: 'Membership.Points', title: 'Reward points' }
+      ]
     }
   ],
   advtemplate_templates: [
@@ -101,7 +108,7 @@ tinymce.init({
     .mce-content-body a { color: #0969da; }
     .mce-content-body figcaption { color: #59636e; }
 
-    /* Email content styles. The first two rules replace the text and link colours set above. */
+    /* Email content styles. The first two rules replace the text and link colors set above. */
     .mce-content-body { color: #0c132c; }
     .mce-content-body a { color: #002fe6; }
     h1, h2, h3 { color: #17224f; }

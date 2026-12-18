@@ -5,8 +5,8 @@ tinymce.init({
     'inlinecss', 'powerpaste', 'advcode', 'lists', 'link', 'image', 'table',
     'mergetags', 'advtemplate', 'autolink', 'emoticons', 'charmap'
   ],
-  toolbar: 'undo redo | bold italic underline styles | ' +
-    'align lineheight numlist bullist outdent indent | removeformat',
+  toolbar: 'undo redo | bold italic underline forecolor backcolor styles | ' +
+    'align lineheight numlist bullist outdent indent | link image table mergetags | removeformat',
   menubar: 'edit insert format table tools',
   menu: {
     edit: { title: 'Edit', items: 'undo redo' },
@@ -34,12 +34,12 @@ tinymce.init({
   // Remove font-family styles from the content, including pasted ones, so all text uses the content CSS font
   invalid_styles: { '*': 'font-family' },
   font_size_formats: '12px 14px 16px 18px 24px 32px',
-  // The colours in the text colour and background colour menus. color_cols sets the number of colours in each row.
+  // The colors in the text color and background color menus. color_cols sets the number of colors in each row.
   color_map: [
     '212529', 'Text',
     '1f5130', 'Dark green',
     '2f7d4a', 'Green',
-    '6b7280', 'Grey',
+    '6b7280', 'Gray',
     '0969da', 'Link blue',
     'ffffff', 'White',
     'f3f7f3', 'Light green',
@@ -69,6 +69,13 @@ tinymce.init({
       menu: [
         { value: 'Contact.FirstName', title: 'First name' },
         { value: 'Contact.Email', title: 'Email' }
+      ]
+    },
+    {
+      title: 'Garden club',
+      menu: [
+        { value: 'Club.PlotNumber', title: 'Plot number' },
+        { value: 'Club.RenewalDate', title: 'Renewal date' }
       ]
     }
   ],

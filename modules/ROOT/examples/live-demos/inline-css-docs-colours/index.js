@@ -5,8 +5,9 @@ tinymce.init({
     'inlinecss', 'powerpaste', 'advcode', 'lists', 'link', 'image', 'table',
     'mergetags', 'advtemplate', 'autolink', 'emoticons', 'charmap'
   ],
-  toolbar: 'undo redo | bold italic underline styles | ' +
-    'align lineheight numlist bullist outdent indent | removeformat',
+  toolbar: 'undo redo | blocks | ' +
+    'bold italic backcolor | align bullist numlist outdent indent | ' +
+    'link table | removeformat',
   menubar: 'edit insert format table tools',
   menu: {
     edit: { title: 'Edit', items: 'undo redo' },
@@ -16,7 +17,10 @@ tinymce.init({
     tools: { title: 'Tools', items: 'code' }
   },
 
-  // The list in the Styles toolbar button and the Format > Styles menu
+  // The list in the Blocks toolbar button
+  block_formats: 'Paragraph=p;Heading 1=h1;Heading 2=h2;Heading 3=h3',
+
+  // The list in the Format > Styles menu
   style_formats: [
     { title: 'Paragraph', format: 'p' },
     { title: 'Heading 1', format: 'h1' },
@@ -86,6 +90,9 @@ tinymce.init({
   ],
 
   content_css: 'writer',
+  // Inline CSS only uses stylesheet files whose URL contains 'writer' (content_style is always used).
+  // This skips the skin's content CSS, which has editor-only styles (such as overflow-wrap) that the email doesn't need.
+  inlinecss_file_filter: 'writer',
   content_style: `
     /* General content styles, added on top of content_css: 'writer'.
        The Inline CSS plugin copies matching rules into style attributes in its output. */

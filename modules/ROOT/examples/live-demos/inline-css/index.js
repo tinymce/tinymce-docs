@@ -89,6 +89,9 @@ tinymce.init({
   ],
 
   content_css: 'writer',
+  // Inline CSS only uses stylesheet files whose URL contains 'writer' (content_style is always used).
+  // This skips the skin's content CSS, which has editor-only styles (such as overflow-wrap) that the email doesn't need.
+  inlinecss_file_filter: 'writer',
   content_style: `
     /* General content styles, added on top of content_css: 'writer'.
        The Inline CSS plugin copies matching rules into style attributes in its output. */

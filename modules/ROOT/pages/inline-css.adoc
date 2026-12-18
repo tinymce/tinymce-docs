@@ -1,6 +1,6 @@
 = Inline CSS plugin
 :navtitle: Inline CSS
-:description: takes {productname} documents and outputs HTML formatted according to email-friendly HTML best practices (eg inlined CSS).
+:description: Outputs {productname} content as HTML with the CSS inlined, ready to send as email.
 :description_short: Inlines {productname} CSS for better presentation in email.
 :keywords: plugin, inlinecss, email friendly, email, output, inline, css, post-process, html
 :pluginname: Inline CSS
@@ -15,13 +15,13 @@ This plugin can be used with the xref:fullpagehtml.adoc[Full Page HTML] plugin t
 
 == Interactive example
 
-// Comparison spike: two variants while the team picks a colour scheme. Keep one before merging.
+// Comparison spike: two variants while the team picks a color scheme. Keep one before merging.
 
-=== Option A: docs colours
+=== Option A: docs colors
 
 liveDemo::inline-css-docs-colours[]
 
-=== Option B: standalone colours
+=== Option B: standalone colors
 
 liveDemo::inline-css[]
 
@@ -48,15 +48,15 @@ include::partial$misc/bundling-guide-link.adoc[]
 
 Enabling this plugin adds an extra API for fetching content from the editor:
 
-* `editor.getContent()` is the standard method, and returns the editor's HTML. This should be used for getting content to be saved for later editing.
-* `editor.plugins.inlinecss.getContent()` is the additional method, and returns HTML with styles inlined. This should be used for publishing. See the <<apis,API section>> for more information.
+* `editor.getContent()` is the standard method, and returns the editor's HTML. Use it to get content to save for later editing.
+* `editor.plugins.inlinecss.getContent()` is the additional method, and returns HTML with styles inlined. Use it to get content to publish. See the <<apis,API section>> for more information.
 
 IMPORTANT: Do not load content with inlined styles back into {productname}. The inlined styles take priority over the editor's stylesheets. This can make changing styles difficult for users.
 
 The Inline CSS plugin gets the content by calling `editor.getContent()`. Any xref:events.adoc#editor-core-events[`GetContent` event handlers] and xref:apis/tinymce.dom.serializer.adoc#addNodeFilter[serializer node filters] configured by the integrator also run before the styles are inlined, and changes they make are included in the output. This can be used to prepare content for email. For example:
 
 * Replace merge tags with real values, such as customer names
-* Remove content that should not be sent, such as internal notes.
+* Remove content that is not meant to be sent, such as internal notes.
 * Change relative image URLs to absolute URLs.
 
 These handlers and filters also run for every other `editor.getContent()` call. To change the HTML after the styles are inlined, use the result of the Promise instead.
@@ -68,7 +68,7 @@ The plugin will inline most styles applied to the content, by pulling them from 
 * In *xref:use-tinymce-classic.adoc[classic mode]*, this is all stylesheets applied to the editor's iframe, including the default content CSS and the skin's content CSS.
 * In *xref:use-tinymce-inline.adoc[inline mode]*, this is all stylesheets applied to the host page.
 
-This includes styles and stylesheets specified via the xref:add-css-options.adoc#content_css[`content_css`] and xref:add-css-options.adoc#content_style[`content_style`] options. It also includes styles from the <<full-page-html-plugin,Full Page HTML plugin>>'s `head` element.
+This includes styles and stylesheets specified using the xref:add-css-options.adoc#content_css[`content_css`] and xref:add-css-options.adoc#content_style[`content_style`] options. It also includes styles from the <<full-page-html-plugin,Full Page HTML plugin>>'s `head` element.
 
 However, selectors are matched against a copy of the editor content, without the elements around it. Recommendations:
 
@@ -81,11 +81,11 @@ The Inline CSS plugin will try to inline all applicable stylesheets by default. 
 
 . {productname}'s own skin.css files, which style the editor UI.
 . Files that <<inlinecss_file_filter,`inlinecss_file_filter`>> rejects.
-. Stylesheets with a `media` attribute that doesn't list `screen` or `all`.
+. Stylesheets with a `media` attribute that does not list `screen` or `all`.
 
 For example, a stylesheet linked as `<link rel="stylesheet" href="styles.css" media="print, screen">` would be included, but a stylesheet linked as `<link rel="stylesheet" href="styles.css" media="print">` would be skipped.
 
-The same rules apply to stylesheets pulled in using `@import`. This means an `@import` is skipped if it has a media list that doesn't list `screen` or `all`.
+The same rules apply to stylesheets pulled in using `@import`. This means an `@import` is skipped if it has a media list that does not list `screen` or `all`.
 
 For example, the following `@import` rules would be followed:
 
@@ -114,15 +114,15 @@ Two types of CSS rules are read from the stylesheets:
 * *Plain style rules* such as `+p { ... }+`
 * *Import rules* using `@import`
 
-Any other rules, including any nested inside other `@` rules, are skipped. This includes `@media` rules. Most of these rules can't be written as inline styles, so the plugin skips them.
+Any other rules, including any nested inside other `@` rules, are skipped. This includes `@media` rules. Most of these rules cannot be written as inline styles, so the plugin skips them.
 
 Some other styles will also not be inlined:
 
 * State-based pseudo-classes like `:hover` will not be inlined. Structural pseudo-classes like `:first-child` are inlined.
 * Pseudo-elements, as in selectors containing `::` are not inlined.
-* `!important` is ignored: it doesn't affect which rule wins, and it's removed from inlined styles.
+* `!important` is ignored: it does not affect which rule wins, and it is removed from inlined styles.
 
-When several rules set the same property, an existing `style` attribute wins, then the rule with higher specificity, then the rule that comes later, either in a later stylesheet or later in the same stylesheet. In classic mode, the editor's stylesheets are in this order: the skin's content CSS, the `content_css` files in the order listed, `content_style`, then styles from the <<full-page-html-plugin,Full Page HTML plugin>>. In inline mode, it's the order of the stylesheets on the host page.
+When several rules set the same property, an existing `style` attribute wins, then the rule with higher specificity, then the rule that comes later, either in a later stylesheet or later in the same stylesheet. In classic mode, the editor's stylesheets are in this order: the skin's content CSS, the `content_css` files in the order listed, `content_style`, then styles from the <<full-page-html-plugin,Full Page HTML plugin>>. In inline mode, it is the order of the stylesheets on the host page.
 
 === Are inherited styles inlined?
 
@@ -175,12 +175,12 @@ See xref:powerpaste-options.adoc[PowerPaste options] for the relevant controls.
 [[table-of-contents-plugin]]
 === Table of Contents plugin
 
-The default table of contents styles from {productname}'s skin are inlined. This includes a grey border, and no bullets on its items. To change them, add rules to `content_css` or `content_style` that are at least as specific as the skin's rules, such as `.mce-toc` and `.mce-toc ul > li`.
+The default table of contents styles from {productname}'s skin are inlined. This includes a gray border, and no bullets on its items. To change them, add rules to `content_css` or `content_style` that are at least as specific as the skin's rules, such as `.mce-toc` and `.mce-toc ul > li`.
 
 [[code-sample-plugin]]
 === Code Sample plugin
 
-Code blocks get the default code block styles from {productname}'s skin. This includes a light grey background, a monospace font and padding. Syntax highlighting colours are not included, because they only exist inside the editor. To change the code block styles, use a selector at least as specific as the skin's rule, such as `+pre[class*="language-"]+`.
+Code blocks get the default code block styles from {productname}'s skin. This includes a light gray background, a monospace font and padding. Syntax highlighting colors are not included, because they only exist inside the editor. To change the code block styles, use a selector at least as specific as the skin's rule, such as `+pre[class*="language-"]+`.
 
 [[merge-tags-plugin]]
 === Merge Tags plugin

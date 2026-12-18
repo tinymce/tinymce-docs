@@ -59,7 +59,7 @@ tinymce.init({
   table_use_colgroups: false,
   table_header_type: 'sectionCells',
 
-  // Ask the user whether to keep or remove formatting when pasting from Word, Google Docs or other web pages
+  // Ask the user whether to keep or remove formatting when pasting from Word, Google Docs or other HTML sources
   powerpaste_word_import: 'prompt',
   powerpaste_googledocs_import: 'prompt',
   powerpaste_html_import: 'prompt',
@@ -98,7 +98,7 @@ tinymce.init({
 
   content_css: 'writer',
   // Inline CSS only uses stylesheet files whose URL contains 'writer' (content_style is always used).
-  // This skips the skin's content CSS, which has editor-only styles (such as overflow-wrap) that the email doesn't need.
+  // This skips the skin's content CSS, which has editor-only styles (such as overflow-wrap) that the email does not need.
   inlinecss_file_filter: 'writer',
   content_style: `
     /* General content styles, added on top of content_css: 'writer'.

@@ -154,7 +154,7 @@
   outline-offset: -2px;
 }
 
-/* Side-by-side HTML boxes. They stack when there isn't room for both.
+/* Side-by-side HTML boxes. They stack when there is no room for both.
    The 2px gap shows the gray background, so it draws the divider either way. */
 .inline-css-demo .inline-css-demo__compare {
   display: grid;
@@ -266,7 +266,7 @@
 
 <script>
 // Shows the editor's output in the boxes below it, and updates the boxes after each edit.
-// This code is only for the demo page. It isn't needed to use the Inline CSS plugin.
+// This code is only for the demo page. It is not needed to use the Inline CSS plugin.
 (function () {
   const demoRoot = document.getElementById('inline-css-docs-colours-demo');
   const standardOutput = demoRoot.querySelector('[data-output="standard"]');
@@ -292,7 +292,7 @@
     }
   };
 
-  // Size the iframe to its content. A closed accordion has no height, so only do this while it's open.
+  // Size the iframe to its content. A closed accordion has no height, so only do this while it is open.
   const resizeFrame = (frame) => {
     const doc = frame.contentDocument;
     if (renderedPanel.open && doc && doc.documentElement) {
@@ -304,8 +304,8 @@
   });
   renderedPanel.addEventListener('toggle', () => Object.values(frames).forEach(resizeFrame));
 
-  // Show HTML in a preview iframe, so the page's own styles don't affect it.
-  // The padding is only for this preview. It isn't part of the email HTML.
+  // Show HTML in a preview iframe, so the page's own styles do not affect it.
+  // The padding is only for this preview. It is not part of the email HTML.
   const showPreview = (frame, html) => {
     frame.srcdoc = '<base target="_blank"><style>body { padding: 0 15px; }</style>' + fillMergeTags(html);
   };
@@ -327,7 +327,7 @@
     button.addEventListener('click', () => {
       Promise.resolve()
         .then(() => navigator.clipboard.writeText(latest[button.dataset.copy]))
-        .then(() => { button.textContent = 'Copied'; }, () => { button.textContent = "Couldn't copy"; })
+        .then(() => { button.textContent = 'Copied'; }, () => { button.textContent = 'Could not copy'; })
         .then(() => setTimeout(() => { button.textContent = 'Copy'; }, 1500));
     });
   });

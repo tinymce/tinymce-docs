@@ -208,15 +208,15 @@ tinymce.init({
     'link image table hr | removeformat',
   image_caption: true,
   // The default block formats, plus Blockquote.
-  block_formats: 'Paragraph=p; Heading 1=h1; Heading 2=h2; Heading 3=h3; Heading 4=h4; Heading 5=h5; Heading 6=h6; Preformatted=pre; Blockquote=blockquote',
+  block_formats: 'Paragraph=p;Heading 1=h1;Heading 2=h2;Heading 3=h3;Heading 4=h4;Heading 5=h5;Heading 6=h6;Preformatted=pre;Blockquote=blockquote',
   // Default menus, except File without New document,
   // and Format without underline and strikethrough.
   menu: {
     file: { title: 'File', items: 'print' },
     format: { title: 'Format', items: 'bold italic superscript subscript codeformat | styles blocks fontfamily fontsize align lineheight | forecolor backcolor | language | removeformat' }
   },
-  // One palette for text and highlight colors, with no red, green or blue,
-  // so colored content can't be mistaken for diff marks.
+  // The colors in the text color and highlight color menus, set explicitly
+  // so they stand out clearly from the colors the diff uses for changes.
   color_map: [
     '212529', 'Text',
     '59636e', 'Gray',
@@ -230,7 +230,7 @@ tinymce.init({
   color_cols: 4,
   content_css: 'writer',
   content_style: `
-    /* Shared docs demo styles. Use with content_css: 'writer'. */
+    /* General content styles, added on top of content_css: 'writer'. */
     .mce-content-body { color: #212529; line-height: 1.5; }
     .mce-content-body :is(h1, h2, h3, h4, h5, h6) { font-weight: 600; line-height: 1.25; margin-block: 2rem 1rem; }
     .mce-content-body a { color: #0969da; }
@@ -258,7 +258,7 @@ tinymce.init({
   powerpaste_word_import: 'clean',
   setup: (editor) => {
     editor.on('LoadContent', () => resolveLoadedContent(editor.getContent()));
-    // Buttons with an icon and a label, so readers can find them easily.
+    // Custom toolbar buttons that show an icon and a label.
     // "View revisions" is a toggle button: it is highlighted while the view is open,
     // and clicking it again closes the view. context: 'any' keeps it enabled
     // while the view is open.

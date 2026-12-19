@@ -1,59 +1,40 @@
-A new API, `editor.plugins.inlinecss.getContent();` has been added to support the new `InlineCSS` plugin
+[cols="1,1,2",options="header"]
+|===
+|Name |Arguments |Description
+|getContent |N/A |Returns a Promise that resolves to an object with an `html` property.
+|===
 
-The API’s function is to take a {productname} document, and processes it such that the previously separate CSS is applied inline to each HTML element.
-The `editor.plugins.inlinecss.getContent();` API does not require configuration from the user
+=== Example: using `+getContent+`
 
-The API will do the following
-
-* Fire the 'InlineCSS' event
-* Get the editor's content by calling the `editor.plugins.inlinecss.getContent();`
-* Collect all of the stylesheets defined by the `content_css` option
-* Collect all styles specified in the `content_style` option
-* Combine `content_css` and `content_style` styles while making sure `content_style` has a higher precedent
-* Iterate over the content within the {productname} editor viewport, by inlining any `InlineCSS` styles where it finds a selector match
-* Return an object that contains the content with `InlineCSS` as a `string`
-
-== Example
-
-[source,ts]
+[source,js]
 ----
-interface PluginAPI {
-  getContent: () => Promise<{
-    html: string;
-  }>
-}
+tinymce.init({
+  selector: 'textarea',
+  plugins: 'inlinecss',
+  content_css: false, // don't load the default content CSS, so it isn't inlined
+  content_style: 'h1 { color: #1a73e8; } p { font-size: 16px; }'
+});
+
+tinymce.activeEditor.plugins.inlinecss.getContent().then((result) => {
+  // result.html is a string of HTML with the styles inlined
+  sendEmail(result.html); // sendEmail is your own function
+});
 ----
 
-Result output after the `InlineCSS` content has been applied by the API
+=== Example: `+getContent+` response
+
+Response from `tinymce.activeEditor.getContent()`, which returns a string:
+
+[source,js]
+----
+'<h1>Hello world</h1>\n<p>Thanks for signing up.</p>'
+----
+
+Response from `tinymce.activeEditor.plugins.inlinecss.getContent()`, once its Promise resolves:
 
 [source,js]
 ----
 {
-  html: '<p style="color: red;">hello</p>'
+  html: '<h1 style="color: rgb(26, 115, 232); font-family: sans-serif; overflow-wrap: break-word;">Hello world</h1>\n<p style="font-size: 16px; font-family: sans-serif; overflow-wrap: break-word;">Thanks for signing up.</p>'
 }
 ----
-// @bforte do we need the below?
-
-// [cols="1,1,4",options="header"]
-// |===
-// |Name |Arguments |Description
-// |api-1 |args-1 |description-1
-// |api-2 |args-2 |description-2
-// |api-3 |args-3 |description-3
-// |===
-
-// .Examples
-// [source,js]
-// ----
-// // use-case-1
-// tinymce.activeEditor.plugins.inlinecss.arg-1();
-
-// // use-case-2
-// tinymce.activeEditor.plugins.inlinecss.arg-2();
-
-// // use-case-3
-// tinymce.activeEditor.plugins.inlinecss.arg-3();
-
-// // use-case-4
-// tinymce.activeEditor.plugins.inlinecss.arg-4();
-// ----

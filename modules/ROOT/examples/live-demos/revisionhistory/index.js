@@ -29,7 +29,7 @@ const summary = {
   draft: ({ threeDays }) =>
     `<p>You can work from home ${threeDays ? 'up to three days a week' : 'on Mondays and Fridays'}. Organize your office days with your manager, and keep your calendar up to date so your team knows where you are.</p>`
 };
-const mention = (id, name) => `<span class="mymention" data-mention-id="${id}">@${name}</span>`;
+const mention = (name) => `<span class="mention">@${name}</span>`;
 
 const whoText = ({ fixed, exceptions }) =>
   (fixed
@@ -41,9 +41,9 @@ const who = (options) => options.quote
   : heading(options.tidy ? 'h2' : 'bold', 'Who this policy applies to') + `\n<p>${whoText(options)}</p>`;
 
 const hours = {
-  todo: heading('bold', 'Working hours') + `\n<p>${mention('daniel-long', 'Daniel Long')}, please add our core hours and what we expect from people working from home.</p>`,
+  todo: heading('bold', 'Working hours') + `\n<p>${mention('Daniel Long')}, please add our core hours and what we expect from people working from home.</p>`,
   done: ({ fixed, travel, bold, tidy }) => {
-    const time = bold ? '<strong>10 a.m. to 3 p.m.</strong>' : '10 a.m. to 3 p.m.';
+    const time = bold ? '<strong>10 AM to 3 PM</strong>' : '10 AM to 3 PM';
     return heading(tidy ? 'h2' : 'h3', 'Working hours') + '\n' +
       (fixed
         ? `<p>Core hours are ${time} in your local time zone. Outside core hours, you can choose when you work, as long as your team agrees.</p>`
@@ -58,7 +58,7 @@ const hours = {
 
 const equipmentRow = (item, years) => `<tr>\n<td>${item}</td>\n<td>${years}</td>\n</tr>`;
 const equipment = {
-  todo: heading('bold', 'Home equipment') + `\n<p>${mention('amanda-jenkins', 'Amanda Jenkins')}, please add the equipment we provide and how to request it.</p>`,
+  todo: heading('bold', 'Home equipment') + `\n<p>${mention('Amanda Jenkins')}, please add the equipment we provide and how to request it.</p>`,
   done: ({ fixed, laptopStand }) => heading('h2', 'Home equipment') + '\n' +
     (fixed
       ? '<p>We provide the equipment you need to work safely and comfortably at home.</p>\n'
@@ -76,7 +76,7 @@ const equipment = {
 };
 
 const security = {
-  todo: heading('bold', 'Data and security') + `\n<p>${mention('daniel-long', 'Daniel Long')}, please add the security basics for working from home.</p>`,
+  todo: heading('bold', 'Data and security') + `\n<p>${mention('Daniel Long')}, please add the security basics for working from home.</p>`,
   done: ({ fixed, tidy }) => heading(tidy ? 'h2' : 'h3', 'Security and privacy') + '\n' + (fixed
     ? '<ul>\n<li>Lock your screen whenever you step away from your device.</li>\n<li>Use the company VPN when you connect from a public network.</li>\n<li><strong>Never print or store confidential documents at home, even for a short time.</strong></li>\n</ul>'
     : '<ul>\n<li>Lock your screen whenever you step away from the your device.</li>\n<li>Use the company VPN when you connect to from a public network.</li>\n<li>Never print or store confidential documents at home, even for a short time.</li>\n</ul>')
@@ -103,7 +103,7 @@ const revisions = [
   },
   {
     revisionId: '4',
-    createdAt: '2026-11-24T14:30:00.000Z',
+    createdAt: '2026-11-24T12:30:00.000Z',
     authorId: 'anastasia-reed',
     metadata: { source: 'ai', tags: [ { label: 'REVIEWED', classes: [ 'tag-secondary' ] } ] },
     content: policy(title({ tidy: true }), status.draftItalic, summary.draft({ threeDays: false }),
@@ -125,7 +125,7 @@ const revisions = [
   },
   {
     revisionId: '2',
-    createdAt: '2026-11-18T09:45:00.000Z',
+    createdAt: '2026-11-18T10:45:00.000Z',
     authorId: 'daniel-long',
     content: policy(title(), status.draft, summary.todo(),
       who({ fixed: false, exceptions: true }),
@@ -135,7 +135,7 @@ const revisions = [
   },
   {
     revisionId: '1',
-    createdAt: '2026-11-16T08:30:00.000Z',
+    createdAt: '2026-11-16T10:30:00.000Z',
     authorId: 'charlotte-henderson',
     metadata: { tags: [ { label: 'OUTLINE', classes: [ 'tag-secondary' ] } ] },
     content: policy(title(), status.draft, summary.todo(),
@@ -179,21 +179,8 @@ const revisionhistory_fetch_revision = (_editor, revision) => Promise.resolve().
 const mentions_fetch = (query, success) => {
   fetch(`${API_URL}?q=${encodeURIComponent(query.term.toLowerCase())}`)
     .then((response) => response.json())
-    .then((users) => success(users.data.map((user) => ({
-      id: user.id,
-      name: user.name,
-      image: user.avatar,
-      description: user.custom.role
-    }))))
+    .then((users) => success(users.data.map((user) => ({ id: user.id, name: user.name }))))
     .catch((error) => console.error(error));
-};
-
-const mentions_menu_complete = (editor, user) => {
-  const span = editor.getDoc().createElement('span');
-  span.className = 'mymention';
-  span.setAttribute('data-mention-id', user.id);
-  span.appendChild(editor.getDoc().createTextNode('@' + user.name));
-  return span;
 };
 
 tinymce.init({
@@ -209,12 +196,8 @@ tinymce.init({
   image_caption: true,
   // The default block formats, plus Blockquote.
   block_formats: 'Paragraph=p;Heading 1=h1;Heading 2=h2;Heading 3=h3;Heading 4=h4;Heading 5=h5;Heading 6=h6;Preformatted=pre;Blockquote=blockquote',
-  // Default menus, except File without New document,
-  // and Format without underline and strikethrough.
-  menu: {
-    file: { title: 'File', items: 'print' },
-    format: { title: 'Format', items: 'bold italic superscript subscript codeformat | styles blocks fontfamily fontsize align lineheight | forecolor backcolor | language | removeformat' }
-  },
+  // The default menus, without New document, Underline and Strikethrough.
+  removed_menuitems: 'newdocument underline strikethrough',
   // The colors in the text color and highlight color menus.
   // They stand out from the colors the diff uses for changes.
   color_map: [
@@ -230,14 +213,44 @@ tinymce.init({
   color_cols: 4,
   content_css: 'writer',
   content_style: `
-    /* General content styles, added on top of content_css: 'writer'. */
-    .mce-content-body { color: #212529; line-height: 1.5; }
-    .mce-content-body :is(h1, h2, h3, h4, h5, h6) { font-weight: 600; line-height: 1.25; margin-block: 2rem 1rem; }
-    .mce-content-body a { color: #0969da; }
-    .mce-content-body figcaption { color: #59636e; }
+    /* Final: minimal content_style for TinyMCE docs demos. Use with content_css: 'writer'. */
+
+    /* Near-black text instead of pure black; more line spacing for body text. */
+    .mce-content-body {
+      color: #212529;
+      line-height: 1.5;
+    }
+
+    /* Headings: tighter lines, semibold, more space above than below. */
+    .mce-content-body :is(h1, h2, h3, h4, h5, h6) {
+      font-weight: 600;
+      line-height: 1.25;
+      margin-block: 2rem 1rem;
+    }
+
+    /* Softer link blue. */
+    .mce-content-body a {
+      color: #0969da;
+    }
+
+    /* Caption colour that passes WCAG AA (writer's #999 does not). */
+    .mce-content-body figcaption {
+      color: #59636e;
+    }
+
+    /* Table of contents: no border, and the heading and top-level entries line up with body text. */
+    .mce-content-body .mce-toc {
+      border: none;
+    }
+    .mce-content-body .mce-toc h2 {
+      margin-inline: 0;
+    }
+    .mce-content-body .mce-toc > ul {
+      padding-left: 0;
+    }
 
     /* Styles for this demo's content */
-    .mymention { font-weight: 600; }
+    .mention { font-weight: 600; }
     img { max-width: 100%; height: auto; }
   `,
   // Revision History
@@ -251,9 +264,6 @@ tinymce.init({
   fetch_users: (userIds) => Promise.resolve(userIds.map(getUser)),
   // Mentions
   mentions_fetch,
-  mentions_menu_complete,
-  mentions_selector: 'span.mymention',
-  mentions_item_type: 'profile',
   // PowerPaste
   powerpaste_word_import: 'clean',
   setup: (editor) => {

@@ -1,6 +1,6 @@
 const API_URL = 'https://demouserdirectory.tiny.cloud/v1/users';
 
-// The people in this demo. In your application, these come from your user directory.
+// The people in this demo. In a real application, these come from the application's user directory.
 const avatar = (id, hash) => `https://sneak-preview.tiny.cloud/demouserdirectory/images/employee_${id}_128_${hash}.jpg`;
 const users = {
   'charlotte-henderson': { id: 'charlotte-henderson', name: 'Charlotte Henderson', avatar: avatar('charlotte-henderson', '5c575fc9') },
@@ -92,7 +92,7 @@ const footerImage = '<figure class="image align-center"><img src="{{imagesdir}}/
 
 const policy = (...parts) => parts.join('\n');
 
-// Saved revisions, newest first. In your application, these come from your server.
+// Saved revisions, newest first. In a real application, these come from the server.
 const revisions = [
   {
     revisionId: '5',
@@ -158,8 +158,8 @@ const toRevision = ({ authorId, content, ...revision }, includeContent) => ({
 let resolveLoadedContent;
 const loadedContent = new Promise((resolve) => { resolveLoadedContent = resolve; });
 
-// Return the list of revisions. Only the newest includes its content;
-// older content is loaded when it is selected, by revisionhistory_fetch_revision.
+// Return the list of revisions. Only the newest includes its content.
+// revisionhistory_fetch_revision loads an older revision's content when the reader selects it.
 const revisionhistory_fetch = () => loadedContent.then((html) => {
   if (revisions[0].content === null) {
     revisions[0].content = html;
@@ -215,8 +215,8 @@ tinymce.init({
     file: { title: 'File', items: 'print' },
     format: { title: 'Format', items: 'bold italic superscript subscript codeformat | styles blocks fontfamily fontsize align lineheight | forecolor backcolor | language | removeformat' }
   },
-  // The colors in the text color and highlight color menus, set explicitly
-  // so they stand out clearly from the colors the diff uses for changes.
+  // The colors in the text color and highlight color menus.
+  // They stand out from the colors the diff uses for changes.
   color_map: [
     '212529', 'Text',
     '59636e', 'Gray',
@@ -246,7 +246,7 @@ tinymce.init({
   revisionhistory_fetch_revision,
   revisionhistory_display_author: true,
   // The signed-in user, shown as the author of the DRAFT revision.
-  // Replace with the ID of the user in your application.
+  // Replace with the ID of the signed-in user.
   user_id: 'chloe-martin',
   fetch_users: (userIds) => Promise.resolve(userIds.map(getUser)),
   // Mentions
@@ -276,7 +276,7 @@ tinymce.init({
       }
     });
     // Save the current content as a new revision, then show it in the history.
-    // In your application, send the content to your server instead.
+    // In a real application, send the content to the server instead.
     editor.ui.registry.addButton('saverevision', {
       icon: 'save',
       text: 'Save revision',

@@ -1,37 +1,68 @@
-<div style="display: flex; gap: 20px; width: 100%;">
-  <div style="flex: 1; min-width: 0;">
-    <h2>The Code Plugin</h2>
-    <textarea class="codedemo" style="width: 100%;">
-      <p>The Code (<code>code</code>) plugin provides a dialog for viewing and editing the HTML of the editor content.</p>
-      <p>To open the Code dialog:</p>
-      <ul>
-        <li>On the menu bar, open <strong>View</strong> &gt; <strong>Source code</strong>.</li>
-        <li>On the menu bar, open <strong>Tools</strong> &gt; <strong>Source code</strong>.</li>
-        <li>Click the <strong>Source code</strong> toolbar button.</li>
-      </ul>
-    </textarea>
-  </div>
-  <div style="flex: 1; min-width: 0;">
-    <h2>The Enhanced Code Editor Plugin</h2>
-    <textarea class="advcodedemo" style="width: 100%;">
-      <p>The Enhanced Code Editor (<code>advcode</code>) plugin provides the same dialog as the code (<code>code</code>) plugin, but with the following additional features:</p>
-      <ul>
-        <li>Syntax highlighting.</li>
-        <li>Element matching and closing.</li>
-        <li>Code folding.</li>
-        <li>Multiple selections/carets.</li>
-        <li>Search and replace.</li>
-        <li>Dark or light mode for code display.</li>
-        <li>Increase and decrease display font size.</li>
-        <li>Full-screen mode.</li>
-      </ul>
-      <p>For the Enhanced Code Editor to offer a full-screen mode requires the <a href="https://www.tiny.cloud/docs/tinymce/latest/fullscreen">Full screen</a> plugin and requires the Enhanced Code Editor to be running in <a href="https://www.tiny.cloud/docs/tinymce/latest/advcode/#advcode_inline">inline mode</a>.</p>
-      <p>To open the Enhanced Code Editor dialog:</p>
-      <ul>
-        <li>On the menu bar, open <strong>View</strong> &gt; <strong>Source code</strong>.</li>
-        <li>On the menu bar, open <strong>Tools</strong> &gt; <strong>Source code</strong>.</li>
-        <li>Click the <strong>Source code</strong> toolbar button.</li>
-      </ul>
-    </textarea>
-  </div>
-</div>
+<textarea id="advcode">
+  <h1>Deposit checks with the mobile app</h1>
+  <p>With the Northfield Mobile™ app, you can deposit a paper check from anywhere, without a trip to a branch or ATM. Mobile deposit is free for all checking and savings accounts, and deposits made before 8 PM Eastern Time (ET) on a business day usually arrive the same day.</p>
+  <p><strong>On this page:</strong> <a href="#how-to-deposit">How to deposit a check</a> · <a href="#deposit-limits">Deposit limits</a> · <a href="#fund-availability">Fund availability</a> · <a href="#questions">Questions</a></p>
+  <h2><a id="how-to-deposit"></a>How to deposit a check</h2>
+  <p>You need the check, your phone and about two minutes. Make sure the app is up to date before you start.</p>
+  <ol>
+    <li>Sign the back of the check and write <strong>For mobile deposit only at Northfield Community Bank</strong> under the signature.</li>
+    <li>Open the app, select <strong>Deposit</strong>, then choose the account the money should go into.</li>
+    <li>Take a photo of the front and the back of the check when the app asks for them.</li>
+    <li>Enter the amount, check that it matches the check, then select <strong>Submit</strong>.</li>
+  </ol>
+  <blockquote>
+    <p>💡 <strong>Tips for a clear photo</strong></p>
+    <ul>
+      <li>Place the check on a dark, flat surface in good light.</li>
+      <li>Keep all four corners inside the frame.</li>
+      <li>Hold the phone directly above the check. If the photo shows a glare, turn off the flash.</li>
+    </ul>
+  </blockquote>
+  <h2><a id="deposit-limits"></a>Deposit limits</h2>
+  <p>Limits apply to each account and reset at midnight ET. Daily limits for Everyday Checking and savings accounts are going up to <span style="background-color: #fbeeb8;">$5,000</span>, so you can deposit larger checks without visiting a branch.</p>
+  <table style="border-collapse: collapse; width: 100%; border-width: 1px; border-color: #d0d7de;" border="1">
+    <caption>Daily and 30-day limits, from February 1, 2027</caption>
+    <colgroup><col style="width: 43.5%;"><col style="width: 31.9%;"><col style="width: 24.6%;"></colgroup>
+    <thead>
+      <tr style="background-color: #f6f8fa;">
+        <th style="padding: 8px; border-color: #d0d7de;">Account type</th>
+        <th style="padding: 8px; border-color: #d0d7de;">Per business day</th>
+        <th style="padding: 8px; border-color: #d0d7de;">Per 30 days</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="padding: 8px; border-color: #d0d7de;">Everyday Checking</td>
+        <td style="padding: 8px; border-color: #d0d7de;"><s>$2,500</s> $5,000</td>
+        <td style="padding: 8px; border-color: #d0d7de;">$10,000</td>
+      </tr>
+      <tr>
+        <td style="padding: 8px; border-color: #d0d7de;">Premier Checking</td>
+        <td style="padding: 8px; border-color: #d0d7de;">$10,000</td>
+        <td style="padding: 8px; border-color: #d0d7de;">$25,000</td>
+      </tr>
+      <tr>
+        <td style="padding: 8px; border-color: #d0d7de;">Savings and money market</td>
+        <td style="padding: 8px; border-color: #d0d7de;"><s>$2,500</s> $5,000</td>
+        <td style="padding: 8px; border-color: #d0d7de;">$10,000</td>
+      </tr>
+    </tbody>
+  </table>
+  <h2><a id="fund-availability"></a>Fund availability</h2>
+  <p>The first $225 of a deposit is available the next business day, and the rest is usually available within two business days. Larger deposits may be held for longer, and the app tells you when that happens. Keep the paper check in a safe place for 14 days, then shred it.</p>
+  <h2><a id="questions"></a>Questions</h2>
+  <details class="mce-accordion" open="open">
+    <summary>Can I deposit a check made out to someone else?</summary>
+    <p>No. The app only accepts checks made out to you, or to you and another owner of the account. For other checks, visit a branch.</p>
+  </details>
+  <details class="mce-accordion">
+    <summary>What happens if a deposit is rejected?</summary>
+    <p>The app sends a notice within one business day that explains why. Deposit the paper check at a branch or ATM instead, and don't submit it in the app again.</p>
+  </details>
+  <details class="mce-accordion">
+    <summary>Can I deposit a check from another country?</summary>
+    <p>No. Mobile deposit only accepts checks in US dollars from US banks. You can deposit other checks at a branch.</p>
+  </details>
+  <p><strong>Need help?</strong> Call (555) 010-0199, Monday to Friday, 7 AM – 9 PM ET, or read the <a href="https://www.example.com/">mobile deposit agreement</a>.</p>
+  <p style="text-align: center;">© 2026 Northfield Community Bank</p>
+</textarea>

@@ -7,16 +7,8 @@ tinymce.init({
   ],
   toolbar: 'undo redo | bold italic underline forecolor backcolor styles | ' +
     'align lineheight numlist bullist outdent indent | link image table mergetags | removeformat',
-  menubar: 'edit insert format table tools',
-  menu: {
-    edit: { title: 'Edit', items: 'undo redo' },
-    insert: { title: 'Insert', items: 'link image inserttable | mergetags inserttemplate | emoticons charmap' },
-    format: { title: 'Format', items: 'bold italic underline strikethrough | styles fontsize lineheight align | forecolor backcolor | removeformat' },
-    table: { title: 'Table', items: 'inserttable | cell row column | tableprops deletetable' },
-    tools: { title: 'Tools', items: 'code' }
-  },
 
-  // The list in the Styles toolbar button and the Format > Styles menu
+  // The list in the Styles toolbar button and the Format > Formats menu
   style_formats: [
     { title: 'Paragraph', format: 'p' },
     { title: 'Heading 1', format: 'h1' },
@@ -31,9 +23,6 @@ tinymce.init({
     { title: 'None', value: '' },
     { title: 'Button', value: 'button' }
   ],
-  // Remove font-family styles from the content, including pasted ones, so all text uses the content CSS font
-  invalid_styles: { '*': 'font-family' },
-  font_size_formats: '12px 14px 16px 18px 24px 32px',
   // The colors in the text color and background color menus. color_cols sets the number of colors in each row.
   color_map: [
     '212529', 'Text',
@@ -53,14 +42,13 @@ tinymce.init({
   relative_urls: false,
   remove_script_host: false,
 
-  // New tables get no border attribute and no <colgroup>, and the header row uses <thead> and <th> cells
+  // New tables get no border attribute.
+  // Column widths go on each cell, not in a <colgroup>, because some email clients ignore <colgroup> widths.
   table_default_attributes: {},
   table_use_colgroups: false,
-  table_header_type: 'sectionCells',
 
-  // Ask the user whether to keep or remove formatting when pasting from Word, Google Docs or other HTML sources
-  powerpaste_word_import: 'prompt',
-  powerpaste_googledocs_import: 'prompt',
+  // Ask the user whether to keep or remove formatting when pasting from HTML sources other than Word and Google Docs.
+  // Pasting from Word and Google Docs asks by default.
   powerpaste_html_import: 'prompt',
 
   mergetags_list: [
@@ -106,16 +94,18 @@ tinymce.init({
     .mce-content-body :is(h1, h2, h3, h4, h5, h6) { font-weight: 600; line-height: 1.25; margin-block: 2rem 1rem; }
     .mce-content-body a { color: #0969da; }
     .mce-content-body figcaption { color: #59636e; }
+    .mce-content-body .mce-toc { border: none; }
+    .mce-content-body .mce-toc h2 { margin-inline: 0; }
+    .mce-content-body .mce-toc > ul { padding-left: 0; }
 
     /* Email content styles */
     h1 { color: #1f5130; }
-    .preheader { color: #6b7280; font-size: 14px; }
+    .preheader { color: #6b7280; font-size: 10pt; }
     /* Uses the same selector as the writer content CSS blockquote rule, so these values replace writer's */
     .mce-content-body:not([dir=rtl]) blockquote { background-color: #eef6ee; border-left: 4px solid #2f7d4a; margin: 1rem 0; padding: 4px 16px; }
     th { background-color: #2f7d4a; color: #ffffff; text-align: left; }
     tr:nth-child(even) td { background-color: #f3f7f3; }
-    img { max-width: 100%; height: auto; }
     a.button { display: inline-block; padding: 10px 20px; border-radius: 6px; background-color: #2f7d4a; color: #ffffff; font-weight: bold; text-decoration: none; }
-    .footer { color: #6b7280; font-size: 12px; }
+    .footer { color: #6b7280; font-size: 8pt; }
   `
 });

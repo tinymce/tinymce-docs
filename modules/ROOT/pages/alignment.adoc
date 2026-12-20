@@ -1,0 +1,92 @@
+= Alignment
+:navtitle: Alignment
+:description: Alignment lines up text in a block on the left, center, or right, or justifies it, and positions images, media, and tables.
+:description_short: Align text, images, and tables.
+:keywords: alignment, align, text-align, justify, alignleft, aligncenter, alignright, alignjustify, alignnone, JustifyLeft, JustifyCenter, JustifyRight, JustifyFull, JustifyNone
+
+include::partial$misc/core-feature-summaries.adoc[tag=alignment]
+Users can center a heading, right-align a date, justify a block of text, or float an image next to text.
+
+Alignment is part of the core editor and does not require a plugin.
+
+[[interactive-example]]
+== Interactive example
+
+liveDemo::alignment[]
+
+[[what-alignment-does]]
+== What alignment does
+
+* Sets left, center, right, or justified alignment on each selected paragraph, heading, list, list item, table cell, `+div+`, `+pre+`, or `+figure+` element. The editor stores the alignment as an inline `+text-align+` style.
+* Positions images, audio, and video. Left and right alignment add a `+float+` style. Center alignment makes the element a block with automatic left and right margins.
+* Positions a captioned image with a class on its `+figure+` element: `+align-left+`, `+align-center+`, or `+align-right+`. The content CSS needs rules for these classes.
+* Positions tables with left and right margins.
+* Applies one alignment at a time. Choosing a new alignment replaces the old one. Choosing the alignment that is already applied removes it.
+* Is available from the `+align+` toolbar button, the four alignment toolbar buttons, the `+alignnone+` toolbar button, the *Align* item in the *Format* menu, and the `+Justify+` commands.
+
+[[basic-setup]]
+== Basic setup
+
+The default toolbar includes the four alignment buttons, and the default *Format* menu includes the *Align* item. To change which alignment buttons show, list them in the xref:toolbar-configuration-options.adoc#toolbar[`+toolbar+`] option.
+
+[source,js]
+----
+tinymce.init({
+  selector: 'textarea', // change this value according to your HTML
+  toolbar: 'undo redo | blocks | bold italic | alignleft aligncenter alignright alignjustify alignnone'
+});
+----
+
+To save toolbar space, use the `+align+` toolbar button instead. It shows the four alignments in one dropdown list.
+
+[[use-classes-instead-of-inline-styles]]
+== Use classes instead of inline styles
+
+Alignment has no options of its own. It uses the built-in `+alignleft+`, `+aligncenter+`, `+alignright+`, and `+alignjustify+` formats. To store alignment as a class instead of a `+text-align+` style, replace these formats with the xref:content-formatting.adoc#formats[`+formats+`] option.
+
+The new format replaces the built-in format completely. In this example, alignment only applies to paragraphs and headings, not to images or tables.
+
+[source,js]
+----
+tinymce.init({
+  selector: 'textarea', // change this value according to your HTML
+  formats: {
+    alignleft: { selector: 'p,h1,h2,h3,h4,h5,h6', classes: 'text-left' },
+    aligncenter: { selector: 'p,h1,h2,h3,h4,h5,h6', classes: 'text-center' },
+    alignright: { selector: 'p,h1,h2,h3,h4,h5,h6', classes: 'text-right' },
+    alignjustify: { selector: 'p,h1,h2,h3,h4,h5,h6', classes: 'text-justify' }
+  },
+  content_style: '.text-left { text-align: left; } .text-center { text-align: center; } .text-right { text-align: right; } .text-justify { text-align: justify; }'
+});
+----
+
+[[toolbar-buttons]]
+== Toolbar buttons
+
+[cols="1,3",options="header"]
+|===
+|Toolbar button identifier |Description
+// TODO: The align button is not in the core toolbar button list yet. Add it there and include it with a tag.
+|`+align+` |Dropdown list with alignment options to apply to the current block or image.
+include::partial$toolbar-button-ids/core-toolbar-buttons.adoc[tag=alignleft]
+include::partial$toolbar-button-ids/core-toolbar-buttons.adoc[tag=aligncenter]
+include::partial$toolbar-button-ids/core-toolbar-buttons.adoc[tag=alignright]
+include::partial$toolbar-button-ids/core-toolbar-buttons.adoc[tag=alignjustify]
+include::partial$toolbar-button-ids/core-toolbar-buttons.adoc[tag=alignnone]
+|===
+
+[[menu-items]]
+== Menu items
+
+[cols="1,1,2",options="header"]
+|===
+|Menu item identifier |Default menu location |Description
+include::partial$menu-item-ids/core-menu-items.adoc[tag=align]
+|===
+
+[[commands]]
+== Commands
+
+To align content from code, use the `+JustifyLeft+`, `+JustifyCenter+`, `+JustifyRight+`, and `+JustifyFull+` commands. To check whether the selection has an alignment, query their command state. For details, see xref:editor-command-identifiers.adoc#core-editor-commands[Core editor commands].
+
+To remove alignment, use the `+JustifyNone+` command. For details, see xref:editor-command-identifiers.adoc#miscellaneous-core-commands[Miscellaneous core commands].

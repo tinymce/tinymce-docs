@@ -16,7 +16,7 @@ tinymce.init({
   list_max_depth: 3,
   content_css: 'writer',
   content_style: `
-    /* Shared docs demo styles (content-style-final.css), used across demos with content_css: 'writer'. Keep them in line with the shared source. */
+    /* Shared docs demo styles (content-style-final.css), used across demos with content_css: 'writer'. Keep these styles in line with the shared source. */
 
     /* Near-black text instead of pure black; more line spacing for body text. */
     .mce-content-body {
@@ -36,7 +36,7 @@ tinymce.init({
       color: #0969da;
     }
 
-    /* Caption colour that passes WCAG AA (writer's #999 does not). */
+    /* Caption color that passes WCAG AA (writer's #999 does not). */
     .mce-content-body figcaption {
       color: #59636e;
     }

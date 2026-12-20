@@ -1,11 +1,10 @@
 = Indentation
 :navtitle: Indentation
-:description: Indentation moves paragraphs and other blocks in from the edge of the content, and nests list items.
+:description: Indent paragraphs and other blocks, and nest list items, in {productname}.
 :description_short: Indent blocks and nest list items.
-:keywords: indentation, indent, outdent, padding, margin, nested lists, indent_use_margin, list_max_depth
+:keywords: indentation, indent, outdent, padding, margin, nested lists, indent_use_margin, list_max_depth, Indent, Outdent, tab, shift+tab, nest, padding-left, right-to-left
 
-include::partial$misc/core-feature-summaries.adoc[tag=indentation]
-Users can set a quote or a note apart from the text around it, or build a nested list.
+Indentation moves paragraphs and other blocks in from the edge of the content, and nests list items. Users can set a quote or a note apart from the surrounding text, or build a nested list.
 
 Indentation is part of the core editor and does not require a plugin.
 
@@ -17,18 +16,18 @@ liveDemo::indentation[]
 [[what-indentation-does]]
 == What indentation does
 
-* Indents each selected paragraph, heading, or other block by adding a `+padding-left+` style. Each indent adds the xref:#indentation[`+indentation+`] value again, `+40px+` by default. Each outdent removes it again.
+* Indents each selected paragraph, heading, or other block by adding a `+padding-left+` style. Each indent adds the value of the `+indentation+` option, `+40px+` by default. Each outdent removes that amount. For details, see xref:#indentation[`+indentation+`].
 * Uses `+padding-right+` instead for right-to-left content.
-* Uses margins instead of padding when xref:#indent_use_margin[`+indent_use_margin+`] is `+true+`.
+* Uses margins instead of padding when the `+indent_use_margin+` option is `+true+`. For details, see xref:#indent_use_margin[`+indent_use_margin+`].
 * In a table cell, wraps the cell content in a paragraph and indents the paragraph.
-* Nests a list item in a new list under the item above it. Outdent moves the item back out. The xref:#list_max_depth[`+list_max_depth+`] option limits how deep lists can nest.
-* Nests list items when the user presses *Tab*, and moves them back out on *Shift+Tab*. In other blocks, *Tab* does not indent.
+* Nests a list item in a new list under the previous item. Outdent moves the item back out. The `+list_max_depth+` option limits how deep lists can nest. For details, see xref:#list_max_depth[`+list_max_depth+`].
+* Nests list items when the user presses *Tab*, and moves the list items back out on *Shift+Tab*. In other blocks, *Tab* does not indent.
 * Is available from the `+indent+` and `+outdent+` toolbar buttons and the `+Indent+` and `+Outdent+` commands. There are no indentation menu items.
 
 [[basic-setup]]
 == Basic setup
 
-The default toolbar includes the `+outdent+` and `+indent+` buttons. To place them in a custom toolbar, add them to the xref:toolbar-configuration-options.adoc#toolbar[`+toolbar+`] option.
+The default toolbar includes the `+outdent+` and `+indent+` buttons. To place these buttons in a custom toolbar, add the button identifiers to the `+toolbar+` option. For details, see xref:toolbar-configuration-options.adoc#toolbar[`+toolbar+`].
 
 [source,js]
 ----
@@ -43,10 +42,8 @@ tinymce.init({
 
 The following configuration options affect indentation.
 
-// TODO: The indentation partial says "defaults to 30px", but the default is 40px (checked in Options.ts and in the editor).
 include::partial$configuration/indentation.adoc[leveloffset=+1]
 
-// TODO: The list_max_depth partial says it requires the lists plugin, but core indentation also respects it without the plugin (tested in 8.11.1).
 include::partial$configuration/list_max_depth.adoc[leveloffset=+1]
 
 [[toolbar-buttons]]
@@ -62,4 +59,4 @@ include::partial$toolbar-button-ids/core-toolbar-buttons.adoc[tag=outdent]
 [[commands]]
 == Commands
 
-To indent or outdent the selection from code, use the `+Indent+` and `+Outdent+` commands. To check whether the selection can be indented or outdented, query their command state. For details, see xref:editor-command-identifiers.adoc#core-editor-commands[Core editor commands].
+To indent or outdent the selection from code, use the `+Indent+` and `+Outdent+` commands. To check whether the selection can be indented or outdented, query the command state of these commands. For details, see xref:editor-command-identifiers.adoc#core-editor-commands[Core editor commands].

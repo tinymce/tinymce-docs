@@ -1,0 +1,112 @@
+<textarea id="block-elements">
+<h1 id="mcetoc_welcome">Welcome to the Platform team</h1>
+<p>This page covers your first week: how we work, who to ask, and how to make your first change. Read it before your first stand-up. If something is out of date, edit it.</p>
+<aside class="note">
+  <p><strong>Before day one:</strong> check that you can sign in to email, chat, and the VPN.<sup id="footnote_100001" class="mce-footnote"><a href="#footnotes_entry_100001">1</a></sup> If something doesn't work, tell your team lead.</p>
+</aside>
+<div class="mce-toc">
+  <ul>
+    <li><a href="#mcetoc_welcome">Welcome to the Platform team</a>
+      <ul>
+        <li><a href="#mcetoc_how">How we work</a></li>
+        <li><a href="#mcetoc_week">Your first week</a></li>
+        <li><a href="#mcetoc_change">Making your first change</a>
+          <ul>
+            <li><a href="#mcetoc_tests">Writing tests</a></li>
+            <li><a href="#mcetoc_commits">Commit messages</a></li>
+          </ul>
+        </li>
+        <li><a href="#mcetoc_faq">Common questions</a></li>
+      </ul>
+    </li>
+  </ul>
+</div>
+<h2 id="mcetoc_how">How we work</h2>
+<p>We're a team of six. We look after the build system, the internal package registry, and the deployment pipeline. Most of our work comes from other teams, so we spend a lot of time answering questions.</p>
+<ul>
+  <li>Stand-up is at 9:30 every weekday, in the team channel.</li>
+  <li>We review each other's pull requests within one working day.</li>
+  <li>We pair on any change that affects production.<sup id="footnote_100002" class="mce-footnote"><a href="#footnotes_entry_100002">2</a></sup></li>
+  <li>If you've been stuck for more than half an hour, ask. Someone else has probably hit the same problem.</li>
+</ul>
+<h2 id="mcetoc_week">Your first week</h2>
+<table style="border-collapse: collapse; width: 100%;" border="1">
+  <thead>
+    <tr>
+      <th>Day</th>
+      <th>What happens</th>
+      <th>Who to ask</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Monday</td>
+      <td>Laptop setup and account access</td>
+      <td>IT help desk</td>
+    </tr>
+    <tr>
+      <td>Tuesday</td>
+      <td>Walkthrough of the build system</td>
+      <td>Your onboarding buddy</td>
+    </tr>
+    <tr>
+      <td>Wednesday</td>
+      <td>Pair on a small bug fix</td>
+      <td>Your onboarding buddy</td>
+    </tr>
+    <tr>
+      <td>Thursday</td>
+      <td>Join the on-call handover meeting</td>
+      <td>The on-call engineer</td>
+    </tr>
+    <tr>
+      <td>Friday</td>
+      <td>Open your first pull request</td>
+      <td>Your team lead</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="mcetoc_change">Making your first change</h2>
+<ol>
+  <li>Clone the repository and run the setup script.</li>
+  <li>Create a branch named after your ticket.</li>
+  <li>Make the change and add a test for it.</li>
+  <li>Open a pull request and ask your onboarding buddy to review it.</li>
+</ol>
+<h3 id="mcetoc_tests">Writing tests</h3>
+<p>Every change needs a test. We use the test runner that comes with Node.js:</p>
+<pre class="language-javascript"><code>import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { parseVersion } from '../src/version.js';
+
+test('parseVersion reads major, minor, and patch', () =&gt; {
+  assert.deepEqual(parseVersion('8.11.1'), { major: 8, minor: 11, patch: 1 });
+});</code></pre>
+<h3 id="mcetoc_commits">Commit messages</h3>
+<p>Use this format:</p>
+<blockquote>
+  <p>PLAT-123: Short summary in the imperative mood</p>
+  <p>Explain what changed and why. Wrap lines at 72 characters.</p>
+</blockquote>
+<h2 id="mcetoc_faq">Common questions</h2>
+<details class="mce-accordion">
+  <summary>Can I work from home in my first week?</summary>
+  <p>Yes, from Wednesday. Monday and Tuesday are in the office, so we can set up your laptop and accounts.</p>
+</details>
+<details class="mce-accordion">
+  <summary>When do I join the on-call roster?</summary>
+  <p>After about three months. You shadow two shifts first.</p>
+</details>
+<figure class="image"><img src="https://images.unsplash.com/photo-1724727012426-bb8f5b958a6d?w=1200&amp;h=300&amp;fit=crop&amp;crop=center&amp;auto=format&amp;q=80" alt="The word Welcome painted on a white brick wall" width="600" height="150" style="max-width: 100%; height: auto;">
+  <figcaption>Welcome to the team! Photo by <a href="https://unsplash.com/photos/a-brick-wall-with-a-welcome-sign-on-it-IVYLYIkj2Ww">Brady Jordan on Unsplash</a>.</figcaption>
+</figure>
+<hr>
+<p>Maintained by the Platform team. Last reviewed in November.</p>
+<div class="mce-footnotes">
+  <hr>
+  <ol>
+    <li id="footnotes_entry_100001"><a class="mce-footnotes-backlink" href="#footnote_100001">^&nbsp;</a><span class="mce-footnotes-note">The VPN setup guide is on the IT help desk site.</span></li>
+    <li id="footnotes_entry_100002"><a class="mce-footnotes-backlink" href="#footnote_100002">^&nbsp;</a><span class="mce-footnotes-note">This includes the staging environment, because other teams test against it.</span></li>
+  </ol>
+</div>
+</textarea>

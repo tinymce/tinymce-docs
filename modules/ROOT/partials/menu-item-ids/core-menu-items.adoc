@@ -3,16 +3,26 @@
 |Menu item identifier |xref:menus-configuration-options.adoc#example-the-tinymce-default-menu-items[Default Menu Location] |Description
 |`+align+` |Format |Changes alignment to the current block or selection.
 |`+backcolor+` |Format |Applies background color to selection.
+// tag::blocks[]
 |`+blocks+` |Format |Applies block formats to current selection.
+// end::blocks[]
+// tag::bold[]
 |`+bold+` |Format |Applies bold format to current selection.
+// end::bold[]
+// tag::codeformat[]
 |`+codeformat+` |Format |Applies inline code format to current selection.
+// end::codeformat[]
 |`+copy+` |Edit |Copies the current selection into clipboard.
 |`+cut+` |Edit |Cuts the current selection into clipboard.
 |`+forecolor+` |Format |Applies foreground/text color to selection.
 |`+fontfamily+` |Format |Dropdown list with font families to apply to selection.
 |`+fontsize+` |Format |Dropdown list with font sizes to apply to selection.
+// tag::hr[]
 |`+hr+` |Insert |Inserts a horizontal rule into the editor.
+// end::hr[]
+// tag::italic[]
 |`+italic+` |Format |Applies italic format to current selection.
+// end::italic[]
 |`+language+` |Format |Dropdown list with languages to apply to the selection. This item requires the xref:content-localization.adoc#content_langs[`+content_langs+` option].
 |`+lineheight+` |Format |Dropdown list with line heights to apply to selection.
 |`+newdocument+` |File |Creates a new document.
@@ -20,13 +30,25 @@
 |`+pastetext+` |Edit |Toggles paste as plain text on/off. When in plain text mode, all rich content is converted into plain text.
 |`+print+` |File |Prints the current document.
 |`+redo+` |Edit |To redo the last undo-ed operation.
+// tag::removeformat[]
 |`+removeformat+` |Format |Removes all formats form the current selection.
+// end::removeformat[]
 |`+selectall+` |Edit |Selects all the editor contents.
+// tag::strikethrough[]
 |`+strikethrough+` |Format |Applies strikethrough format to current selection.
-|`+styles+` |styles |Dropdown list with styles to apply to selection.
+// end::strikethrough[]
+// tag::styles[]
+|`+styles+` |Format |Dropdown list with styles to apply to selection.
+// end::styles[]
+// tag::subscript[]
 |`+subscript+` |Format |Applies subscript format to current selection.
+// end::subscript[]
+// tag::superscript[]
 |`+superscript+` |Format |Applies superscript format to current selection.
+// end::superscript[]
+// tag::underline[]
 |`+underline+` |Format |Applies underline format to current selection.
+// end::underline[]
 |`+undo+` |Edit |To undo the last operation.
 |`+visualaid+` |View |Toggles visual aids on/off.
 |===

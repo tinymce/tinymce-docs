@@ -1,0 +1,222 @@
+= Inline elements
+:navtitle: Inline elements
+:description: Control which inline elements, such as bold, italic, code, and links, can exist in the content, and how users create and change them.
+:description_short: Control the inline elements in content.
+:keywords: inline elements, bold, italic, underline, strikethrough, superscript, subscript, code, link, formats, inline_boundaries, keep_styles, custom_elements
+
+Inline elements mark up words and phrases inside a block, such as bold text, code, and links. Applications that store or publish content often expect certain inline markup. For example, the published site might expect `+strong+` instead of `+b+`, or might not support inline code elements. At the same time, users expect familiar tools for making text bold, adding links, and marking up code.
+
+{productname} edits HTML directly, so bold text, code, links, and other inline content are HTML elements in the content. Integrators control which inline elements can exist in the content, and which user interface (UI) controls, such as toolbar buttons and menu items, users get to apply them.
+
+Bold and italic text, code, links, and other basic inline elements are part of the core editor. So are the options that configure them. Some other inline content, such as footnotes and merge tags, needs a plugin.
+
+This page covers inline elements. For styling inline content, such as text color and fonts, see xref:styling.adoc[Styling].
+
+[[interactive-example]]
+== Interactive example
+
+// Demo fiddle: https://fiddle.tiny.cloud/XvKN1slWPo/0
+liveDemo::inline-elements[]
+
+[[what-inline-elements-give-you]]
+== What inline elements give you
+
+* *Familiar markup options.* Users mark up text with toolbar buttons, menu items, keyboard shortcuts such as Ctrl+B, and Markdown-style text patterns such as `+**bold**+`.
+* *Toolbars and menus that show only the elements you choose.* Integrators choose which inline elements users can create from the toolbar and menus. Users see only what the application supports.
+* *Predictable output.* Integrators decide which element each toolbar button, shortcut, and text pattern creates, such as `+strong+` or `+b+` for bold.
+* *Content that matches the structure your application expects.* Integrators choose which inline elements are allowed. The editor removes elements that are not allowed.
+* *Inline elements beyond bold and italic.* The core editor also supports other HTML inline elements, such as `+code+`, `+kbd+`, `+mark+`, `+abbr+`, and `+cite+`. Integrators can offer them to mark up code, keys, highlighted text, abbreviations, citations, and more.
+
+[[inline-elements-in-tinymce]]
+== Inline elements in {productname}
+
+The core editor supports the following inline elements by default:
+
+* *Basic markup elements:* bold (`+strong+`), italic (`+em+`), strikethrough (`+s+`), superscript (`+sup+`), subscript (`+sub+`), and code (`+code+`). Users can create these with built-in UI (see <<toolbar-buttons,Toolbar buttons>> and <<menu-items,Menu items>>). Bold and italic also have <<text-patterns,text patterns>> and <<keyboard-shortcuts,keyboard shortcuts>>.
+* *Links:* the `+a+` element. The link format and the link commands are part of the core editor. The xref:link.adoc[Link] plugin adds the UI for links, such as the link dialog and the Ctrl+K shortcut.
+* *Other HTML inline elements:* `+abbr+`, `+cite+`, `+dfn+`, `+kbd+`, `+mark+`, `+q+`, `+samp+`, `+small+`, `+time+`, and `+var+`. These are supported in the content, but no built-in UI creates them. Integrators can create custom UI for them, such as xref:custom-toolbarbuttons.adoc[toolbar buttons] and xref:creating-custom-menu-items.adoc[menu items], if desired.
+
+Other inline content is added by certain plugins:
+
+* Images: xref:image.adoc[Image]
+* Anchors: xref:anchor.adoc[Anchor]
+* Footnote markers: xref:footnotes.adoc[Footnotes]
+* Merge tags: xref:mergetags.adoc[Merge Tags]
+* Mentions of other users: xref:mentions.adoc[Mentions]
+* Non-breaking spaces: xref:nonbreaking.adoc[Nonbreaking Space]
+* Dates and times: xref:insertdatetime.adoc[Insert Date/Time]
+* Special characters and emoji: xref:charmap.adoc[Character Map], xref:emoticons.adoc[Emoticons], and xref:advanced-typography.adoc[Advanced Typography]
+
+To use elements that are not part of HTML, see <<add-custom-inline-elements>>.
+
+To create inline elements programmatically, see <<commands>>.
+
+[[configuration]]
+== Configuration
+
+{productname}'s default inline configuration covers common use cases with no extra work. To change which inline elements are allowed, which HTML they use, or the UI that creates them, use the options below. Each one is optional.
+
+[[control-which-inline-elements-are-allowed]]
+=== Control which inline elements are allowed
+
+The content filtering options control which elements can exist in the content. The editor removes elements that are not allowed, but keeps the text inside them.
+
+* xref:content-filtering.adoc#schema[`+schema+`] sets the base set of elements: `+html5+` (the default), `+html5-strict+`, or `+html4+`.
+* xref:content-filtering.adoc#valid_elements[`+valid_elements+`] and xref:content-filtering.adoc#extended_valid_elements[`+extended_valid_elements+`] set or extend the list of allowed elements and attributes.
+* xref:content-filtering.adoc#invalid_elements[`+invalid_elements+`] lists elements to remove.
+* xref:content-filtering.adoc#valid_children[`+valid_children+`] sets which elements can contain which other elements. If an element is not allowed inside its parent, the editor can move it instead of removing it. For example, with `+valid_children: '-p[kbd]'+`, the editor moves a `+kbd+` element out of its paragraph into a new paragraph.
+
+For an overview, see xref:content-filtering.adoc[Content filtering].
+
+[[define-inline-formats]]
+=== Define inline formats
+
+The editor creates inline elements through formats. A format is a named rule that describes the HTML the editor adds or changes when applying that format. {productname} has xref:content-formatting.adoc#built-in-formats[built-in inline formats] for bold, italic, underline, strikethrough, superscript, subscript, code, `+samp+`, and links.
+
+To change the HTML that a built-in format produces, register a format with the same name with the xref:content-formatting.adoc#formats[`+formats+`] option. The new format replaces the built-in format completely. It does not merge with it. For example, the built-in underline format adds a `+span+` element with a `+text-decoration: underline+` style, not a `+u+` element. This configuration makes underline produce a `+u+` element:
+
+[source,js]
+----
+tinymce.init({
+  selector: 'textarea', // change this value according to your HTML
+  formats: {
+    underline: { inline: 'u', exact: true }
+  }
+});
+----
+
+To add a format for another inline element, register a new format. For example, `+kbd: { inline: 'kbd' }+` adds a format named `+kbd+` that creates a `+kbd+` element.
+
+A format can also set xref:content-formatting.adoc#format-parameters[classes, styles, and attributes]. Every element created with that format gets them.
+
+[[choose-the-inline-elements-users-can-create]]
+=== Choose the inline elements users can create
+
+To offer or remove the toolbar button for an inline element, add it to or leave it out of the xref:toolbar-configuration-options.adoc#toolbar[`+toolbar+`] option. To offer or remove a menu item, list the menu items in the xref:menus-configuration-options.adoc#menu[`+menu+`] option.
+
+For example, this configuration offers bold, italic, strikethrough, superscript, subscript, and code, but not underline:
+
+[source,js]
+----
+tinymce.init({
+  selector: 'textarea', // change this value according to your HTML
+  toolbar: 'undo redo | bold italic strikethrough | superscript subscript | removeformat',
+  menu: {
+    format: { title: 'Format', items: 'bold italic strikethrough superscript subscript codeformat | removeformat' }
+  }
+});
+----
+
+By default, the `+styles+` toolbar button and menu item also offer inline formats, in an *Inline* group: Bold, Italic, Underline, Strikethrough, Superscript, Subscript, and Code. The `+styles+` list is set by the `+style_formats+` option. For details, see xref:styling.adoc[Styling].
+
+The toolbar and menus control which inline elements users can create. They do not control which elements can exist in the content. For that, see <<control-which-inline-elements-are-allowed>>.
+
+[[make-inline-elements-non-editable]]
+=== Make inline elements non-editable
+
+Integrators can stop users from changing some inline content, such as a product name or a placeholder.
+
+* The xref:non-editable-content-options.adoc#noneditable_class[`+noneditable_class+`] option sets the class that marks content as non-editable. The default value is `+mceNonEditable+`.
+* The xref:non-editable-content-options.adoc#editable_class[`+editable_class+`] option sets the class that marks content inside a non-editable element as editable. The default value is `+mceEditable+`.
+* The xref:non-editable-content-options.adoc#noneditable_regexp[`+noneditable_regexp+`] option makes text that matches a regular expression non-editable.
+
+For all options, see xref:non-editable-content-options.adoc[Non-editable content options].
+
+[[keep-formatting-on-a-new-line]]
+=== Keep formatting on a new line
+
+The xref:content-behavior-options.adoc#keep_styles[`+keep_styles+`] option sets whether the editor keeps the current text formatting when a user presses Enter. The default value is `+true+`.
+
+[[control-where-users-can-add-inline-elements]]
+=== Control where users can add inline elements
+
+* The xref:content-formatting.adoc#format_empty_lines[`+format_empty_lines+`] option sets whether inline formats are applied to empty lines in a selection that spans several lines. The default value is `+false+`.
+* The xref:content-formatting.adoc#format_noneditable_selector[`+format_noneditable_selector+`] option sets which non-editable elements a format can wrap.
+
+[[control-typing-at-the-edge-of-links-and-code]]
+=== Control typing at the edge of links and code
+
+By default, when the cursor is at the end of a link or `+code+` element, text that the user types goes inside the element. Pressing the right arrow key moves the cursor outside the element.
+
+* The xref:content-behavior-options.adoc#inline_boundaries[`+inline_boundaries+`] option turns this behavior on or off. The default value is `+true+`. When it is off, text typed at the end of a link goes outside the link.
+* The xref:content-behavior-options.adoc#inline_boundaries_selector[`+inline_boundaries_selector+`] option sets which elements have this behavior.
+
+[[add-custom-inline-elements]]
+=== Add custom inline elements
+
+The xref:content-filtering.adoc#custom_elements[`+custom_elements+`] option adds elements that are not part of HTML. A `+~+` before the element name makes it an inline element, based on `+span+`. For example, `+custom_elements: '~my-tag'+`.
+
+[[toolbar-buttons]]
+== Toolbar buttons
+
+[cols="1,3",options="header"]
+|===
+|Toolbar button identifier |Description
+include::partial$toolbar-button-ids/core-toolbar-buttons.adoc[tag=bold]
+include::partial$toolbar-button-ids/core-toolbar-buttons.adoc[tag=italic]
+include::partial$toolbar-button-ids/core-toolbar-buttons.adoc[tag=underline]
+include::partial$toolbar-button-ids/core-toolbar-buttons.adoc[tag=strikethrough]
+include::partial$toolbar-button-ids/core-toolbar-buttons.adoc[tag=superscript]
+include::partial$toolbar-button-ids/core-toolbar-buttons.adoc[tag=subscript]
+include::partial$toolbar-button-ids/core-toolbar-buttons.adoc[tag=removeformat]
+|===
+
+[[menu-items]]
+== Menu items
+
+[cols="1,1,2",options="header"]
+|===
+|Menu item identifier |Default menu location |Description
+include::partial$menu-item-ids/core-menu-items.adoc[tag=bold]
+include::partial$menu-item-ids/core-menu-items.adoc[tag=italic]
+include::partial$menu-item-ids/core-menu-items.adoc[tag=underline]
+include::partial$menu-item-ids/core-menu-items.adoc[tag=strikethrough]
+include::partial$menu-item-ids/core-menu-items.adoc[tag=superscript]
+include::partial$menu-item-ids/core-menu-items.adoc[tag=subscript]
+include::partial$menu-item-ids/core-menu-items.adoc[tag=codeformat]
+include::partial$menu-item-ids/core-menu-items.adoc[tag=removeformat]
+|===
+
+[[text-patterns]]
+== Text patterns
+
+[cols="1,1",options="header"]
+|===
+|Type the text between these characters |Creates
+|`+*text*+` |Italic
+|`+**text**+` |Bold
+|===
+
+The xref:content-behavior-options.adoc#text_patterns[`+text_patterns+`] option sets these patterns. The text changes to the element when the user presses Space or Enter after the closing characters. Integrators can also add patterns, for example for strikethrough or code. Setting the option replaces all the default patterns, so include any defaults you want to keep.
+
+[[keyboard-shortcuts]]
+== Keyboard shortcuts
+
+[cols="1,1,1",options="header"]
+|===
+|Action |Windows or Linux |macOS
+|Bold |Ctrl+B |⌘+B
+|Italic |Ctrl+I |⌘+I
+|Underline |Ctrl+U |⌘+U
+|===
+
+The xref:link.adoc[Link] plugin adds Ctrl+K (⌘+K) to insert a link. For all shortcuts, see xref:keyboard-shortcuts.adoc[Keyboard shortcuts].
+
+[[commands]]
+== Commands
+
+To create inline elements from code, use these commands. For details, see xref:editor-command-identifiers.adoc#core-editor-commands[Core editor commands] and xref:editor-command-identifiers.adoc#miscellaneous-core-commands[Miscellaneous core commands].
+
+* `+Bold+`, `+Italic+`, `+Underline+`, `+Strikethrough+`, `+Superscript+`, and `+Subscript+` toggle a basic inline element.
+* `+mceToggleFormat+` toggles a format by name, such as `+code+`.
+* `+RemoveFormat+` removes formatting from the selection.
+* `+CreateLink+` (or its alias `+mceInsertLink+`) adds a link. `+Unlink+` removes links from the selection.
+
+[[related-features]]
+== Related features
+
+* xref:block-elements.adoc[Block elements]: control the block structure of content.
+* xref:styling.adoc[Styling]: control how block and inline content looks.
+* xref:content-filtering.adoc[Content filtering]: all options for allowed elements and attributes.
+* xref:link.adoc[Link]: the UI for adding and editing links.
+* xref:content-formatting.adoc#built-in-formats[Built-in formats]: the format names that commands and styles use.

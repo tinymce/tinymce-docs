@@ -1,0 +1,290 @@
+= Styling
+:navtitle: Styling
+:description: Set how content looks: add CSS to the editor, define the styles users can apply, and choose the styling controls they get.
+:description_short: Set how content looks and which styles users can apply.
+:keywords: styling, styles, content styles, content_css, content_style, formats, style_formats, style_formats_merge, importcss, removeformat, valid_styles, valid_classes, classes
+
+Application content should look consistent, follow the brand, and be easy to restyle later. At the same time, users expect to style their content in many ways.
+
+{productname} lets integrators set how content can look, and choose which styling options users get. Users style content with toolbar buttons and menu items, such as bold, italic, font size, and text color, and with named styles from the Formats menu or other custom controls.
+
+Styling is part of the core editor and does not require a plugin.
+
+This page covers how content looks. For the elements in the content, such as headings, lists, bold text, and links, see xref:block-elements.adoc[Block elements] and xref:inline-elements.adoc[Inline elements].
+
+[[interactive-example]]
+== Interactive example
+
+liveDemo::styling[]
+
+[[what-styling-gives-you]]
+== What styling gives you
+
+* *Styling options users expect.* Users make text bold or italic, change fonts, sizes, colors, alignment, and indentation, and pick named styles from the Formats menu.
+* *Content that matches the desired style.* Named styles add the application's classes, so the content follows the application's CSS instead of one-off formatting.
+* *Control over the output.* Integrators decide which classes, styles, and attributes each style adds, and which styles and classes the content can keep.
+* *As much choice as your application supports.* Integrators can offer every style the application supports, from a wide range to a minimal set. Large Formats menus can use submenus and group headings.
+
+[[how-styling-works]]
+== How styling works
+
+Integrators configure styling:
+
+* The content CSS sets how elements look in the editor.
+* Formats define the classes, styles, and attributes that the editor adds to the content.
+* The toolbar, the menus, and the `+style_formats+` option set which styles and styling controls users get.
+
+Users apply styling:
+
+* Toolbar buttons, such as bold, italic, font size, text color, and *Clear formatting*.
+* Menu items, mostly in the *Format* menu.
+* Keyboard shortcuts, such as Ctrl+B (⌘+B on macOS) for bold.
+* Text patterns, such as typing `+**text**+` and then a space for bold.
+
+Plugins add more:
+
+* For integrators: xref:importcss.adoc[Import CSS] fills the Formats menu with the classes in the content CSS. xref:inline-css.adoc[Inline CSS] enables integrators to fetch a copy of the content with the content CSS turned into inline styles, for example for email.
+* For users: xref:formatpainter.adoc[Format Painter] copies styling from one part of the content to another. xref:permanentpen.adoc[Permanent Pen] applies a preset style, such as a font and color, to all new text while it is turned on. xref:advlist.adoc[List Styles] sets the marker style of lists. The xref:image.adoc[Image], xref:link.adoc[Link], and xref:table.adoc[Table] plugins can offer a list of classes in their dialogs.
+
+[[set-up-styling]]
+== Set up styling
+
+The sections below follow the usual setup order. Each one is optional.
+
+[[set-the-base-look-with-content-css]]
+=== Set the base look with content CSS
+
+The content CSS sets how content looks in the editor.
+
+* xref:add-css-options.adoc#content_css[`+content_css+`] loads CSS files into the editor. It also accepts one of the content CSS files that come with {productname}: `+default+`, `+dark+`, `+document+`, `+writer+`, `+tinymce-5+`, or `+tinymce-5-dark+`.
+* xref:add-css-options.adoc#content_style[`+content_style+`] adds custom CSS rules directly.
+* xref:add-css-options.adoc#font_css[`+font_css+`] loads font files, such as web fonts.
+* xref:add-css-options.adoc#body_class[`+body_class+`] and xref:add-css-options.adoc#body_id[`+body_id+`] add a class or an ID to the editor body, so CSS rules can target the editor.
+
+For example, this configuration uses the Writer content CSS and adds a rule for a `+lead+` class:
+
+[source,js]
+----
+tinymce.init({
+  selector: 'textarea', // change this value according to your HTML
+  content_css: 'writer',
+  content_style: '.lead { font-size: 1.25em; }'
+});
+----
+
+NOTE: `+content_css+` is for classic editors, where the content is in an iframe. For inline editors, load the CSS on the page instead.
+
+[[control-which-styles-and-classes-are-allowed]]
+=== Control which styles and classes are allowed
+
+The content filtering options can remove styles and classes from the content:
+
+* xref:content-filtering.adoc#valid_styles[`+valid_styles+`] sets which CSS properties `+style+` attributes can contain.
+* xref:content-filtering.adoc#invalid_styles[`+invalid_styles+`] lists CSS properties to remove.
+* xref:content-filtering.adoc#valid_classes[`+valid_classes+`] sets which classes elements can have.
+
+By default, all styles and classes are kept. If you set these options, check that they allow the styles and classes that your formats add. For an overview, see xref:content-filtering.adoc[Content filtering].
+
+[[register-formats]]
+=== Register formats
+
+A format is a named rule that describes the HTML the editor adds or changes when formatting is applied or an element is changed. Toolbar buttons such as bold, the styling controls, and named styles in the Formats menu all apply formats. There are three types of format:
+
+* A *block* format changes the block element, for example turning a heading into a paragraph with a `+lead+` class.
+* An *inline* format wraps the selected text in an element, such as a `+span+` with a class.
+* A *selector* format adds classes, styles, or attributes to existing elements that match a CSS selector, such as lists.
+
+To add formats, use the xref:content-formatting.adoc#formats[`+formats+`] option. This example registers one format of each type:
+
+[source,js]
+----
+tinymce.init({
+  selector: 'textarea', // change this value according to your HTML
+  formats: {
+    lead: { block: 'p', classes: 'lead' },
+    highlight: { inline: 'span', classes: 'highlight' },
+    checklist: { selector: 'ul', classes: 'checklist' }
+  }
+});
+----
+
+To change the HTML that a built-in format produces, register a format with the same name. The new format replaces the built-in format completely. For example, xref:alignment.adoc#use-classes-instead-of-inline-styles[Alignment] shows how to store alignment as classes instead of styles.
+
+For all format parameters, format variants, and variables, see xref:content-formatting.adoc#formats[Content formatting options]. For the formats that {productname} defines, see xref:content-formatting.adoc#built-in-formats[Built-in formats].
+
+[[choose-the-styling-controls]]
+=== Choose the styling controls
+
+Each styling control has its own page with its options.
+
+Font family, font size, and text and background color add a `+style+` attribute to a `+span+` element. Line height, alignment, and indentation add a `+style+` attribute to the block, or to the image or table for alignment.
+
+[cols="1,1,1",options="header"]
+|===
+|Control |Toolbar buttons |Menu item
+|xref:font-family.adoc[Font family] |`+fontfamily+` |`+fontfamily+`
+|xref:font-size.adoc[Font size] |`+fontsize+`, `+fontsizeinput+` |`+fontsize+`
+|xref:line-height.adoc[Line height] |`+lineheight+` |`+lineheight+`
+|xref:text-color.adoc[Text and background color] |`+forecolor+`, `+backcolor+` |`+forecolor+`, `+backcolor+`
+|xref:alignment.adoc[Alignment] |`+align+`, `+alignleft+`, `+aligncenter+`, `+alignright+`, `+alignjustify+`, `+alignnone+` |`+align+`
+|xref:indentation.adoc[Indentation] |`+indent+`, `+outdent+` |None
+|===
+
+To offer a control, add its toolbar button to the xref:toolbar-configuration-options.adoc#toolbar[`+toolbar+`] option, or its menu item to the xref:menus-configuration-options.adoc#menu[`+menu+`] option.
+
+[[offer-named-styles-in-the-formats-menu]]
+=== Offer named styles in the Formats menu
+
+Users open the Formats menu with the `+styles+` toolbar button, or with the *Format* > *Formats* menu item.
+
+The xref:user-formatting-options.adoc#style_formats[`+style_formats+`] option sets the items in the Formats menu. It accepts four types of item:
+
+* A *style*, which has a title and the properties of a format.
+* A *style reference*, which has a title and the name of a registered format.
+* A *nested menu*, which has a title and a list of other items.
+* A *group heading*, which has only a title. It shows as a heading that cannot be selected.
+
+For example, this configuration offers a lead paragraph, a submenu of brand colors, a highlight, and bold:
+
+[source,js]
+----
+tinymce.init({
+  selector: 'textarea', // change this value according to your HTML
+  toolbar: 'undo redo | styles | bold italic',
+  style_formats: [
+    { title: 'Lead paragraph', block: 'p', classes: 'lead' },
+    { title: 'Brand colors', items: [
+      { title: 'Brand blue', inline: 'span', classes: 'brand-blue' },
+      { title: 'Brand green', inline: 'span', classes: 'brand-green' }
+    ]},
+    { title: 'Highlight', inline: 'mark' },
+    { title: 'Bold', format: 'bold' }
+  ],
+  content_style: '.lead { font-size: 1.25em; } .brand-blue { color: #1d4ed8; } .brand-green { color: #15803d; }'
+});
+----
+
+By default, the Formats menu has four submenus: Headings, Inline, Blocks, and Align. Setting `+style_formats+` replaces them. To add your items after the default items instead, set xref:user-formatting-options.adoc#style_formats_merge[`+style_formats_merge+`] to `+true+`.
+
+Other options change how the Formats menu behaves:
+
+* By default, styles that cannot apply to the selection are disabled. Setting xref:user-formatting-options.adoc#style_formats_autohide[`+style_formats_autohide+`] to `+true+` hides them instead.
+* xref:user-formatting-options.adoc#preview_styles[`+preview_styles+`] sets which CSS properties the menu previews, or turns previews off.
+
+Users can apply more than one style to the same content, such as two classes on one paragraph. Choosing a style that is already applied removes it.
+
+To build the Formats menu from the content CSS instead, use the xref:importcss.adoc[Import CSS] plugin. By default, the Formats menu then lists the imported classes instead of the default items. To keep the default items and add the classes after them, set xref:importcss.adoc#importcss_append[`+importcss_append+`] to `+true+`.
+
+[[control-how-styling-is-removed]]
+=== Control how styling is removed
+
+*Clear formatting* (the `+removeformat+` toolbar button and menu item) removes styling from the selection. By default, it removes inline formatting elements, such as `+strong+` and `+span+`, and the `+style+` and `+class+` attributes of the selected elements.
+
+* To change what *Clear formatting* removes, register a `+removeformat+` format. For an example, see xref:content-formatting.adoc#removing-a-format[Removing a format].
+* The xref:content-formatting.adoc#remove[`+remove+`] format parameter sets whether removing a format also removes its element.
+
+[[make-published-content-match]]
+=== Make published content match
+
+The content CSS only applies in the editor. To make published content look the same, use the same CSS on the pages that show it. For details, see xref:editor-content-css.adoc[CSS for rendering content outside the editor].
+
+For email and other places that cannot load CSS files, use the xref:inline-css.adoc[Inline CSS] plugin. When you get the content with its `+getContent()+` API, it returns a copy with the content CSS turned into inline styles. The content in the editor stays the same.
+
+[[go-further]]
+== Go further
+
+[[add-a-custom-styling-button]]
+=== Add a custom styling button
+
+To give a style its own toolbar button, register a toggle button that applies the format. The `+formatChanged()+` method keeps the button's state in step with the selection.
+
+[source,js]
+----
+tinymce.init({
+  selector: 'textarea', // change this value according to your HTML
+  toolbar: 'undo redo | bold italic | highlight',
+  formats: {
+    highlight: { inline: 'span', classes: 'highlight' }
+  },
+  setup: (editor) => {
+    editor.ui.registry.addToggleButton('highlight', {
+      icon: 'highlight-bg-color',
+      tooltip: 'Highlight',
+      onAction: () => editor.execCommand('mceToggleFormat', false, 'highlight'),
+      onSetup: (api) => {
+        const changed = editor.formatter.formatChanged('highlight', (state) => api.setActive(state));
+        return () => changed.unbind();
+      }
+    });
+  },
+  content_style: '.highlight { background-color: #fff3b0; }'
+});
+----
+
+For more about custom buttons, see xref:custom-toolbarbuttons.adoc[Toolbar buttons].
+
+[[apply-styles-with-text-patterns]]
+=== Apply styles with text patterns
+
+A text pattern can apply any registered format. For example, this pattern applies the `+highlight+` format when a user types text between `+!!+` characters:
+
+[source,js]
+----
+tinymce.init({
+  selector: 'textarea', // change this value according to your HTML
+  formats: {
+    highlight: { inline: 'span', classes: 'highlight' }
+  },
+  text_patterns: [
+    { start: '!!', end: '!!', format: 'highlight' }
+  ]
+});
+----
+
+Setting xref:content-behavior-options.adoc#text_patterns[`+text_patterns+`] replaces all the default patterns, so include any defaults you want to keep.
+
+[[respond-to-style-changes]]
+=== Respond to style changes
+
+* The `+FormatApply+` and `+FormatRemove+` events fire after a format is applied or removed. For details, see xref:events.adoc#editor-core-events[Editor core events].
+* The xref:apis/tinymce.formatter.adoc#formatChanged[`+formatChanged()+`] method runs a callback when the selection starts or stops matching a format.
+
+[[toolbar-buttons]]
+== Toolbar buttons
+
+[cols="1,3",options="header"]
+|===
+|Toolbar button identifier |Description
+include::partial$toolbar-button-ids/core-toolbar-buttons.adoc[tag=styles]
+include::partial$toolbar-button-ids/core-toolbar-buttons.adoc[tag=removeformat]
+|===
+
+For the styling control buttons, see xref:#choose-the-styling-controls[Choose the styling controls].
+
+[[menu-items]]
+== Menu items
+
+[cols="1,1,2",options="header"]
+|===
+|Menu item identifier |Default menu location |Description
+include::partial$menu-item-ids/core-menu-items.adoc[tag=styles]
+include::partial$menu-item-ids/core-menu-items.adoc[tag=removeformat]
+|===
+
+[[commands-and-apis]]
+== Commands and APIs
+
+* The `+mceToggleFormat+` command applies or removes a format by name. For details, see xref:editor-command-identifiers.adoc#miscellaneous-core-commands[Miscellaneous core commands].
+* The `+RemoveFormat+` command removes styling from the selection. For details, see xref:editor-command-identifiers.adoc#core-editor-commands[Core editor commands].
+* The xref:apis/tinymce.formatter.adoc[Formatter API] registers, applies, removes, and toggles formats from code. See xref:apis/tinymce.formatter.adoc#register[`+register()+`], xref:apis/tinymce.formatter.adoc#apply[`+apply()+`], xref:apis/tinymce.formatter.adoc#remove[`+remove()+`], and xref:apis/tinymce.formatter.adoc#toggle[`+toggle()+`].
+* For the commands of each styling control, see its page.
+
+[[related-features]]
+== Related features
+
+* xref:block-elements.adoc[Block elements] and xref:inline-elements.adoc[Inline elements]: control which elements can exist in the content.
+* xref:block-formats-and-styles.adoc[Block formats and styles]: the block formats and Formats menu, with a demo.
+* xref:importcss.adoc[Import CSS]: fill the Formats menu from the content CSS.
+* xref:formatpainter.adoc[Format Painter]: copy styling from one part of the content to another.
+* xref:inline-css.adoc[Inline CSS]: get a copy of the content with the content CSS inlined, for example for email.
+* xref:content-filtering.adoc[Content filtering]: all options for allowed elements, attributes, styles, and classes.

@@ -1,0 +1,198 @@
+= Block elements
+:navtitle: Block elements
+:description: Control which block elements, such as paragraphs, headings, and quotes, can exist in the content, and how users create and change them.
+:description_short: Control the block structure of content.
+:keywords: block elements, blocks, paragraph, heading, blockquote, pre, div, hr, forced_root_block, block_formats, newline_behavior, schema, custom_elements
+
+Block elements are the parts a document is made of: paragraphs, headings, quotes, lists, tables, and other content that starts on its own line. Most applications that store or publish content expect it to have a certain structure. For example, the published site might support only some heading levels, or it might not be able to display some types of block. At the same time, users expect to structure their content in many ways.
+
+{productname} edits HTML directly, so each block in the content is an HTML element. Integrators control which block elements can exist in the content, what the editor creates when users press Enter, and how users create and change blocks. Users get standard user interface (UI) controls, such as toolbar buttons and menu items, to structure their content within those limits.
+
+Paragraphs, headings, and other basic block elements are part of the core editor. So are the options that configure blocks. Tables and some other block types need a plugin.
+
+[[interactive-example]]
+== Interactive example
+
+// Demo fiddle: https://fiddle.tiny.cloud/kkgBFKnXWx/0
+liveDemo::block-elements[]
+
+[[what-block-elements-give-you]]
+== What block elements give you
+
+* *Familiar ways for users to change blocks.* Users change block types with toolbar buttons, menu items, keyboard shortcuts, and Markdown-style text patterns.
+* *Menus that show only the block types you choose.* Integrators choose which block types appear in the toolbar buttons and menu items. Users see a short list that fits the application, not every element the editor can handle.
+* *Content that matches the structure your application expects.* Integrators choose which block elements are allowed. The editor removes elements that are not allowed.
+* *Predictable output.* Integrators set the block that the editor creates by default, what is created when users hit Enter or Shift+Enter, and whether captioned images are wrapped in a figure element (xref:image.adoc#image_caption[Image plugin]).
+* *More block types for users.* Users often want a variety of block types to choose from, but integrators need to ensure each one will work with their application. {productname}'s detailed configuration gives that control, so integrators can offer every block type their application supports, instead of leaving features out.
+* *HTML5 block elements and custom elements.* The default schema includes the HTML5 block elements, such as `+section+` and `+article+`. Integrators can also add custom elements.
+
+[[block-elements-in-tinymce]]
+== Block elements in {productname}
+
+The core editor supports the following block elements by default:
+
+* *Basic structural elements:* paragraphs (`+p+`), headings (`+h1+` to `+h6+`), preformatted text (`+pre+`), block quotes (`+blockquote+`), divs (`+div+`), horizontal rules (`+hr+`), and addresses (`+address+`). Users can create all of these with built-in UI (see <<toolbar-buttons,Toolbar buttons>> and <<menu-items,Menu items>>), Markdown-style <<text-patterns,text patterns>>, and <<keyboard-shortcuts,keyboard shortcuts>>.
+* *Other HTML5 block elements:* `+section+`, `+article+`, `+aside+`, `+header+`, `+footer+`, `+nav+`, `+main+`, and `+figure+`. These are supported in the content, but no built-in UI creates them. Integrators can create custom UI for them, such as xref:custom-toolbarbuttons.adoc[toolbar buttons] and xref:creating-custom-menu-items.adoc[menu items], if desired.
+
+Other block elements are added by certain plugins:
+
+* Tables: xref:table.adoc[Table] and xref:advtable.adoc[Enhanced Tables]
+* Lists: xref:lists.adoc[Lists] and xref:advlist.adoc[List Styles]
+* Code samples: xref:codesample.adoc[Code Sample]
+* Collapsible sections: xref:accordion.adoc[Accordion]
+* Page breaks: xref:pagebreak.adoc[Page Break]
+* Footnotes: xref:footnotes.adoc[Footnotes]
+* Tables of contents: xref:tableofcontents.adoc[Table of Contents]
+
+To use elements that are not part of HTML, see <<add-custom-block-elements>>.
+
+To create blocks programmatically, see <<commands>>.
+
+[[configuration]]
+== Configuration
+
+{productname}'s default block configuration covers common use cases with no extra work. To change the block-related schema, formatting, or UI, use the options below. Each one is optional.
+
+[[control-which-block-elements-are-allowed]]
+=== Control which block elements are allowed
+
+The content filtering options control which elements can exist in the content. The editor removes elements that are not allowed.
+
+* xref:content-filtering.adoc#schema[`+schema+`] sets the base set of elements: `+html5+` (the default), `+html5-strict+`, or `+html4+`.
+* xref:content-filtering.adoc#valid_elements[`+valid_elements+`] and xref:content-filtering.adoc#extended_valid_elements[`+extended_valid_elements+`] set or extend the list of allowed elements and attributes.
+* xref:content-filtering.adoc#invalid_elements[`+invalid_elements+`] lists elements to remove.
+* xref:content-filtering.adoc#valid_children[`+valid_children+`] sets which elements can contain which other elements.
+
+For an overview, see xref:content-filtering.adoc[Content filtering].
+
+[[define-block-formats]]
+=== Define block formats
+
+The editor applies block types through formats. A format is a named rule that describes the HTML the editor adds or changes when applying that format. {productname} has xref:content-formatting.adoc#built-in-formats[built-in block formats] for `+p+`, `+h1+` to `+h6+`, `+div+`, `+address+`, `+pre+`, and `+blockquote+`.
+
+To add another block type, register a format for it with the xref:content-formatting.adoc#formats[`+formats+`] option. For example, this configuration adds a format named `+section+` that creates a `+section+` element:
+
+[source,js]
+----
+tinymce.init({
+  selector: 'textarea', // change this value according to your HTML
+  formats: {
+    section: { block: 'section' }
+  }
+});
+----
+
+A format can also set xref:content-formatting.adoc#format-parameters[classes, styles, and attributes]. Every block created with that format gets them. For example, `+h2: { block: 'h2', classes: 'section-title' }+` adds the `+section-title+` class to every Heading 2 that users add to the content. For the default block that Enter creates, use `+forced_root_block_attrs+` instead. For details, see <<set-the-default-block>>.
+
+To change a built-in format, register a format with the same name, such as `+h2+`. The new format replaces the built-in format completely. It does not merge with it.
+
+[[choose-the-block-types-users-can-apply]]
+=== Choose the block types users can apply
+
+The xref:user-formatting-options.adoc#block_formats[`+block_formats+`] option sets the list of block types in the `+blocks+` toolbar button and menu item. Each item has the form `+Title=format+`, where `+format+` is the name of a built-in format or a format from the `+formats+` option, not an element name. If no format has that name, the item cannot be applied. The default list contains a paragraph, six heading levels, and preformatted text.
+
+For example, this configuration offers only paragraphs and two heading levels:
+
+[source,js]
+----
+tinymce.init({
+  selector: 'textarea', // change this value according to your HTML
+  toolbar: 'undo redo | blocks | bold italic',
+  block_formats: 'Paragraph=p; Heading 2=h2; Heading 3=h3'
+});
+----
+
+To offer a block format you defined, such as the `+section+` format above, add it to the list: `+block_formats: 'Paragraph=p; Heading 2=h2; Section=section'+`.
+
+To offer or remove single toolbar buttons, such as `+h1+` or `+blockquote+`, add them to or leave them out of the xref:toolbar-configuration-options.adoc#toolbar[`+toolbar+`] option.
+
+The `+blocks+` list controls which block types users can choose. It does not control which elements can exist in the content. For that, see <<control-which-block-elements-are-allowed>>.
+
+[[set-the-default-block]]
+=== Set the default block
+
+The editor wraps text and inline elements that are not inside a block in a default block. Pressing Enter also creates this block.
+
+* The xref:content-filtering.adoc#forced_root_block[`+forced_root_block+`] option sets the default block. The default value is `+p+`. Using a block other than `+p+` can impair editor features.
+* The xref:content-filtering.adoc#forced_root_block_attrs[`+forced_root_block_attrs+`] option sets attributes, such as a class, on every default block that the editor creates.
+
+[[control-what-enter-creates]]
+=== Control what Enter creates
+
+* The xref:content-behavior-options.adoc#newline_behavior[`+newline_behavior+`] option sets what Enter and Shift+Enter create. For example, Enter can add a line break (`+br+`) instead of a new block.
+* The xref:content-behavior-options.adoc#end_container_on_empty_block[`+end_container_on_empty_block+`] option sets which containers, such as `+blockquote+`, are split when a user presses Enter in an empty block inside them.
+* The xref:content-filtering.adoc#br_in_pre[`+br_in_pre+`] option sets whether Enter inside preformatted text adds a line break or starts a new `+pre+` element.
+
+[[add-custom-block-elements]]
+=== Add custom block elements
+
+The xref:content-filtering.adoc#custom_elements[`+custom_elements+`] option adds elements that are not part of HTML. Setting `+extends: 'div'+` for a custom element makes it a block element, allowed wherever a `+div+` is allowed.
+
+[[toolbar-buttons]]
+== Toolbar buttons
+
+[cols="1,3",options="header"]
+|===
+|Toolbar button identifier |Description
+include::partial$toolbar-button-ids/core-toolbar-buttons.adoc[tag=blocks]
+include::partial$toolbar-button-ids/core-toolbar-buttons.adoc[tag=headings]
+include::partial$toolbar-button-ids/core-toolbar-buttons.adoc[tag=blockquote]
+include::partial$toolbar-button-ids/core-toolbar-buttons.adoc[tag=hr]
+|===
+
+[[menu-items]]
+== Menu items
+
+[cols="1,1,2",options="header"]
+|===
+|Menu item identifier |Default menu location |Description
+include::partial$menu-item-ids/core-menu-items.adoc[tag=blocks]
+include::partial$menu-item-ids/core-menu-items.adoc[tag=hr]
+|===
+
+[[text-patterns]]
+== Text patterns
+
+[cols="1,1",options="header"]
+|===
+|Type at the start of a paragraph, then a space |Creates
+|`+#+` |Heading 1
+|`+##+` to `+######+` |Heading 2 to Heading 6
+|`+>+` |Block quote
+|`+---+` |Horizontal rule
+|===
+
+The xref:content-behavior-options.adoc#text_patterns[`+text_patterns+`] option sets these patterns. Integrators can also add patterns, for example for a custom block format. Setting the option replaces all the default patterns, so include any defaults you want to keep.
+
+[[keyboard-shortcuts]]
+== Keyboard shortcuts
+
+[cols="1,1,1",options="header"]
+|===
+|Action |Windows or Linux |macOS
+|Paragraph |Alt+Shift+7 |Ctrl+⌥+7
+|Heading 1 to Heading 6 |Alt+Shift+1 to Alt+Shift+6 |Ctrl+⌥+1 to Ctrl+⌥+6
+|Div |Alt+Shift+8 |Ctrl+⌥+8
+|Address |Alt+Shift+9 |Ctrl+⌥+9
+|===
+
+For all shortcuts, see xref:keyboard-shortcuts.adoc[Keyboard shortcuts].
+
+[[commands]]
+== Commands
+
+To change blocks from code, use these commands. For details, see xref:editor-command-identifiers.adoc#core-editor-commands[Core editor commands] and xref:editor-command-identifiers.adoc#miscellaneous-core-commands[Miscellaneous core commands].
+
+* `+FormatBlock+` applies a block format, such as `+h2+`.
+* `+mceBlockQuote+` wraps the selected blocks in a block quote.
+* `+InsertParagraph+`, `+InsertNewBlockBefore+`, and `+InsertNewBlockAfter+` add new blocks.
+* `+mceInsertNewLine+` does what Enter does, as set by `+newline_behavior+`.
+* `+InsertHorizontalRule+` adds a horizontal rule.
+
+[[related-features]]
+== Related features
+
+* xref:styling.adoc[Styling]: define named styles that users can apply to blocks and text.
+* xref:block-formats-and-styles.adoc[Block formats and styles]: the Blocks and Styles menus.
+* xref:visualblocks.adoc[Visual Blocks]: show the outline of each block while editing.
+* xref:content-formatting.adoc#built-in-formats[Built-in formats]: the format names that commands and styles use.

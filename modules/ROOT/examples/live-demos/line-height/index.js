@@ -10,6 +10,6 @@ tinymce.init({
     'bold italic backcolor | alignleft aligncenter ' +
     'alignright alignjustify | bullist numlist outdent indent | ' +
     'table | removeformat | help',
-  line_height_formats: '1 1.15 1.3 1.5 1.8 2 2.5 24px',
+  line_height_formats: '1 1.15 1.3 1.5 1.8 2 2.5',
   content_css: ['default', '{{attachmentsdir}}/demo-content/content.css']
 });

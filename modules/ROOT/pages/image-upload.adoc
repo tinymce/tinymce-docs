@@ -7,32 +7,48 @@
 include::partial$misc/core-feature-summaries.adoc[tag=image-upload]
 Applications can store images on a server instead of keeping them in the content as Base64 data. Image upload is part of the core editor and does not require a plugin, although the *Upload* tab in the image dialog requires the xref:image.adoc[Image] plugin.
 
-[[what-image-upload-does]]
-== What image upload does
-
-* Uploads local images, which are images with a data URL or blob URI as their source. These include images pasted from the clipboard, image files dropped from the desktop, images in content added through the editor application programming interface (API), and images changed with the xref:editimage.adoc[Image Editing] plugin. The editor skips images that already have a remote URL.
-* Inserts pasted and dropped image files only when the xref:copy-and-paste.adoc#paste_data_images[`+paste_data_images+`] option is enabled, which is the default, and the file type is listed in the xref:#images_file_types[`+images_file_types+`] option.
-* Uploads images as soon as they are added to the editor while the xref:#automatic_uploads[`+automatic_uploads+`] option is `+true+`, which is the default. When it is `+false+`, the application starts the upload by calling the xref:apis/tinymce.editor.adoc#uploadImages[`+uploadImages()+`] method, for example, before saving the content.
-* Does nothing until either the xref:#images_upload_url[`+images_upload_url+`] or the xref:#images_upload_handler[`+images_upload_handler+`] option is set. Without either option, images stay in the content as local images.
-* Sends each image to the xref:#images_upload_url[`+images_upload_url+`] address in its own `+POST+` request, as form data in a field named `+file+`. The default uploader expects the server to respond with a JavaScript Object Notation (JSON) object that contains a `+location+` property with the image URL. A response with an error status, or without a `+location+` string, counts as a failed upload.
-* Replaces the default uploader with a custom function set in the xref:#images_upload_handler[`+images_upload_handler+`] option. The function receives the image data and a progress callback, and returns a Promise that resolves with the image URL or rejects with an error. Calling the progress callback shows an *Image uploading...* notification with a progress bar.
-* Prepends the path set in the xref:#images_upload_base_path[`+images_upload_base_path+`] option to each `+location+` returned to the default uploader.
-* Sends credentials such as cookies with cross-origin requests from the default uploader when the xref:#images_upload_credentials[`+images_upload_credentials+`] option is `+true+`.
-* Generates a unique file name for each upload by default. When the xref:#images_reuse_filename[`+images_reuse_filename+`] option is `+true+`, the editor uploads pasted and dropped files with their original file names.
-* Blocks dropped files that the editor cannot insert and shows a *Dropped file type is not supported* message, instead of letting the browser leave the page, while the xref:#block_unsupported_drop[`+block_unsupported_drop+`] option is `+true+`, which is the default.
-* Adds an *Upload* tab to the image dialog of the xref:image.adoc[Image] plugin when either upload option is set and the xref:image.adoc#image_uploadtab[`+image_uploadtab+`] option is `+true+`, which is the default. The tab accepts the file types listed in the xref:#images_file_types[`+images_file_types+`] option. With automatic uploads enabled, the selected file uploads immediately and the *Source* field shows the returned URL. Otherwise, the dialog inserts the image as a local image, which uploads later.
-* Replaces the source of each uploaded image, including in the undo history, with the URL returned by the server or the handler.
-* Shows a *Failed to upload image* notification with the error message when an upload fails. The image stays in the content as a local image, unless a custom handler rejects with an object that sets `+remove: true+`, in which case the editor removes the image.
-* Returns local images as Base64 data URLs when the content is retrieved before their upload finishes.
-
 [[interactive-example]]
 == Interactive example
 
-include::partial$demo-guides/file-image-upload.adoc[]
+Paste or drop a JPEG, PNG, or WebP image into the content, or select the *Insert/edit image* image:icons/image.svg[Insert/edit image] toolbar button and use the *Upload* tab.
 
 liveDemo::file-image-upload[]
 
-The demo uses a custom xref:#images_upload_handler[`+images_upload_handler+`] function that simulates an upload with progress and returns the local image address instead of a server URL, so no image leaves the browser. Paste or drop an image into the content, or use the *Upload* tab in the *Insert/edit image* dialog.
+The demo uses a custom xref:#images_upload_handler[`+images_upload_handler+`] function that simulates an upload with progress and returns the local image address instead of a server URL, so no image leaves the browser.
+
+[[ways-to-upload-images]]
+== Ways to upload images
+
+* Pasting an image from the clipboard, or dropping an image file into the content.
+* The *Upload* tab of the *Insert/edit image* dialog, from the xref:image.adoc[Image] plugin.
+* Editing an image with the xref:editimage.adoc[Image Editing] plugin.
+* The xref:apis/tinymce.editor.adoc#uploadImages[`+uploadImages()+`] method, from code.
+
+[[how-image-upload-works]]
+== How image upload works
+
+. A local image enters the content. A local image has a data URL or blob URI as its source. The editor skips images that already have a remote URL.
+. The editor starts the upload. When xref:#automatic_uploads[`+automatic_uploads+`] is `+false+`, the upload waits for the xref:apis/tinymce.editor.adoc#uploadImages[`+uploadImages()+`] method.
+. The default uploader sends the image to the xref:#images_upload_url[`+images_upload_url+`] address. A xref:#images_upload_handler[`+images_upload_handler+`] function can replace the default uploader.
+. The server or the handler returns the image URL.
+. The editor replaces the image source with the returned URL, including in the undo history.
+
+For what the server needs to do, see xref:upload-images.adoc#image-uploader-requirements[Image uploader requirements].
+
+[[uploader-options]]
+== Uploader options
+
+* *File types:* xref:#images_file_types[`+images_file_types+`] sets which image types the editor accepts from pastes, drops, and the *Upload* tab.
+* *File names:* the editor generates a unique file name for each upload. When xref:#images_reuse_filename[`+images_reuse_filename+`] is `+true+`, pasted and dropped files keep their original names.
+* *Base path:* xref:#images_upload_base_path[`+images_upload_base_path+`] adds a path to the start of each URL that the default uploader receives.
+* *Credentials:* xref:#images_upload_credentials[`+images_upload_credentials+`] sends cookies and other credentials with cross-origin requests from the default uploader.
+
+[[failed-and-unfinished-uploads]]
+== Failed and unfinished uploads
+
+* A failed upload shows a *Failed to upload image* notification, and the image stays in the content as a local image, unless the xref:#images_upload_handler[custom handler] asks the editor to remove it.
+* Content retrieved before an upload finishes contains the image as a Base64 data URL. For how to wait for uploads, see xref:upload-images.adoc[Upload images].
+* While xref:#block_unsupported_drop[`+block_unsupported_drop+`] is `+true+`, which is the default, the editor blocks dropped files that it cannot insert.
 
 [[basic-setup]]
 == Basic setup

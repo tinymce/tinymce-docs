@@ -7,29 +7,38 @@
 include::partial$misc/core-feature-summaries.adoc[tag=font-size]
 Authors can build a clear visual hierarchy, from large headlines to small print, using preset sizes or exact values. Font size is part of the core editor and does not require a plugin.
 
-[[what-font-size-does]]
-== What font size does
-
-* Applies a font size to the selected text, or, when nothing is selected, to the word at the insertion point or the text typed next, as an inline `+font-size+` style on a `+span+` element, so the size is kept when the content is displayed outside the editor.
-* Replaces any other font size applied inside the selection, so one choice sets a single size for the whole selection.
-* Also applies the font size to each list item that is selected in full, so list bullets and numbers match the text.
-* Keeps the font size when the size that is already applied is chosen again. The *Clear formatting* toolbar button and menu item remove it.
-* Offers a configurable list of preset sizes through the xref:#font_size_formats[`+font_size_formats+`] option. The list shows the entry that matches the size at the insertion point, treating pixel sizes as their point equivalents, so text at `+16px+` is shown as `+12pt+` in the default list.
-* Accepts a typed size in the `+fontsizeinput+` field. A number typed without a unit uses the unit set by xref:#font_size_input_default_unit[`+font_size_input_default_unit+`].
-* Changes the typed size in steps with the *Decrease font size* and *Increase font size* buttons on either side of the field, or with the Up and Down arrow keys inside it. Each step is `+1+`, or `+0.1+` for units such as `+em+` and `+cm+`. A step that would make the size negative is not applied.
-* Is available from the `+fontsize+` and `+fontsizeinput+` toolbar buttons, the *Font sizes* item in the *Format* menu, and the `+FontSize+` command.
-
 [[interactive-example]]
 == Interactive example
 
-include::partial$demo-guides/font-size.adoc[]
-
 liveDemo::font-size[]
+
+[[ways-to-set-the-font-size]]
+== Ways to set the font size
+
+* The `+fontsize+` toolbar button, which lists preset sizes.
+* The `+fontsizeinput+` toolbar button, a field for typing a size, with *Decrease font size* and *Increase font size* buttons on either side.
+* The *Font sizes* item in the *Format* menu.
+* The `+FontSize+` command, from code.
+
+[[how-font-size-works]]
+== How font size works
+
+* Applies to the selected text or, when nothing is selected, to the word at the insertion point or the text typed next.
+* Stores the size as an inline `+font-size+` style on a `+span+` element, so the content keeps its size outside the editor.
+* Sets a single size for the whole selection. Fully selected list items also receive the size, so list bullets and numbers match the text.
+* The *Clear formatting* toolbar button and menu item remove the font size.
+
+[[preset-and-typed-sizes]]
+== Preset and typed sizes
+
+* The xref:#font_size_formats[`+font_size_formats+`] option sets the preset sizes. The list marks the size at the insertion point.
+* A number typed without a unit uses the unit set by xref:#font_size_input_default_unit[`+font_size_input_default_unit+`].
+* The *Decrease font size* and *Increase font size* buttons, and the Up and Down arrow keys inside the field, raise or lower the typed size.
 
 [[basic-setup]]
 == Basic setup
 
-The *Font sizes* item is included in the default *Format* menu. To also show a toolbar button, add either `+fontsize+` or `+fontsizeinput+` to the xref:toolbar-configuration-options.adoc#toolbar[`+toolbar+`] option.
+The default *Format* menu includes the *Font sizes* item. To also show a toolbar button, add either `+fontsize+` or `+fontsizeinput+` to the xref:toolbar-configuration-options.adoc#toolbar[`+toolbar+`] option.
 
 [source,js]
 ----

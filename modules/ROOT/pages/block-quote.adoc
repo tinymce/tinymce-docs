@@ -1,0 +1,67 @@
+= Block quote
+:navtitle: Block quote
+:description: Block quote wraps selected blocks in a blockquote element, to set quotations apart from the surrounding text.
+:description_short: Set quotations apart from the surrounding text.
+:keywords: block quote, blockquote, quotation, quote, testimonial, mceBlockQuote, end_container_on_empty_block
+
+include::partial$misc/core-feature-summaries.adoc[tag=block-quote]
+Authors can set testimonials, cited passages, and quoted remarks apart from the surrounding text, and mark them as quotations in the HTML. Block quote is part of the core editor and does not require a plugin.
+
+[[interactive-example]]
+== Interactive example
+
+liveDemo::block-quote[]
+
+[[ways-to-apply-a-block-quote]]
+== Ways to apply a block quote
+
+* The `+blockquote+` image:icons/quote.svg[Blockquote] toolbar button, which shows as active when the selection is inside a block quote.
+* The *Blockquote* item in the *Blocks* submenu of the `+styles+` dropdown, and of *Format* > *Formats* in the menu bar.
+* Typing `+>+` followed by a space at the start of a paragraph. This shortcut is one of the default xref:content-behavior-options.adoc#text_patterns[text patterns].
+* The `+mceBlockQuote+` command, from code.
+
+[[how-block-quote-works]]
+== How block quote works
+
+* Wraps all selected blocks in a single `+blockquote+` element. The blocks keep their type, so one quotation can contain several paragraphs or a list.
+* Removes the block quote when the selection is already inside one, and keeps the blocks that it contained.
+* Ends the block quote when the user presses Enter in an empty paragraph at its end, and continues with a new paragraph after it. The xref:#end_container_on_empty_block[`+end_container_on_empty_block+`] option controls this behavior.
+
+[[basic-setup]]
+== Basic setup
+
+The `+blockquote+` toolbar button is not in the default toolbar. To show it, add `+blockquote+` to the xref:toolbar-configuration-options.adoc#toolbar[`+toolbar+`] option.
+
+[source,js]
+----
+tinymce.init({
+  selector: 'textarea', // change this value according to your HTML
+  toolbar: 'undo redo | blocks | bold italic | blockquote'
+});
+----
+
+[[options]]
+== Options
+
+The following configuration option affects block quote.
+
+include::partial$configuration/end_container_on_empty_block.adoc[leveloffset=+1]
+
+[[toolbar-buttons]]
+== Toolbar buttons
+
+[cols="1,3",options="header"]
+|===
+|Toolbar button identifier |Description
+include::partial$toolbar-button-ids/core-toolbar-buttons.adoc[tag=blockquote]
+|===
+
+[[menu-items]]
+== Menu items
+
+Block quote has no menu item of its own. The *Blockquote* item is in the *Blocks* submenu of the *Formats* item in the *Format* menu. For details, see xref:block-formats-and-styles.adoc[Block formats and styles].
+
+[[commands]]
+== Commands
+
+To apply or remove a block quote from code, use the `+mceBlockQuote+` command. For details, see xref:editor-command-identifiers.adoc#miscellaneous-core-commands[Miscellaneous core commands].

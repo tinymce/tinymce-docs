@@ -1,12 +1,27 @@
 [cols="1,3",options="header"]
 |===
 |Toolbar button identifier |Description
+// tag::align[]
+|`+align+` |Dropdown list with alignment options to apply to the current block or image.
+// end::align[]
+// tag::aligncenter[]
 |`+aligncenter+` |Center aligns the current block or image.
+// end::aligncenter[]
+// tag::alignjustify[]
 |`+alignjustify+` |Full aligns the current block or image.
+// end::alignjustify[]
+// tag::alignleft[]
 |`+alignleft+` |Left aligns the current block or image.
+// end::alignleft[]
+// tag::alignnone[]
 |`+alignnone+` |Removes the alignment of the current block or image.
+// end::alignnone[]
+// tag::alignright[]
 |`+alignright+` |Right aligns the current block or image.
+// end::alignright[]
+// tag::blockquote[]
 |`+blockquote+` |Applies block quote format to the current block level element.
+// end::blockquote[]
 // tag::backcolor[]
 |`+backcolor+` |Applies background color to selection.
 // end::backcolor[]
@@ -39,7 +54,9 @@ The `+fontsize+` and `+fontsizeinput+` toolbar buttons should not be placed in a
 |`+h5+` |Changes current line to the "Heading 5" style.
 |`+h6+` |Changes current line to the "Heading 6" style.
 // end::headings[]
+// tag::hr[]
 |`+hr+` |Inserts a horizontal rule into the editor.
+// end::hr[]
 |`+indent+` |Indents the current list item or block element.
 |`+italic+` |Applies the italic format to the current selection.
 |`+language+` |Dropdown list with languages to apply to the selection. This button requires the xref:content-localization.adoc#content_langs[`+content_langs+` option].
@@ -52,7 +69,9 @@ The `+fontsize+` and `+fontsizeinput+` toolbar buttons should not be placed in a
 |`+paste+` |Pastes the current clipboard into the editor.
 |`+pastetext+` |Toggles plain text pasting mode on/off. When in plain text mode, all rich content is converted into plain text.
 |`+print+` |Prints the current editor contents.
+// tag::redo[]
 |`+redo+` |To redo the last undone operation.
+// end::redo[]
 |`+remove+` |Removes (deletes) the selected content or the content before the cursor position.
 |`+removeformat+` |Removes the formatting from the current selection.
 |`+selectall+` |Selects all content in the editor.
@@ -63,6 +82,8 @@ The `+fontsize+` and `+fontsizeinput+` toolbar buttons should not be placed in a
 |`+subscript+` |Applies subscript format to the current selection.
 |`+superscript+` |Applies superscript format to the current selection.
 |`+underline+` |Applies the underline format to the current selection.
+// tag::undo[]
 |`+undo+` |To undo the last operation.
+// end::undo[]
 |`+visualaid+` |Toggles the visual aids for invisible elements.
 |===

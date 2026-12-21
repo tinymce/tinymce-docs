@@ -1,0 +1,64 @@
+= Horizontal line
+:navtitle: Horizontal line
+:description: Horizontal line inserts an hr element, to mark a break between sections of content.
+:description_short: Insert a line between sections of content.
+:keywords: horizontal line, horizontal rule, hr, divider, separator, InsertHorizontalRule
+
+include::partial$misc/core-feature-summaries.adoc[tag=horizontal-line]
+Authors can mark a change of topic, or separate sections such as the body of a letter and its postscript. Horizontal line is part of the core editor and does not require a plugin.
+
+[[interactive-example]]
+== Interactive example
+
+liveDemo::horizontal-line[]
+
+[[ways-to-insert-a-horizontal-line]]
+== Ways to insert a horizontal line
+
+* The `+hr+` image:icons/horizontal-rule.svg[Horizontal line] toolbar button.
+* The *Horizontal line* item in the *Insert* menu.
+* Typing `+---+` followed by a space at the start of a paragraph. This shortcut is one of the default xref:content-behavior-options.adoc#text_patterns[text patterns].
+* The `+InsertHorizontalRule+` command, from code.
+
+[[how-horizontal-line-works]]
+== How horizontal line works
+
+* Inserts an `+hr+` element at the insertion point. When the insertion point is inside a paragraph, the editor splits the paragraph and places the line between the two parts.
+* Replaces the selected content with the line.
+* Takes its appearance from the content CSS. A rule for the `+hr+` element in a style sheet loaded by the xref:add-css-options.adoc#content_css[`+content_css+`] option changes its color, thickness, or spacing.
+
+[[basic-setup]]
+== Basic setup
+
+The default *Insert* menu includes the *Horizontal line* item. To also show the toolbar button, add `+hr+` to the xref:toolbar-configuration-options.adoc#toolbar[`+toolbar+`] option.
+
+[source,js]
+----
+tinymce.init({
+  selector: 'textarea', // change this value according to your HTML
+  toolbar: 'undo redo | blocks | bold italic | hr'
+});
+----
+
+[[toolbar-buttons]]
+== Toolbar buttons
+
+[cols="1,3",options="header"]
+|===
+|Toolbar button identifier |Description
+include::partial$toolbar-button-ids/core-toolbar-buttons.adoc[tag=hr]
+|===
+
+[[menu-items]]
+== Menu items
+
+[cols="1,1,2",options="header"]
+|===
+|Menu item identifier |Default menu location |Description
+include::partial$menu-item-ids/core-menu-items.adoc[tag=hr]
+|===
+
+[[commands]]
+== Commands
+
+To insert a horizontal line from code, use the `+InsertHorizontalRule+` command. For details, see xref:editor-command-identifiers.adoc#core-editor-commands[Core editor commands].

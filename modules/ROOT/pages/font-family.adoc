@@ -7,29 +7,37 @@
 include::partial$misc/core-feature-summaries.adoc[tag=font-family]
 Authors can set headings, quotations, code, and body text in different typefaces, from a list of fonts that the integrator chooses. Font family is part of the core editor and does not require a plugin.
 
-[[what-font-family-does]]
-== What font family does
-
-* Applies a font family to the selected text, or, when nothing is selected, to the word at the insertion point or the text typed next, as an inline `+font-family+` style on a `+span+` element, so the typeface is kept when the content is displayed outside the editor.
-* Replaces any other font family applied inside the selection, so one choice sets a single typeface for the whole selection.
-* Also applies the font family to each list item that is selected in full, so list bullets and numbers match the text.
-* Keeps the font family when the font that is already applied is chosen again. The *Clear formatting* toolbar button and menu item remove it.
-* Offers a configurable list of fonts through the xref:#font_family_formats[`+font_family_formats+`] option, and shows each font name in its own typeface, except names that contain `+dings+`, such as Webdings and Wingdings.
-* Shows the font family at the insertion point. A font matches a list entry when its first font name is the same. A font that is not in the list is shown as its `+font-family+` value, and the system font stack, or the stack set by xref:#default_font_stack[`+default_font_stack+`], is shown as *System Font*.
-* Does not load font files. Each font needs to be installed on the reader's system or loaded by a style sheet, for example through the xref:add-css-options.adoc#content_css[`+content_css+`] option.
-* Is available from the `+fontfamily+` toolbar button, the *Fonts* item in the *Format* menu, and the `+FontName+` command.
-
 [[interactive-example]]
 == Interactive example
 
-include::partial$demo-guides/font-family.adoc[]
-
 liveDemo::font-family[]
+
+[[ways-to-set-the-font-family]]
+== Ways to set the font family
+
+* The `+fontfamily+` toolbar button.
+* The *Fonts* item in the *Format* menu.
+* The `+FontName+` command, from code.
+
+[[how-font-family-works]]
+== How font family works
+
+* Applies to the selected text or, when nothing is selected, to the word at the insertion point or the text typed next.
+* Stores the font family as an inline `+font-family+` style on a `+span+` element, so the content keeps its typeface outside the editor.
+* Sets a single typeface for the whole selection, replacing any other font family inside it. Fully selected list items also receive the font family, so list bullets and numbers match the text.
+* Keeps the font family when the user chooses the font that is already applied. The *Clear formatting* toolbar button and menu item remove it.
+
+[[the-font-list]]
+== The font list
+
+* The xref:#font_family_formats[`+font_family_formats+`] option sets the fonts in the list. The list shows each font name in its own typeface.
+* The dropdown shows the font at the insertion point. For the system font stack, or the stack set by xref:#default_font_stack[`+default_font_stack+`], it shows *System Font*.
+* The editor does not load font files. Each font must be installed on the reader's system or loaded by a style sheet, for example through the xref:add-css-options.adoc#content_css[`+content_css+`] option.
 
 [[basic-setup]]
 == Basic setup
 
-The *Fonts* item is included in the default *Format* menu. To also show the toolbar button, add `+fontfamily+` to the xref:toolbar-configuration-options.adoc#toolbar[`+toolbar+`] option.
+The default *Format* menu includes the *Fonts* item. To also show the toolbar button, add `+fontfamily+` to the xref:toolbar-configuration-options.adoc#toolbar[`+toolbar+`] option.
 
 [source,js]
 ----

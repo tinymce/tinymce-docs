@@ -10,7 +10,7 @@ tinymce.init({
     'bold italic backcolor | alignleft aligncenter ' +
     'alignright alignjustify | bullist numlist outdent indent | ' +
     'removeformat | help',
-  block_formats: 'Paragraph=p; Title=h1; Section=h2; Step=h3',
+  block_formats: 'Paragraph=p;Title=h1;Section=h2;Step=h3',
   style_formats: [
     { title: 'Guide blocks', items: [
       { title: 'Lead paragraph', block: 'p', classes: 'lead' },
@@ -26,7 +26,8 @@ tinymce.init({
     { title: 'Measurement', inline: 'span', classes: 'measurement' }
   ],
   style_formats_autohide: true,
-  preview_styles: 'font-weight font-style text-decoration color background-color border-left',
+  keep_styles: false,
+  preview_styles: 'font-weight font-style text-decoration border-left padding-left',
   content_css: ['default', '{{attachmentsdir}}/demo-content/content.css'],
   content_style: '.lead { font-size: 18px; color: #17224f; } ' +
     '.tip { padding: 10px 14px; border-left: 4px solid #335dff; background-color: #f9f9fb; } ' +

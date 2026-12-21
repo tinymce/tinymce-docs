@@ -7,26 +7,30 @@
 include::partial$misc/core-feature-summaries.adoc[tag=line-height]
 Authors can increase the spacing of dense text to make it easier to read, or reduce the spacing to fit more text into a fixed space. Line height is part of the core editor and does not require a plugin.
 
-[[what-line-height-does]]
-== What line height does
-
-* Applies a line height to each selected paragraph, heading, list item, table cell, or `+div+` element.
-* Stores the value as an inline `+line-height+` style on each block, so the spacing is kept when the content is displayed outside the editor.
-* Removes the line height when the value already applied to the selection is chosen again.
-* Offers a configurable list of values through the xref:#line_height_formats[`+line_height_formats+`] option.
-* Is available from the `+lineheight+` toolbar button, the *Line height* item in the *Format* menu, and the `+LineHeight+` command.
-
 [[interactive-example]]
 == Interactive example
 
-include::partial$demo-guides/line-height.adoc[]
-
 liveDemo::line-height[]
+
+[[ways-to-set-line-height]]
+== Ways to set line height
+
+* The `+lineheight+` image:icons/line-height.svg[Line height] toolbar button.
+* The *Line height* item in the *Format* menu.
+* The `+LineHeight+` command, from code.
+
+[[how-line-height-works]]
+== How line height works
+
+* Applies a line height to each selected paragraph, heading, list item, table cell, or `+div+` element.
+* Stores the value as an inline `+line-height+` style on each block, so the content keeps its spacing outside the editor.
+* Removes the line height when the user chooses the value that is already applied.
+* The xref:#line_height_formats[`+line_height_formats+`] option sets the list of values.
 
 [[basic-setup]]
 == Basic setup
 
-The *Line height* item is included in the default *Format* menu. To also show the toolbar button, add `+lineheight+` to the xref:toolbar-configuration-options.adoc#toolbar[`+toolbar+`] option.
+The default *Format* menu includes the *Line height* item. To also show the toolbar button, add `+lineheight+` to the xref:toolbar-configuration-options.adoc#toolbar[`+toolbar+`] option.
 
 [source,js]
 ----

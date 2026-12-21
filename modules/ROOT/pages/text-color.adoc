@@ -7,25 +7,40 @@
 include::partial$misc/core-feature-summaries.adoc[tag=text-color]
 Authors can mark status, emphasis, or brand colors in content by choosing from a named palette set in the editor configuration. Text and background color are part of the core editor and do not require a plugin.
 
-[[what-text-and-background-color-do]]
-== What text and background color do
-
-* Applies a text color with the `+forecolor+` toolbar button or menu item, and a background (highlight) color with the `+backcolor+` toolbar button or menu item.
-* Stores each color as an inline `+color+` or `+background-color+` style on a `+span+` element, so the color is kept when the content is displayed outside the editor. Links inside the selection receive the same style, so the link underline matches the text color.
-* Opens a grid of named color swatches from the arrow beside each toolbar button, or from the *Text color* and *Background color* items in the *Format* menu. The default grid contains 22 colors. The xref:#color_map[`+color_map+`] option replaces them for both grids.
-* Supports a separate palette for each grid. The xref:#color_map_foreground[`+color_map_foreground+`] and xref:#color_map_background[`+color_map_background+`] options take priority over `+color_map+` for the text color grid and the background color grid.
-* Converts `+color_map+` values to hexadecimal colors. The xref:#color_map_raw[`+color_map_raw+`] option accepts any CSS color value, such as a CSS variable, and keeps each value as written.
-* Lays out each grid in at least five columns, and adds columns for longer palettes to keep the grid close to square. The xref:#color_cols[`+color_cols+`], xref:#color_cols_foreground[`+color_cols_foreground+`], and xref:#color_cols_background[`+color_cols_background+`] options set a fixed number of columns.
-* Includes a *Remove color* swatch that removes the text color or background color from the selection.
-* Includes a *Custom color* swatch that opens the *Color Picker* dialog. Each saved custom color is added to that grid after the palette colors and is stored in the browser local storage, which keeps up to 10 custom colors for each grid. Custom colors are not shared between the text color and background color grids, and are not added to the configuration. Setting xref:#custom_colors[`+custom_colors+`] to `+false+` removes the swatch.
-* Applies the most recently chosen color when the main part of a toolbar button is clicked. Before a color is chosen, the button applies black, or the color set by xref:#color_default_foreground[`+color_default_foreground+`] or xref:#color_default_background[`+color_default_background+`].
-
 [[interactive-example]]
 == Interactive example
 
-include::partial$demo-guides/text-color.adoc[]
-
 liveDemo::text-color[]
+
+[[ways-to-apply-color]]
+== Ways to apply color
+
+* The `+forecolor+` image:icons/text-color.svg[Text color] and `+backcolor+` image:icons/highlight-bg-color.svg[Background color] toolbar buttons. The main part of each button applies the most recently chosen color, and the arrow beside it opens a color grid.
+* The *Text color* and *Background color* items in the *Format* menu.
+* The `+ForeColor+` and `+BackColor+` commands, from code.
+
+[[how-text-and-background-color-work]]
+== How text and background color work
+
+* Text color changes the color of the selected text, and background color highlights it.
+* The *Remove color* swatch in each grid removes that color from the selection.
+* The xref:#color_default_foreground[`+color_default_foreground+`] and xref:#color_default_background[`+color_default_background+`] options set the color that each button applies before the user chooses one.
+* The editor stores each color as an inline style on a `+span+` element, so the content keeps its colors outside the editor. Links in the selection get the same style, so their underline matches.
+
+[[color-palettes]]
+== Color palettes
+
+* The default grid contains 22 colors. The xref:#color_map[`+color_map+`] option replaces them for both grids.
+* The xref:#color_map_foreground[`+color_map_foreground+`] and xref:#color_map_background[`+color_map_background+`] options set a separate palette for each grid, and take priority over xref:#color_map[`+color_map+`].
+* The xref:#color_map_raw[`+color_map_raw+`] option accepts any CSS color value, such as a CSS variable.
+* The xref:#color_cols[`+color_cols+`], xref:#color_cols_foreground[`+color_cols_foreground+`], and xref:#color_cols_background[`+color_cols_background+`] options set the number of columns in each grid.
+
+[[custom-colors]]
+== Custom colors
+
+* The *Custom color* swatch opens the *Color Picker* dialog. The editor adds each saved custom color to that grid, after the palette colors.
+* The editor stores custom colors in the browser's local storage. The text color and background color grids do not share custom colors, and custom colors do not change the configuration.
+* Setting xref:#custom_colors[`+custom_colors+`] to `+false+` removes the swatch.
 
 [[basic-setup]]
 == Basic setup

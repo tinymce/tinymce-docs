@@ -2,7 +2,7 @@
 :navtitle: Core features
 :description: A list of the editing features built into {productname} that work without adding a plugin.
 :description_short: Editing features built into {productname}.
-:keywords: core features, built-in features, line height, font size, text color, image upload, content filtering
+:keywords: core features, built-in features, alignment, block quote, horizontal line, line height, font size, text color, image upload, undo, redo, content filtering
 
 {productname} includes many editing features in the core editor. These features work without loading a plugin, so they do not appear in the xref:plugins.adoc[plugin lists]. Each entry below links to the page that documents the feature and its configuration options.
 
@@ -14,9 +14,21 @@
 
 a|
 [.lead]
+xref:alignment.adoc[Alignment]
+
+include::partial$misc/core-feature-summaries.adoc[tag=alignment]
+
+a|
+[.lead]
 xref:block-formats-and-styles.adoc[Block formats and styles]
 
 include::partial$misc/core-feature-summaries.adoc[tag=block-formats-and-styles]
+
+a|
+[.lead]
+xref:block-quote.adoc[Block quote]
+
+include::partial$misc/core-feature-summaries.adoc[tag=block-quote]
 
 a|
 [.lead]
@@ -29,6 +41,12 @@ a|
 xref:font-size.adoc[Font size]
 
 include::partial$misc/core-feature-summaries.adoc[tag=font-size]
+
+a|
+[.lead]
+xref:horizontal-line.adoc[Horizontal line]
+
+include::partial$misc/core-feature-summaries.adoc[tag=horizontal-line]
 
 a|
 [.lead]
@@ -46,15 +64,13 @@ a|
 [.lead]
 xref:available-toolbar-buttons.adoc#the-core-toolbar-buttons[Bold, italic, and other text formats]
 
-Applies bold, italic, underline, strikethrough, superscript, subscript, code, and text alignment.
+Applies bold, italic, underline, strikethrough, superscript, subscript, and code.
 
 a|
 [.lead]
 xref:user-formatting-options.adoc#indentation[Indentation]
 
 Indents and outdents paragraphs by a configurable amount.
-
-a|
 
 |===
 
@@ -171,6 +187,14 @@ a|
 xref:editor-skin.adoc[Skins]
 
 Changes the look of the editor interface, including a dark skin.
+
+a|
+[.lead]
+xref:undo-redo.adoc[Undo and redo]
+
+include::partial$misc/core-feature-summaries.adoc[tag=undo-redo]
+
+a|
 
 |===
 

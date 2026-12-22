@@ -1,9 +1,34 @@
+<div class="sample-download"><a href="{{attachmentsdir}}/importword/ten-days-without-a-signal.docx" download><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M5 16h14a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2c0-1.1.9-2 2-2Zm0 2v2h14v-2H5Zm10 0h2v2h-2v-2Zm-4-6.4L8.7 9.3a1 1 0 1 0-1.4 1.4l4 4c.4.4 1 .4 1.4 0l4-4a1 1 0 1 0-1.4-1.4L13 11.6V4a1 1 0 0 0-2 0v7.6Z"/></svg>Download sample DOCX</a></div>
 <textarea id="importword">
-  <h1 style="font-size: 1.5em; color: black; margin-top: 0; text-align: left;">Import from MS Word</h2>
-  <ol style="padding-left: 20px; margin: 10px 0;">
-      <li style="margin-bottom: 10px;">Click the <strong>Import from Word</strong> button in the toolbar or select <strong>File &gt; Import from Word</strong> in the menu.</li>
-      <li style="margin-bottom: 10px;">Select the DOCX file to upload.</li>
-      <li style="margin-bottom: 10px;">Edit the imported content however you wish.</li>
-  </ol>
-  <p style="font-size: 0.9em; color: #555; text-align: left; margin-top: 15px;">Learn more about <strong>Import from Word</strong> and our other document converters (<a href="https://www.tiny.cloud/tinymce/features/export-word/" style="color: #0066cc; text-decoration: none; border-bottom: 1px dotted #0066cc;">Export to Word</a> and <a href="https://www.tiny.cloud/tinymce/features/export-pdf/" style="color: #0066cc; text-decoration: none; border-bottom: 1px dotted #0066cc;">Export to PDF</a>) at <a href="https://www.tiny.cloud" style="color: #0066cc; text-decoration: none; border-bottom: 1px dotted #0066cc;">https://www.tiny.cloud</a>.</p>
+  <h1 style="color: #34495e;">Ten days without a signal</h1>
+  <p><img style="float: right;" src="https://www.tiny.cloud/docs/tinymce/latest/_images/tiny-drive-demo/images/Hero%20Backgrounds/boat-daylight-lake-675764_thumb.jpg" alt="View from the bow of a wooden rowboat across a still mountain lake toward sunlit rocky peaks" width="220" height="147"><em>Seventy-two miles, fourteen portages and not one bar of reception. Hannah Brooks paddled the high lakes chain from Gull Lake to Pine Narrows, and came back with a route anyone fit and patient can follow.</em></p>
+  <p><em>Words and photos by Hannah Brooks</em></p>
+  <p><span style="background-color: #fbeeb8;"><strong>TODO:</strong> Import Hannah's story from her Word document.</span></p>
 </textarea>
+
+<style>
+  /* Demo-only: the download link for the sample Word file, styled as a button. */
+  /* A div, not a p: the docs site sets p margins to 0. */
+  .sample-download {
+    margin: 0 0 1rem;
+  }
+  /* The icon is TinyMCE's own save icon, so it matches the editor's icons. */
+  .sample-download a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: 3px;
+    background: #335dff;
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  /* Hover: the brand blue mixed with 25% of the docs navy (#17224f). */
+  .sample-download a:hover {
+    background: #2c4ed3;
+    color: #fff;
+    /* The docs site underlines links on hover. */
+    text-decoration: none;
+  }
+</style>

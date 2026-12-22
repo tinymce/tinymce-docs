@@ -5,7 +5,7 @@
 :keywords: image upload, upload images, uploadImages, automatic_uploads, images_upload_url, images_upload_handler, images_upload_base_path, images_upload_credentials, images_reuse_filename, images_file_types, block_unsupported_drop, blob, data URL, Base64
 
 include::partial$misc/core-feature-summaries.adoc[tag=image-upload]
-Applications can store images on a server instead of keeping them in the content as Base64 data. Image upload is part of the core editor and does not require a plugin, although the *Upload* tab in the image dialog requires the xref:image.adoc[Image] plugin.
+Applications can store images on their own server instead of keeping them in the content as Base64 data. Image upload needs a server-side script or a custom upload function in the application. It is part of the core editor and **does not require a plugin**, although the *Upload* tab in the image dialog requires the xref:image.adoc[Image] plugin.
 
 [[interactive-example]]
 == Interactive example

@@ -5,7 +5,7 @@
 :keywords: block formats, styles, style formats, headings, paragraph, blocks, formats, preview, block_formats, style_formats, style_formats_merge, style_formats_autohide, preview_styles
 
 include::partial$misc/core-feature-summaries.adoc[tag=block-formats-and-styles]
-Integrators can offer a short list of block types and a set of named styles that match the classes in the application style sheets, so authors apply consistent formatting without editing HTML. The `+blocks+` dropdown changes the type of a block, such as a paragraph or a heading, and the `+styles+` dropdown applies named styles. Block formats and styles are part of the core editor and do not require a plugin.
+Authors can apply consistent formatting, such as headings and the named styles that match the application style sheets, without editing HTML. Integrators choose which block types and styles the dropdowns offer. Block formats and styles are part of the core editor and **do not require a plugin**.
 
 [[interactive-example]]
 == Interactive example

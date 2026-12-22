@@ -5,7 +5,7 @@
 :keywords: undo, redo, undo levels, history, UndoManager, custom_undo_redo_levels, Ctrl+Z, Ctrl+Y
 
 include::partial$misc/core-feature-summaries.adoc[tag=undo-redo]
-Authors can recover from a mistake, or compare a change with the earlier version, without losing work. Undo and redo are part of the core editor and do not require a plugin.
+Authors can recover from a mistake, or compare a change with the earlier version, without losing work. Undo and redo work within the current editing session. To save and restore versions of a document, see xref:revisionhistory.adoc[Revision History]. Undo and redo are part of the core editor and **do not require a plugin**.
 
 [[interactive-example]]
 == Interactive example

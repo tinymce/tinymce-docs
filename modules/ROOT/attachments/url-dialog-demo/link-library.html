@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Link library</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background-color: #ffffff;
+      color: #17224f;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    header {
+      background-color: #0c132c;
+      color: #ffffff;
+      padding: 14px 20px;
+    }
+    header p { margin: 0; font-size: 13px; }
+    main { padding: 12px 20px; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid #e6e8f0;
+    }
+    li:last-child { border-bottom: none; }
+    .title { font-weight: 600; }
+    .url { font-size: 13px; color: #5a6385; }
+    button {
+      font-family: "Fira Code", ui-monospace, Menlo, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 3px;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+    .insert { background-color: #335dff; border: 1px solid #335dff; color: #ffffff; }
+    .insert:hover { background-color: #2447d6; }
+    footer { padding: 0 20px 16px; text-align: right; }
+    .close { background-color: #ffffff; border: 1px solid #335dff; color: #335dff; }
+  </style>
+</head>
+<body>
+  <header>
+    <p>This page is loaded in a URL dialog. Its buttons send messages to the editor.</p>
+  </header>
+  <main>
+    <ul>
+      <li>
+        <div><div class="title">Dialogs</div><div class="url">tiny.cloud/docs/tinymce/latest/dialog/</div></div>
+        <button class="insert" data-title="Dialogs" data-href="https://www.tiny.cloud/docs/tinymce/latest/dialog/">Insert</button>
+      </li>
+      <li>
+        <div><div class="title">Toolbar buttons</div><div class="url">tiny.cloud/docs/tinymce/latest/custom-toolbarbuttons/</div></div>
+        <button class="insert" data-title="Toolbar buttons" data-href="https://www.tiny.cloud/docs/tinymce/latest/custom-toolbarbuttons/">Insert</button>
+      </li>
+      <li>
+        <div><div class="title">Menu items</div><div class="url">tiny.cloud/docs/tinymce/latest/creating-custom-menu-items/</div></div>
+        <button class="insert" data-title="Menu items" data-href="https://www.tiny.cloud/docs/tinymce/latest/creating-custom-menu-items/">Insert</button>
+      </li>
+    </ul>
+  </main>
+  <footer><button class="close" id="close">Close</button></footer>
+  <script>
+    const send = (message) => window.parent.postMessage(message, window.location.origin);
+
+    document.querySelectorAll('.insert').forEach((button) => {
+      button.addEventListener('click', () => {
+        // Insert a link into the editor, then close the dialog.
+        send({ mceAction: 'insertContent', content: `<a href="${button.dataset.href}">${button.dataset.title}</a>&nbsp;` });
+        send({ mceAction: 'close' });
+      });
+    });
+
+    document.getElementById('close').addEventListener('click', () => send({ mceAction: 'close' }));
+  </script>
+</body>
+</html>

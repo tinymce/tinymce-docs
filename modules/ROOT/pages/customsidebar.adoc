@@ -8,6 +8,11 @@
 
 include::partial$misc/admon-iframe-only.adoc[]
 
+[[interactive-example]]
+== Interactive example
+
+liveDemo::custom-sidebar[height="400"]
+
 == Editor sidebar API
 
 The sidebar API allows developers to add sidebars on editor instances in a similar way as adding buttons or menu items. Developers can either add sidebars directly in the `+tinymce.init+` using the setup callback or inside your plugin.

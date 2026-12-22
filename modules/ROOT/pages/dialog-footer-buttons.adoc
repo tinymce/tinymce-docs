@@ -21,14 +21,14 @@ include::partial$misc/admon-predefined-icons-only.adoc[]
 |buttonType |`+'primary'+`, or `+'secondary'+` |optional |default: `+'secondary'+` - Whether to style the button as a primary, or secondary button.
 |enabled |boolean |optional |default: `+true+` - When `+false+`, the button will be disabled when the dialog loads.
 |align |`+'end'+` or `+'start'+` |optional |default: `+'end'+` - When set to `+'end'+` the button will display on the right-hand side of the dialog. When set to `+'start'+` the button will display on the left-hand side.
-|context |string |optional |default: `mode:design` for all types except `cancel`, which defaults to `any` - The context property dynamically enables or disables the menu item based on the editor's current state. For details, see: xref:context.adoc[Context].
+|context |string |optional |default: `mode:design` - The context property dynamically enables or disables the button based on the editor's current state. Buttons with the type `cancel` always use `any`, and ignore this property. For details, see: xref:context.adoc[Context].
 |===
 
 NOTE: Buttons do not support mixing icons and text at the moment.
 
 == Disabling and enabling buttons
 
-To toggle between a button's disabled and enabled states, use `+setEnabled(name, state)+` function from the xref:dialog-components.adoc#dialog-instance-api-methods[dialog instance API], where `+name+` is the identifier the button was configured with and `+state+` is whether the button should be enabled or disabled.
+To toggle between a button's disabled and enabled states, use `+setEnabled(name, state)+` function from the xref:dialog-apis.adoc#dialog-api-methods[dialog instance API], where `+name+` is the identifier the button was configured with and `+state+` is whether the button should be enabled or disabled.
 
 == Button types and event callbacks
 
@@ -45,16 +45,30 @@ See the xref:dialog-configuration.adoc#options[dialog configuration options] doc
 
 [source,js]
 ----
-{
-  type: 'submit', // button type
-  name: 'submitButton', // identifying name
-  text: 'Submit', // text for the button
-  // icon: 'checkmark', // will replace the text if configured
-  enabled: true, // button is active when the dialog opens
-  buttonType: 'primary', // style the button as a primary button
-  align: 'start', // align the button to the left of the dialog footer
-  context: 'mode:design' // button is active when the editor is in design mode, only effective if enabled is true
-}
+tinymce.activeEditor.windowManager.open({
+  title: 'Footer button example',
+  body: {
+    type: 'panel',
+    items: [
+      { type: 'htmlpanel', html: '<p>This dialog has a submit button in its footer.</p>' }
+    ]
+  },
+  buttons: [
+    {
+      type: 'submit', // button type
+      name: 'submitButton', // identifying name
+      text: 'Submit', // text for the button
+      // icon: 'checkmark', // will replace the text if configured
+      enabled: true, // button is active when the dialog opens
+      buttonType: 'primary', // style the button as a primary button
+      align: 'start', // align the button to the left of the dialog footer
+      context: 'mode:design' // button is active when the editor is in design mode, only effective if enabled is true
+    }
+  ],
+  onSubmit: (dialogApi) => {
+    dialogApi.close();
+  }
+});
 ----
 
 [[dialog-menu-buttons]]
@@ -62,7 +76,7 @@ See the xref:dialog-configuration.adoc#options[dialog configuration options] doc
 
 A dialog menu button is a drop-down button that can be used to provide a drop-down list of items in a dialog footer.
 
-When dialog menu items are clicked, a xref:dialog-configuration.adoc#options[_dialog `+onAction+` callback_] is triggered. The `+name+` of the menu item is passed into the onAction callback. Clicking on the menu footer button won't trigger any callbacks and will only open the menu of specified items.
+When dialog menu items are clicked, a xref:dialog-configuration.adoc#options[_dialog `+onAction+` callback_] is triggered. The `+name+` of the menu item is passed into the onAction callback. Clicking the menu footer button does not trigger any callbacks. It only opens the menu of specified items.
 
 ==== Dialog menu button
 
@@ -98,31 +112,44 @@ The following options can be specified for a dialog menu button _item_:
 
 [source,js]
 ----
-buttons: [
-  {
-    type: 'menu', // button type
-    name: 'myMenuButton', // identifying name
-    text: 'My Menu', // text for the button
-    // icon: 'user', // will replace the text if configured
-    enabled: true, // button is active when the dialog opens
-    align: 'start', // align the button to the left of the dialog footer
-    tooltip: 'This is "My" button.',
+tinymce.activeEditor.windowManager.open({
+  title: 'Footer menu button example',
+  body: {
+    type: 'panel',
     items: [
-      {
-        name: 'dialogMenuButtonItem1',
-        type: 'togglemenuitem',
-        text: 'Item 1.',
-        context: 'mode:design'
-      },
-      {
-        name: 'dialogMenuButtonItem2',
-        type: 'togglemenuitem',
-        text: 'Item 2.',
-        context: 'mode:design'
-      }
+      { type: 'htmlpanel', html: '<p>This dialog has a menu button in its footer.</p>' }
     ]
+  },
+  buttons: [
+    {
+      type: 'menu', // button type
+      name: 'myMenuButton', // identifying name
+      text: 'My Menu', // text for the button
+      // icon: 'user', // will replace the text if configured
+      enabled: true, // button is active when the dialog opens
+      align: 'start', // align the button to the left of the dialog footer
+      tooltip: 'This is "My" button.',
+      items: [
+        {
+          name: 'dialogMenuButtonItem1',
+          type: 'togglemenuitem',
+          text: 'Item 1.',
+          context: 'mode:design'
+        },
+        {
+          name: 'dialogMenuButtonItem2',
+          type: 'togglemenuitem',
+          text: 'Item 2.',
+          context: 'mode:design'
+        }
+      ]
+    },
+    { type: 'cancel', text: 'Close' }
+  ],
+  onAction: (dialogApi, details) => {
+    console.log(details.name); // the name of the clicked menu item
   }
-]
+});
 ----
 
 include::partial$configuration/dialog_buttons.adoc[leveloffset=-1]

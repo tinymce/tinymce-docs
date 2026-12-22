@@ -1,52 +1,352 @@
-<textarea id="inline-css" class="classic">
-  <h1>TinyMCE documents and Inline CSS documents</h1>
+<script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.11.1/highlight.min.js"></script>
 
-  <h2>TinyMCE documents</h2>
-
-  <p><em>TinyMCE</em> documents consist of</p>
-
-  <ul>
-  <li>material marked up as HTML;</li>
-  <li>stylesheets defined by the <code>content_css</code> and <code>font_css</code> options; and</li>
-  <li>CSS defined by the <code>style_css</code> option.</li>
-  </ul>
-
-  <h2>Inline CSS</h2>
-
-  By contrast, <em>Inline CSS</em> documents consist of
-
-  <ul>
-  <li>a single file with all CSS styling applied inline to each HTML element.</li>
-  </ul>
-
-  <h2>The TinyMCE Inline CSS plugin</h2>
-
-  <p>The TinyMCE Inline CSS plugin takes a TinyMCE document, with its multiple components.</p>
-
-  <p>And returns a single file, with all CSS styling applied inline to each HTML element.</p>
-
-  <p>As an example, below is a small text section with various styles applied. Press the <strong>Inline CSS</strong> button to view the content where all CSS are inlined</p>
-  <br>
-  <p class="red">Red text</p>
-  <p class="red blue-background">Red text - blue background</p>
-  <p class="blue">Blue text</p>
-  <p class="blue red-background">Blue text - red background</p>
-
+<div class="inline-css-demo" id="inline-css-demo">
+<textarea id="inline-css">
+<h1>Spring planting guide</h1>
+<p class="preheader">Your monthly tips from Greenleaf Gardens</p>
+<p>Hi {% raw %}{{Contact.FirstName}}{% endraw %},</p>
+<p>Spring is here, and it's the best time of year to start your vegetable garden. Here's what to plant this month, and how to get your seedlings off to a strong start.</p>
+<blockquote>
+<p><strong>Tip:</strong> Water seedlings in the morning, so the leaves dry before the evening.</p>
+</blockquote>
+<h2>This month's picks</h2>
+<table style="border-collapse: collapse; width: 100%;">
+<thead>
+<tr><th>Plant</th><th>Sow</th><th>Harvest</th></tr>
+</thead>
+<tbody>
+<tr><td>Tomatoes</td><td>Indoors, early spring</td><td>Mid summer</td></tr>
+<tr><td>Lettuce</td><td>Outdoors, every 2 weeks</td><td>4 to 6 weeks after sowing</td></tr>
+<tr><td>Basil</td><td>Indoors, late spring</td><td>All summer</td></tr>
+</tbody>
+</table>
+<h2>Woodland walk</h2>
+<p style="text-align: center;"><img src="{{imagesdir}}/inline-css-demo/forest-path-banner.jpg" alt="A wooden boardwalk through a pine forest" style="width: 100%; height: auto;"></p>
+<p>Our woodland walk reopens on March 1. It's free for members, and dogs on leashes are welcome.</p>
+<p><a class="button" href="https://www.example.com/seeds">Shop seeds</a></p>
+<p class="footer">You're receiving this email because you subscribed to the Greenleaf Gardens newsletter. <a href="https://www.example.com/unsubscribe">Unsubscribe</a></p>
 </textarea>
 
-<div id="inlinecss-api-runner">
-  <h1> Click the button to export content with CSS inlined</h1>
-  <button id="inline-css-btn" style="margin: 10px">Inline CSS</button>
-  <br/>
-  <br/>
-
-  <h2>Raw HTML output</h2>
-  <textarea style="display: block; min-height: 250px; width: 100%;" id='output-text-area'></textarea>
-  <br/>
-  <br/>
-
-  <h2>Rendered output </h2>
-  <div style="height: 400px; display: flex; flex-direction: column; overflow: hidden;">
-    <iframe style="flex: 1; height: 100%; width: 100%" id="outputIframe"></iframe>
+<details class="inline-css-demo__panel" data-panel="html">
+  <summary class="inline-css-demo__panel-header">
+    <span class="inline-css-demo__chevron" aria-hidden="true"></span>
+    <h3>HTML output</h3>
+  </summary>
+  <div class="inline-css-demo__compare">
+    <section class="inline-css-demo__column">
+      <div class="inline-css-demo__column-header">
+        <h4><code>editor.getContent()</code></h4>
+        <button type="button" class="inline-css-demo__copy" data-copy="standard">Copy</button>
+      </div>
+      <pre class="inline-css-demo__code"><code data-output="standard" class="language-html"></code></pre>
+    </section>
+    <section class="inline-css-demo__column">
+      <div class="inline-css-demo__column-header">
+        <h4><code>editor.<wbr>plugins.<wbr>inlinecss.<wbr>getContent()</code></h4>
+        <button type="button" class="inline-css-demo__copy" data-copy="inlined">Copy</button>
+      </div>
+      <pre class="inline-css-demo__code"><code data-output="inlined" class="language-html"></code></pre>
+    </section>
   </div>
+</details>
+
+<details class="inline-css-demo__panel" data-panel="rendered">
+  <summary class="inline-css-demo__panel-header">
+    <span class="inline-css-demo__chevron" aria-hidden="true"></span>
+    <h3>Rendered output</h3>
+  </summary>
+  <p class="inline-css-demo__note">These previews fill in the merge tags with sample values.</p>
+  <div class="inline-css-demo__compare">
+    <section class="inline-css-demo__preview">
+      <div class="inline-css-demo__column-header">
+        <h4>Without Inline CSS</h4>
+      </div>
+      <iframe class="inline-css-demo__frame" data-frame="standard" title="Rendered output without Inline CSS"></iframe>
+    </section>
+    <section class="inline-css-demo__preview">
+      <div class="inline-css-demo__column-header">
+        <h4>With Inline CSS</h4>
+      </div>
+      <iframe class="inline-css-demo__frame" data-frame="inlined" title="Rendered output with Inline CSS"></iframe>
+    </section>
+  </div>
+</details>
 </div>
+
+<style>
+.inline-css-demo {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.inline-css-demo .inline-css-demo__copy:focus-visible {
+  outline: 2px solid #335dff;
+  outline-offset: 2px;
+}
+
+/* Panels match the editor's own frame */
+.inline-css-demo .inline-css-demo__panel {
+  overflow: hidden;
+  background: #ffffff;
+  border: 2px solid #eee;
+  border-radius: 10px;
+}
+
+/* Accordion headers */
+.inline-css-demo summary.inline-css-demo__panel-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 2.75rem;
+  margin: 0;
+  padding: 0 16px;
+  background: #fafafa;
+  border-bottom: 2px solid #eee;
+  cursor: pointer;
+  list-style: none;
+}
+
+.inline-css-demo .inline-css-demo__panel-header h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.inline-css-demo summary.inline-css-demo__panel-header::-webkit-details-marker {
+  display: none;
+}
+
+/* The docs site styles details and summary for its own collapsible blocks:
+   an indent, a top margin, a gap under the summary (reset above), and an arrow drawn with ::before.
+   Undo those here, and draw the arrow with a span instead. */
+.inline-css-demo details.inline-css-demo__panel {
+  margin: 0;
+}
+
+.inline-css-demo summary.inline-css-demo__panel-header::before,
+.inline-css-demo summary.inline-css-demo__panel-header::after {
+  display: none;
+}
+
+.inline-css-demo .inline-css-demo__chevron {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin: 0 4px 0 2px;
+  border-right: 2px solid #17224f;
+  border-bottom: 2px solid #17224f;
+  transform: rotate(-45deg);
+  transition: transform .15s;
+}
+
+.inline-css-demo details[open] > summary .inline-css-demo__chevron {
+  transform: rotate(45deg);
+}
+
+.inline-css-demo details:not([open]) > summary.inline-css-demo__panel-header {
+  border-bottom: 0;
+}
+
+.inline-css-demo summary.inline-css-demo__panel-header:focus-visible {
+  outline: 2px solid #335dff;
+  outline-offset: -2px;
+}
+
+/* Side-by-side HTML boxes. They stack when there is no room for both.
+   The 2px gap shows the gray background, so it draws the divider either way. */
+.inline-css-demo .inline-css-demo__compare {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2px;
+  background: #eee;
+}
+
+/* Each box spans two rows of the parent grid (header, code), so side-by-side headers share a height
+   even when one heading wraps. Browsers without subgrid fall back to separate heights. */
+.inline-css-demo .inline-css-demo__column {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  min-width: 0;
+  background: #ffffff;
+}
+
+.inline-css-demo .inline-css-demo__column-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 16px;
+  border-bottom: 1px solid #eee;
+}
+
+.inline-css-demo .inline-css-demo__column-header h4 {
+  margin: 0;
+  font-size: .875rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.inline-css-demo .inline-css-demo__copy {
+  padding: 4px 12px;
+  background: #ffffff;
+  border: 1px solid #c6ccdc;
+  border-radius: .2rem;
+  color: #17224f;
+  cursor: pointer;
+  font: inherit;
+  font-size: .875rem;
+}
+
+.inline-css-demo .inline-css-demo__copy:hover {
+  border-color: #335dff;
+  color: #335dff;
+}
+
+.inline-css-demo .inline-css-demo__code {
+  max-height: 320px;
+  margin: 0;
+  padding: 12px 16px;
+  overflow: auto;
+  background: #f9f9fb;
+  border: 0;
+  border-radius: 0;
+  color: #17224f;
+  font-family: "Fira Code", "Roboto Mono", monospace;
+  font-size: .8rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.inline-css-demo .inline-css-demo__frame {
+  display: block;
+  width: 100%;
+  min-height: 200px;
+  border: 0;
+}
+
+/* Side-by-side previews. Each one has a label and the rendered email.
+   Each preview spans two rows of the parent grid, so side-by-side labels share a height. */
+.inline-css-demo .inline-css-demo__preview {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  min-width: 0;
+  background: #ffffff;
+}
+
+
+.inline-css-demo .inline-css-demo__note {
+  margin: 0;
+  padding: 8px 16px;
+  border-bottom: 2px solid #eee;
+  color: #59636e;
+  font-size: .8rem;
+}
+
+/* Token colors for the HTML output. These match the docs site's code blocks, so CodePen looks the same. */
+.inline-css-demo .hljs-tag,
+.inline-css-demo .hljs-name {
+  color: navy;
+}
+
+.inline-css-demo .hljs-attr {
+  color: teal;
+}
+
+.inline-css-demo .hljs-string {
+  color: rgb(221, 17, 68);
+}
+</style>
+
+<script>
+// Shows the editor's output in the boxes below it, and updates the boxes after each edit.
+// This code is only for the demo page. It is not needed to use the Inline CSS plugin.
+(function () {
+  const demoRoot = document.getElementById('inline-css-demo');
+  const standardOutput = demoRoot.querySelector('[data-output="standard"]');
+  const inlinedOutput = demoRoot.querySelector('[data-output="inlined"]');
+  const renderedPanel = demoRoot.querySelector('[data-panel="rendered"]');
+  const frames = {
+    standard: demoRoot.querySelector('[data-frame="standard"]'),
+    inlined: demoRoot.querySelector('[data-frame="inlined"]')
+  };
+  const latest = { standard: '', inlined: '' };
+
+  // Sample values for the merge tags, used only in the previews. In a real app, the email service fills in the values.
+  const sampleValues = { 'Contact.FirstName': 'Sarah', 'Contact.Email': 'sarah@example.com',
+    'Club.PlotNumber': '14', 'Club.RenewalDate': 'April 1, 2027' };
+  const fillMergeTags = (html) => html.replace(/\{\{([\w.]+)\}\}/g, (tag, name) => sampleValues[name] || tag);
+
+  // Show HTML in a code box, with syntax highlighting when highlight.js is available
+  const showHtml = (element, html) => {
+    if (window.hljs) {
+      element.innerHTML = window.hljs.highlight(html, { language: 'xml' }).value;
+    } else {
+      element.textContent = html;
+    }
+  };
+
+  // Size the iframe to its content. A closed accordion has no height, so only do this while it is open.
+  const resizeFrame = (frame) => {
+    const doc = frame.contentDocument;
+    if (renderedPanel.open && doc && doc.documentElement) {
+      frame.style.height = Math.ceil(doc.documentElement.getBoundingClientRect().height) + 'px';
+    }
+  };
+  Object.values(frames).forEach((frame) => {
+    frame.addEventListener('load', () => resizeFrame(frame));
+  });
+  renderedPanel.addEventListener('toggle', () => Object.values(frames).forEach(resizeFrame));
+
+  // Show HTML in a preview iframe, so the page's own styles do not affect it.
+  // The padding is only for this preview. It is not part of the email HTML.
+  const showPreview = (frame, html) => {
+    frame.srcdoc = '<base target="_blank"><style>body { padding: 0 15px; }</style>' + fillMergeTags(html);
+  };
+
+  const showInlinedContent = (editor) => {
+    latest.standard = editor.getContent();
+    showHtml(standardOutput, latest.standard);
+    showPreview(frames.standard, latest.standard);
+
+    editor.plugins.inlinecss.getContent().then((result) => {
+      latest.inlined = result.html;
+      showHtml(inlinedOutput, result.html);
+      showPreview(frames.inlined, result.html);
+    });
+  };
+
+  // Copy buttons. The browser can block clipboard access (for example in an embedded frame), so say when copying fails.
+  demoRoot.querySelectorAll('[data-copy]').forEach((button) => {
+    button.addEventListener('click', () => {
+      Promise.resolve()
+        .then(() => navigator.clipboard.writeText(latest[button.dataset.copy]))
+        .then(() => { button.textContent = 'Copied'; }, () => { button.textContent = 'Could not copy'; })
+        .then(() => setTimeout(() => { button.textContent = 'Copy'; }, 1500));
+    });
+  });
+
+  // Watch the demo's editor once TinyMCE creates it
+  tinymce.on('AddEditor', (e) => {
+    const editor = e.editor;
+    if (editor.id !== 'inline-css') {
+      return;
+    }
+
+    // Show the output as soon as the editor is ready
+    editor.on('init', () => showInlinedContent(editor));
+
+    // Update the output after each edit, once the user pauses for half a second
+    let timer;
+    editor.on('input change undo redo SetContent', () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => showInlinedContent(editor), 500);
+    });
+  });
+})();
+</script>

@@ -1,29 +1,109 @@
+[[inlinecss_selector_filter]]
 === inlinecss_selector_filter
 
-Determines whether it is valid for a given CSS selector to have its CSS properties inlined into the HTML content.
+Use this option to filter which CSS selectors are inlined.
 
-Default: All selectors are considered valid to have their CSS inlined.
+Default: All selectors are inlined.
 
-Type: `String` `RegExp` or `Function`
+Type: `String`, `RegExp` or `Function`
+
+The following examples are based on filtering this CSS snippet:
+
+[source,css]
+----
+body { font-family: Georgia, serif }
+p.email-note { color: red }
+h1, p.email-x { text-decoration: underline }
+p.other { color: blue }
+----
+
+*Example: String*
+
+Filter selectors to only those that contain the string. The match is case-sensitive.
+
+[source,ts]
+----
+inlinecss_selector_filter: 'email-' // inlines p.email-note and h1, p.email-x; skips body and p.other
+----
+
+*Example: RegExp*
+
+Filter selectors to only those that match the RegExp.
+
+[source,ts]
+----
+inlinecss_selector_filter: /^p\.email-/ // inlines p.email-note; skips body, h1, p.email-x and p.other
+----
+
+*Example: Function*
+
+Filter selectors to only those for which the function returns true.
 
 [source,ts]
 ----
 inlinecss_selector_filter: (selector: string): boolean => {
-  return selector.indexOf('myprefix') !== -1;
+  return !selector.includes('other'); // keeps everything except rules whose selector mentions "other"
 }
 ----
 
+*Notes:*
+
+* The filter receives a rule's whole selector list as one string, such as `h1, p.email-x`, and keeps or skips the whole rule. That's why `h1` is inlined in the string example, and `p.email-x` is skipped in the RegExp example.
+* The filter also applies to inherited styles. In the string and RegExp examples, `body` is skipped, so its `font-family` isn't copied onto the content.
+* The filter is checked for every rule in every stylesheet the plugin reads, including {productname}'s own skin content CSS.
+* If the option is set to any other type of value, such as a number, a warning is logged in the console and all selectors are inlined.
+
+[[inlinecss_file_filter]]
 === inlinecss_file_filter
 
-Determines whether it is valid for a given CSS stylesheet to have its CSS inspected and inlined into the HTML content.
+Use this option to filter which stylesheet files are inspected and used for inlining.
 
-Default: All CSS stylesheet are considered valid to have their CSS inspected and inlined.
+Default: All stylesheet files are used.
 
-Type: `String` `RegExp` or `Function`
+Type: `String`, `RegExp` or `Function`
+
+The filter is checked against the full URL of each stylesheet file. This includes {productname}'s default content CSS and the skin's content CSS. CSS in `<style>` elements, such as CSS from the `content_style` option, is always used.
+
+The following examples are based on this configuration:
+
+[source,ts]
+----
+content_css: ['default', '/css/email.css'],
+content_style: 'p.note { color: green; }'
+----
+
+*Example: String*
+
+Filter files to only those whose URL contains the string. The match is case-sensitive.
+
+[source,ts]
+----
+inlinecss_file_filter: 'email.css' // uses email.css; skips the default content CSS and the skin's content CSS
+----
+
+*Example: RegExp*
+
+Filter files to only those whose URL matches the RegExp.
+
+[source,ts]
+----
+inlinecss_file_filter: /\/css\/email\.css$/ // uses email.css only
+----
+
+*Example: Function*
+
+Filter files to only those for which the function returns true.
 
 [source,ts]
 ----
 inlinecss_file_filter: (href: string): boolean => {
-  return selector.indexOf('mystyles') !== -1;
+  return !href.includes('/skins/'); // uses everything except TinyMCE's own content CSS files
 }
 ----
+
+*Notes:*
+
+* The `content_style` CSS is used in all three examples, because the filter only applies to files.
+* The filter also applies to files loaded with `@import`, even when the `@import` is in a `<style>` element. When a file is skipped, the files it imports are skipped too.
+* In inline mode, the filter is checked against every stylesheet file on the host page.
+* If the option is set to any other type of value, such as a number, a warning is logged in the console and all files are used.

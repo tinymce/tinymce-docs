@@ -1,6 +1,6 @@
 = Inline CSS plugin
 :navtitle: Inline CSS
-:description: takes {productname} documents and outputs HTML formatted according to email-friendly HTML best practices (eg inlined CSS).
+:description: Outputs {productname} content as HTML with the CSS inlined, ready to send as email.
 :description_short: Inlines {productname} CSS for better presentation in email.
 :keywords: plugin, inlinecss, email friendly, email, output, inline, css, post-process, html
 :pluginname: Inline CSS
@@ -9,11 +9,19 @@
 
 include::partial$misc/admon-premium-plugin.adoc[]
 
-As is normal and long-time best practice, {productname} documents keep CSS and HTML separate. This practice is not, however, email-friendly.
+Many email clients ignore external CSS stylesheets, and some also ignore `<style>` elements. Inlining CSS into the HTML is the most reliable way to make sure content displays correctly. The {pluginname} plugin adds an alternate API for getting the editor content, such as when publishing or sending, which returns HTML with styles inlined. This does not change how styles are handled inside {productname} - only how they are returned by that API.
 
-The {pluginname} plugin takes a {productname} document, and processes it such that the previously separate CSS is applied inline to each HTML element. This single output file is much closer to the common requirements for sending as an HTML-formatted email.
+This plugin can be used with the xref:fullpagehtml.adoc[Full Page HTML] plugin to handle differing levels of HTML support in email clients.
 
 == Interactive example
+
+// Comparison spike: two variants while the team picks a color scheme. Keep one before merging.
+
+=== Option A: docs colors
+
+liveDemo::inline-css-docs-colours[]
+
+=== Option B: standalone colors
 
 liveDemo::inline-css[]
 
@@ -36,146 +44,153 @@ include::partial$misc/bundling-guide-link.adoc[]
 
 == Usage notes
 
-The {pluginname} plugin does not support
+=== How to inline styles?
 
-. https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-classes[Pseudo-classes].
-+
-For example:
-+
+Enabling this plugin adds an extra API for fetching content from the editor:
+
+* `editor.getContent()` is the standard method, and returns the editor's HTML. Use it to get content to save for later editing.
+* `editor.plugins.inlinecss.getContent()` is the additional method, and returns HTML with styles inlined. Use it to get content to publish. See the <<apis,API section>> for more information.
+
+IMPORTANT: Do not load content with inlined styles back into {productname}. The inlined styles take priority over the editor's stylesheets. This can make changing styles difficult for users.
+
+The Inline CSS plugin gets the content by calling `editor.getContent()`. Any xref:events.adoc#editor-core-events[`GetContent` event handlers] and xref:apis/tinymce.dom.serializer.adoc#addNodeFilter[serializer node filters] configured by the integrator also run before the styles are inlined, and changes they make are included in the output. This can be used to prepare content for email. For example:
+
+* Replace merge tags with real values, such as customer names
+* Remove content that is not meant to be sent, such as internal notes.
+* Change relative image URLs to absolute URLs.
+
+These handlers and filters also run for every other `editor.getContent()` call. To change the HTML after the styles are inlined, use the result of the Promise instead.
+
+=== Where are inlined styles from?
+
+The plugin will inline most styles applied to the content, by pulling them from the HTML document which includes the editor content.
+
+* In *xref:use-tinymce-classic.adoc[classic mode]*, this is all stylesheets applied to the editor's iframe, including the default content CSS and the skin's content CSS.
+* In *xref:use-tinymce-inline.adoc[inline mode]*, this is all stylesheets applied to the host page.
+
+This includes styles and stylesheets specified using the xref:add-css-options.adoc#content_css[`content_css`] and xref:add-css-options.adoc#content_style[`content_style`] options. It also includes styles from the <<full-page-html-plugin,Full Page HTML plugin>>'s `head` element.
+
+However, selectors are matched against a copy of the editor content, without the elements around it. Recommendations:
+
+* In *classic mode*, if style selectors reference classes or IDs on the `body` element, make sure to set xref:add-css-options.adoc#body_class[`body_class`] and xref:add-css-options.adoc#body_id[`body_id`] to match the classes and IDs those selectors use, to ensure these are picked up in the inline process.
+* In *inline mode*, style selectors which rely on elements around the editor will not be picked up in the inlining process. Scope rules to `.mce-content-body` instead of page containers. Do not include the editable element's own classes or ID.
+
+=== Which stylesheets are not included?
+
+The Inline CSS plugin will try to inline all applicable stylesheets by default. There are three exceptions which cause stylesheets to be skipped:
+
+. {productname}'s own skin.css files, which style the editor UI.
+. Files that <<inlinecss_file_filter,`inlinecss_file_filter`>> rejects.
+. Stylesheets with a `media` attribute that does not list `screen` or `all`.
+
+For example, a stylesheet linked as `<link rel="stylesheet" href="styles.css" media="print, screen">` would be included, but a stylesheet linked as `<link rel="stylesheet" href="styles.css" media="print">` would be skipped.
+
+The same rules apply to stylesheets pulled in using `@import`. This means an `@import` is skipped if it has a media list that does not list `screen` or `all`.
+
+For example, the following `@import` rules would be followed:
+
 [source,css]
 ----
-button:hover {
-  color: blue;
-}
+@import "styles.css";                /* no media: followed */
+@import url("styles.css");           /* no media: followed */
+@import "styles.css" screen;         /* "screen" allowed: followed */
+@import "styles.css" all;            /* "all" allowed: followed */
+@import "styles.css" screen, print;  /* followed: one entry is exactly "screen" */
 ----
 
-. https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-elements[Pseudo-elements].
-+
-For example:
-+
+The following `@import` rules would not be followed:
+
 [source,css]
 ----
-p::first-line {
-  color: blue;
-}
+@import "print.css" print;
+@import "wide.css" screen and (min-width: 600px);
+@import "dark.css" (prefers-color-scheme: dark);
 ----
 
-. https://developer.mozilla.org/en-US/docs/Web/CSS/At-rule[@ rules].
-+
-For example:
-+
-[source,html]
-----
-@media (screen)
-----
+=== What CSS rules and styles are supported?
 
-. The `!important` property.
+Two types of CSS rules are read from the stylesheets:
 
+* *Plain style rules* such as `+p { ... }+`
+* *Import rules* using `@import`
 
-=== Classic or iframe mode support
+Any other rules, including any nested inside other `@` rules, are skipped. This includes `@media` rules. Most of these rules cannot be written as inline styles, so the plugin skips them.
 
-xref:use-tinymce-classic.adoc[Classic or iframe mode] is a sandbox. Consequently, specifying CSS is constrained. 
+Some other styles will also not be inlined:
 
-CSS can be specified in classic mode in the following ways:
+* State-based pseudo-classes like `:hover` will not be inlined. Structural pseudo-classes like `:first-child` are inlined.
+* Pseudo-elements, as in selectors containing `::` are not inlined.
+* `!important` is ignored: it does not affect which rule wins, and it is removed from inlined styles.
 
-. The `content_css` option
-+
-Setting the xref:add-css-options.adoc#content_css[`content_css`] option automatically creates the `<link>` tag and puts it in the {productname} document’s `<head>`.
-+
-NOTE: This is the only supported way of adding a stylesheet to {productname} in Classic mode. 
+When several rules set the same property, an existing `style` attribute wins, then the rule with higher specificity, then the rule that comes later, either in a later stylesheet or later in the same stylesheet. In classic mode, the editor's stylesheets are in this order: the skin's content CSS, the `content_css` files in the order listed, `content_style`, then styles from the <<full-page-html-plugin,Full Page HTML plugin>>. In inline mode, it is the order of the stylesheets on the host page.
 
-. The `content_style` option
-+
-Setting the xref:add-css-options.adoc#content_style[`content_style`] option automatically creates the `<style>` tag and puts it in the {productname} document’s `<head>`.
-+
-NOTE: This is the only supported way of adding a `<style>` tag to {productname} in Classic mode. 
+=== Are inherited styles inlined?
 
-. A CSS stylesheet specified in the `<head>` of the iframe with a `<link>` tag.
-+
-For example:
-+
-[source,html]
-----
-<link rel="stylesheet" href="styles.css">
-----
+Some styles are set on the elements around the content, not on the content itself. For example, the default content CSS sets `font-family` on the `body` element. The content inherits these styles inside the editor, but would lose them once it is taken out of the editor.
 
-. A `<style>` tag in the `<head>` of the iframe.
-+
-For example:
-+
-[source,html]
-----
-<style>p { color: red; }</style>
-----
+To keep them, the plugin copies inherited styles onto the top-level elements of the content. This includes inheritable properties such as `font-family`, `color` and `line-height`, and also `background-color` and `text-decoration`.
 
-. `style` attributes applied to specific elements within a document. That is, inline CSS
+* In *classic mode*, these styles come from the editor's `body` element.
+* In *inline mode*, they come from the elements around the editor on the host page.
 
-NOTE: By default, {productname} does not support `<style>` tags in the document `<body>`.
-
-
-=== Inline mode support
-
-xref:use-tinymce-inline.adoc[Inline mode] is not sandboxed. Consequently, any specified CSS can effect how editor content presents. 
-
-CSS can be specified in inline mode in the following ways:
-
-. The `content_css` option
-+
-Setting the xref:add-css-options.adoc#content_css[`content_css`] option automatically creates the `<link>` tag and puts it in the {productname} document’s `<head>`.
-+
-NOTE: This is not recommended.
-
-. A CSS stylesheet specified in the `<head>` of the document with a `<link>` tag.
-+
-For example:
-+
-[source,html]
-----
-<head>
-<link rel="stylesheet" href="styles.css">
-</head>
-----
-
-. A CSS stylesheet specified in the `<body>` of the document.
-+
-For example:
-+
-[source,html]
-----
-<body>
-<link rel="stylesheet" href="styles.css">
-</body>
-----
-+
-IMPORTANT: This is https://developer.mozilla.org/en-US/docs/Web/HTML/Element/link[not recommended]. Some browsers allow it, however, and it is, as a consequence, honored by {productname} when presented.
-
-. A `<style>` tag in the `<head>` of the document.
-+
-For example:
-+
-[source,html]
-----
-<style>p { color: red; }</style>
-----
-
-. A `<style>` tag can also be manually inserted in the document `<head>`.
-
-. `style` attributes applied to specific elements within a document. That is, inline CSS
-
-NOTE: By default, {productname} does not support `<style>` tags in the document `<body>`.
-
+If <<inlinecss_selector_filter,`inlinecss_selector_filter`>> is set, inherited styles are only copied from CSS rules that pass the filter. For example, if the filter excludes the `body` rule, the `font-family` set by that rule is not copied.
 
 === Shadow DOM support
 
-IMPORTANT: Running a {productname} instance inside a Shadow DOM is xref:shadow-dom.adoc[not supported].
+Although running {productname} or the {pluginname} plugin in a Shadow DOM is not supported, the {pluginname} plugin will likely still inline styles specified by the xref:add-css-options.adoc#content_css[`content_css`] and xref:add-css-options.adoc#content_style[`content_style`] options as expected.
 
-Although running neither {productname} nor the {pluginname} plugin in a Shadow DOM is supported, when a {productname} instance _is_ in a shadow root, the {pluginname} will likely still present
 
-* CSS specified by the `xref:add-css-options.adoc#content_css[content_css]` option; and
+== Usage with other plugins
 
-* CSS specified by the `xref:add-css-options.adoc#content_style[content_style]` option
+[[full-page-html-plugin]]
+=== Full Page HTML plugin
 
-as expected, whether running in xref:use-tinymce-classic.adoc[Classic mode] or xref:use-tinymce-inline.adoc[Inline mode].
+Email client support for structural elements like `head` and for `style` elements in the `head` element varies. Using the xref:fullpagehtml.adoc[Full Page HTML] and the {pluginname} plugins together enables HTML to be created for multiple use cases.
+
+NOTE: The Full Page HTML plugin does not support inline mode editors.
+
+When both are enabled, the {pluginname} plugin also inlines styles from the Full Page HTML plugin's head element and from the body element's style attribute. `editor.plugins.inlinecss.getContent()` returns a full HTML document with the document structure from the Full Page HTML plugin and styles inlined into the body according to the {pluginname} plugin's usual rules.
+
+This means:
+
+* Styles are inlined according to the usual rules of the {pluginname} plugin, including styles specified by the Full Page HTML plugin as:
+** `style` elements in the `head` element
+** Inheritable styles from a `style` attribute on the `body` element.
+* The styles in the `head` element are not removed when they are inlined, causing styles to be defined in the `head` element and inlined into the body.
+* Styles which the {pluginname} plugin does not inline remain in the `head` element. This includes rule types {pluginname} does not support, like `@media` rules. This enables email clients which support `head` elements to render these extra rules and styles. 
+
+NOTE: Only styles in the Full Page HTML plugin's `head` element are kept in the output. Styles from the `content_css` and `content_style` options are inlined as usual, but they are not added to the `head` element. Any of their rules that cannot be inlined, such as `@media` rules, are lost.
+
+[[powerpaste-plugin]]
+=== PowerPaste plugin
+
+How pasted styles are inlined depends on the PowerPaste import mode:
+
+* *Merge* mode keeps the formatting of the pasted content as inline styles. When CSS is inlined, these styles take precedence over stylesheet styles that set the same properties.
+* *Clean* mode removes inline styles and classes from the pasted content. Stylesheet styles then apply when CSS is inlined.
+* *Prompt* mode asks the user to choose merge or clean each time they paste.
+
+See xref:powerpaste-options.adoc[PowerPaste options] for the relevant controls.
+
+[[table-of-contents-plugin]]
+=== Table of Contents plugin
+
+The default table of contents styles from {productname}'s skin are inlined. This includes a gray border, and no bullets on its items. To change them, add rules to `content_css` or `content_style` that are at least as specific as the skin's rules, such as `.mce-toc` and `.mce-toc ul > li`.
+
+[[code-sample-plugin]]
+=== Code Sample plugin
+
+Code blocks get the default code block styles from {productname}'s skin. This includes a light gray background, a monospace font and padding. Syntax highlighting colors are not included, because they only exist inside the editor. To change the code block styles, use a selector at least as specific as the skin's rule, such as `+pre[class*="language-"]+`.
+
+[[merge-tags-plugin]]
+=== Merge Tags plugin
+
+Merge tags from the xref:mergetags.adoc[Merge Tags] plugin are kept as plain text, such as `+{{Contact.FirstName}}+`, in the same way as with `editor.getContent()`. Styles on the elements around them are inlined as usual.
+
+[[checklist-plugin]]
+=== Checklist plugin
+
+The checkboxes in a checklist are drawn with CSS pseudo-elements (`::before`), which are not inlined. In the output, checklist items show as plain lines, without checkboxes or bullets. Checked and unchecked items look the same.
 
 
 == Options
@@ -186,12 +201,11 @@ include::partial$configuration/inline-css.adoc[]
 
 == Events
 
-// Inline CSS-specific events.
-
 The {pluginname} plugin provides the following events.
 
 include::partial$events/{plugincode}-events.adoc[]
 
+[[apis]]
 == APIs
 
 The {pluginname} plugin provides the following APIs.

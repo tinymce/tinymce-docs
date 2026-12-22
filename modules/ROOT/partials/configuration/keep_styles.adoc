@@ -1,7 +1,7 @@
 [[keep_styles]]
 == `+keep_styles+`
 
-The *keep_styles* option will keep the editor's current text style when a user presses `+enter/return+`.
+This option controls what a new block keeps when the user presses Enter. While `+keep_styles+` is `+true+`, the new block keeps the classes and inline styles of the block it was split from, and the text formats at the insertion point, such as bold or a font size. Setting it to `+false+` starts the new block without them.
 
 *Type:* `+Boolean+`
 

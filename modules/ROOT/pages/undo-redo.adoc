@@ -1,0 +1,84 @@
+= Undo and redo
+:navtitle: Undo and redo
+:description: Undo and redo reverse and reapply changes made in the editor, one step at a time.
+:description_short: Reverse and reapply changes.
+:keywords: undo, redo, undo levels, history, UndoManager, custom_undo_redo_levels, Ctrl+Z, Ctrl+Y
+
+include::partial$misc/core-feature-summaries.adoc[tag=undo-redo]
+Authors can recover from a mistake, or compare a change with the earlier version, without losing work. Undo and redo work within the current editing session. To save and restore versions of a document, see xref:revisionhistory.adoc[Revision History]. Undo and redo are part of the core editor and **do not require a plugin**.
+
+[[interactive-example]]
+== Interactive example
+
+liveDemo::undo-redo[]
+
+[[ways-to-undo-and-redo]]
+== Ways to undo and redo
+
+* The `+undo+` image:icons/undo.svg[Undo] and `+redo+` image:icons/redo.svg[Redo] toolbar buttons, which are in the default toolbar. The editor disables each button when there is nothing to undo or redo.
+* The *Undo* and *Redo* items in the *Edit* menu.
+* The Ctrl+Z keyboard shortcut to undo, and Ctrl+Y or Ctrl+Shift+Z to redo, with ⌘ in place of Ctrl on macOS. For the full list, see xref:keyboard-shortcuts.adoc[Keyboard shortcuts].
+* The `+Undo+` and `+Redo+` commands, from code.
+
+[[how-undo-and-redo-work]]
+== How undo and redo work
+
+* The editor records changes as undo levels, and each undo or redo moves one level. A command, such as applying bold or inserting a table, adds a level.
+* A run of typing is one level. Moving the insertion point, for example with the arrow keys or the mouse, starts a new level.
+* Making a new change after an undo removes the levels that could be redone.
+* The number of undo levels is unlimited by default. The xref:#custom_undo_redo_levels[`+custom_undo_redo_levels+`] option sets a maximum, and the editor discards the oldest levels first.
+
+[[basic-setup]]
+== Basic setup
+
+The `+undo+` and `+redo+` toolbar buttons are in the default toolbar, and the *Undo* and *Redo* items are in the default *Edit* menu. When the xref:toolbar-configuration-options.adoc#toolbar[`+toolbar+`] option sets a custom toolbar, add `+undo+` and `+redo+` to it.
+
+[source,js]
+----
+tinymce.init({
+  selector: 'textarea', // change this value according to your HTML
+  toolbar: 'undo redo | blocks | bold italic'
+});
+----
+
+[[options]]
+== Options
+
+The following configuration option affects undo and redo.
+
+include::partial$configuration/custom_undo_redo_levels.adoc[leveloffset=+1]
+
+[[toolbar-buttons]]
+== Toolbar buttons
+
+[cols="1,3",options="header"]
+|===
+|Toolbar button identifier |Description
+include::partial$toolbar-button-ids/core-toolbar-buttons.adoc[tag=undo]
+include::partial$toolbar-button-ids/core-toolbar-buttons.adoc[tag=redo]
+|===
+
+[[menu-items]]
+== Menu items
+
+[cols="1,1,2",options="header"]
+|===
+|Menu item identifier |Default menu location |Description
+include::partial$menu-item-ids/core-menu-items.adoc[tag=undo]
+include::partial$menu-item-ids/core-menu-items.adoc[tag=redo]
+|===
+
+[[commands]]
+== Commands
+
+To undo or redo from code, use the `+Undo+` and `+Redo+` commands. For details, see xref:editor-command-identifiers.adoc#core-editor-commands[Core editor commands].
+
+[[apis]]
+== APIs
+
+To add undo levels, group several changes into one level, or check the undo history from code, use the `+editor.undoManager+` object. For details, see xref:apis/tinymce.undomanager.adoc[tinymce.UndoManager].
+
+[[events]]
+== Events
+
+The editor dispatches the `+BeforeAddUndo+`, `+AddUndo+`, `+Undo+`, `+Redo+`, and `+ClearUndos+` events as the undo history changes. For details, see xref:events.adoc#editor-core-events[Editor core events].

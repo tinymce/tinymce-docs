@@ -1,0 +1,110 @@
+= Block formats and styles
+:navtitle: Block formats and styles
+:description: Block formats and styles apply block types, such as headings and paragraphs, and named styles defined in the editor configuration to content from dropdown menus.
+:description_short: Apply block types and named styles to content.
+:keywords: block formats, styles, style formats, headings, paragraph, blocks, formats, preview, block_formats, style_formats, style_formats_merge, style_formats_autohide, preview_styles
+
+include::partial$misc/core-feature-summaries.adoc[tag=block-formats-and-styles]
+Authors can apply consistent formatting, such as headings and the named styles that match the application style sheets, without editing HTML. Integrators choose which block types and styles the dropdowns offer. Block formats and styles are part of the core editor and **do not require a plugin**.
+
+[[interactive-example]]
+== Interactive example
+
+include::partial$demo-guides/block-formats-and-styles.adoc[]
+
+liveDemo::block-formats-and-styles[]
+
+[[ways-to-apply-block-formats-and-styles]]
+== Ways to apply block formats and styles
+
+* The `+blocks+` and `+styles+` dropdown toolbar buttons.
+* The `+h1+` to `+h6+` toolbar buttons, which each toggle one heading level.
+* The *Blocks* and *Formats* items in the *Format* menu.
+* The `+FormatBlock+` and `+mceToggleFormat+` commands, from code.
+
+[[how-block-formats-work]]
+== How block formats work
+
+* The `+blocks+` dropdown changes the type of each selected block, and shows the type of the current block.
+* The xref:#block_formats[`+block_formats+`] option sets the list. The default list contains a paragraph, six heading levels, and preformatted text.
+* Each entry has the form `+title=format+`. The `+format+` part is a format name, not an HTML element name, so an entry can also use a format defined in the xref:content-formatting.adoc#formats[`+formats+`] option.
+
+[[how-styles-work]]
+== How styles work
+
+* The `+styles+` dropdown shows the current style, or *Formats* when no style matches.
+* By default, it lists headings, inline formats, blocks, and alignment, each in its own submenu.
+* Choosing the style already applied to the selection removes it.
+* The dropdown disables styles that cannot apply to the selection, such as a table style outside a table. xref:#style_formats_autohide[`+style_formats_autohide+`] hides them instead, along with any empty submenu.
+
+[[custom-styles]]
+== Custom styles
+
+* The xref:#style_formats[`+style_formats+`] option sets custom styles. For all style properties, see xref:content-formatting.adoc#format-type[Format types].
+* A block style changes the block element, an inline style wraps the selected text, and a selector style adds classes, styles, or attributes to elements that match a CSS selector. A style can also name an existing format.
+* Custom styles can sit in nested submenus or under group headings. They replace the default styles, or follow them when xref:#style_formats_merge[`+style_formats_merge+`] is `+true+`.
+* Pressing Enter at the end of a block with a block style starts a new block with the same classes, unless xref:content-behavior-options.adoc#keep_styles[`+keep_styles+`] is `+false+`.
+
+[[menu-previews]]
+== Menu previews
+
+* Both dropdowns preview each entry with the element, classes, and styles of its format, and with the content CSS.
+* The xref:#preview_styles[`+preview_styles+`] option sets which CSS properties the previews use, or turns previews off.
+
+[[basic-setup]]
+== Basic setup
+
+The `+styles+` dropdown is part of the default toolbar, and the *Blocks* and *Formats* items are included in the default *Format* menu. To show both dropdowns in a custom toolbar, add `+blocks+` and `+styles+` to the xref:toolbar-configuration-options.adoc#toolbar[`+toolbar+`] option.
+
+[source,js]
+----
+tinymce.init({
+  selector: 'textarea', // change this value according to your HTML
+  toolbar: 'undo redo | blocks styles | bold italic',
+  style_formats: [
+    { title: 'Lead paragraph', block: 'p', classes: 'lead' },
+    { title: 'Highlight', inline: 'mark' }
+  ]
+});
+----
+
+[[options]]
+== Options
+
+The following configuration options affect block formats and styles.
+
+include::partial$configuration/block_formats.adoc[leveloffset=+1]
+
+include::partial$configuration/style_formats.adoc[leveloffset=+1]
+
+include::partial$configuration/style_formats_merge.adoc[leveloffset=+1]
+
+include::partial$configuration/style_formats_autohide.adoc[leveloffset=+1]
+
+include::partial$configuration/preview_styles.adoc[leveloffset=+1]
+
+[[toolbar-buttons]]
+== Toolbar buttons
+
+[cols="1,3",options="header"]
+|===
+|Toolbar button identifier |Description
+include::partial$toolbar-button-ids/core-toolbar-buttons.adoc[tag=blocks]
+include::partial$toolbar-button-ids/core-toolbar-buttons.adoc[tag=styles]
+include::partial$toolbar-button-ids/core-toolbar-buttons.adoc[tag=headings]
+|===
+
+[[menu-items]]
+== Menu items
+
+[cols="1,1,2",options="header"]
+|===
+|Menu item identifier |Default menu location |Description
+include::partial$menu-item-ids/core-menu-items.adoc[tag=blocks]
+include::partial$menu-item-ids/core-menu-items.adoc[tag=styles]
+|===
+
+[[commands]]
+== Commands
+
+To apply block formats and styles from code, use the `+FormatBlock+` and `+mceToggleFormat+` commands. For details, see xref:editor-command-identifiers.adoc#core-editor-commands[Core editor commands].

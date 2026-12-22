@@ -1,0 +1,83 @@
+= Text and background color
+:navtitle: Text and background color
+:description: Text and background color apply a color from a configurable palette, or a custom color, to selected text or to the background behind it.
+:description_short: Apply text and background colors to selected text.
+:keywords: text color, background color, highlight, forecolor, backcolor, color picker, custom colors, color_map, color_map_foreground, color_map_background
+
+include::partial$misc/core-feature-summaries.adoc[tag=text-color]
+Authors can mark status, emphasis, or brand colors in content by choosing from a named palette set in the editor configuration. Text and background color are part of the core editor and **do not require a plugin**.
+
+[[interactive-example]]
+== Interactive example
+
+liveDemo::text-color[]
+
+[[ways-to-apply-color]]
+== Ways to apply color
+
+* The `+forecolor+` image:icons/text-color.svg[Text color] and `+backcolor+` image:icons/highlight-bg-color.svg[Background color] toolbar buttons. The main part of each button applies the most recently chosen color, and the arrow beside it opens a color grid.
+* The *Text color* and *Background color* items in the *Format* menu.
+* The `+ForeColor+` and `+BackColor+` commands, from code.
+
+[[how-text-and-background-color-work]]
+== How text and background color work
+
+* Text color changes the color of the selected text, and background color highlights it.
+* The *Remove color* swatch in each grid removes that color from the selection.
+* The xref:#color_default_foreground[`+color_default_foreground+`] and xref:#color_default_background[`+color_default_background+`] options set the color that each button applies before the user chooses one.
+* The editor stores each color as an inline style on a `+span+` element, so the content keeps its colors outside the editor. Links in the selection get the same style, so their underline matches.
+
+[[color-palettes]]
+== Color palettes
+
+* The default grid contains 22 colors. The xref:#color_map[`+color_map+`] option replaces them for both grids.
+* The xref:#color_map_foreground[`+color_map_foreground+`] and xref:#color_map_background[`+color_map_background+`] options set a separate palette for each grid, and take priority over xref:#color_map[`+color_map+`].
+* The xref:#color_map_raw[`+color_map_raw+`] option accepts any CSS color value, such as a CSS variable.
+* The xref:#color_cols[`+color_cols+`], xref:#color_cols_foreground[`+color_cols_foreground+`], and xref:#color_cols_background[`+color_cols_background+`] options set the number of columns in each grid.
+
+[[custom-colors]]
+== Custom colors
+
+* The *Custom color* swatch opens the *Color Picker* dialog. The editor adds each saved custom color to that grid, after the palette colors.
+* The editor stores custom colors in the browser's local storage. The text color and background color grids do not share custom colors, and custom colors do not change the configuration.
+* Setting xref:#custom_colors[`+custom_colors+`] to `+false+` removes the swatch.
+
+[[basic-setup]]
+== Basic setup
+
+The *Text color* and *Background color* items are included in the default *Format* menu. To also show the toolbar buttons, add `+forecolor+` and `+backcolor+` to the xref:toolbar-configuration-options.adoc#toolbar[`+toolbar+`] option.
+
+[source,js]
+----
+tinymce.init({
+  selector: 'textarea', // change this value according to your HTML
+  toolbar: 'undo redo | blocks | bold italic | forecolor backcolor'
+});
+----
+
+include::partial$configuration/text_color.adoc[]
+
+[[toolbar-buttons]]
+== Toolbar buttons
+
+[cols="1,3",options="header"]
+|===
+|Toolbar button identifier |Description
+include::partial$toolbar-button-ids/core-toolbar-buttons.adoc[tag=forecolor]
+include::partial$toolbar-button-ids/core-toolbar-buttons.adoc[tag=backcolor]
+|===
+
+[[menu-items]]
+== Menu items
+
+[cols="1,1,2",options="header"]
+|===
+|Menu item identifier |Default menu location |Description
+include::partial$menu-item-ids/core-menu-items.adoc[tag=forecolor]
+include::partial$menu-item-ids/core-menu-items.adoc[tag=backcolor]
+|===
+
+[[commands]]
+== Commands
+
+To apply or remove colors from code, use the `+ForeColor+`, `+BackColor+`, `+HiliteColor+`, `+mceApplyTextcolor+`, and `+mceRemoveTextcolor+` commands. For details, see xref:editor-command-identifiers.adoc#core-editor-commands[Core editor commands].

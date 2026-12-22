@@ -9,9 +9,11 @@
 
 include::partial$misc/admon-premium-plugin.adoc[]
 
-As is normal and long-time best practice, {productname} documents keep CSS and HTML separate. This practice is not, however, email-friendly.
+Some applications, such as email platforms, do not support separate CSS stylesheets, so content styled with them does not display correctly.
 
-The {pluginname} plugin takes a {productname} document, and processes it such that the previously separate CSS is applied inline to each HTML element. This single output file is much closer to the common requirements for sending as an HTML-formatted email.
+The {pluginname} plugin solves this by providing a copy of the editor content with every style applied directly to each element, ready to send or publish.
+
+{pluginname} works behind the scenes rather than through the toolbar. The application requests the inlined content when it needs it, such as when saving or sending an email. {pluginname} can also be used with the xref:fullpagehtml.adoc[Full Page HTML] plugin to return a full HTML document.
 
 == Interactive example
 

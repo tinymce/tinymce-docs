@@ -7,9 +7,17 @@
 
 include::partial$misc/admon-premium-plugin.adoc[]
 
-The {productname} *PowerPaste* plugin automatically cleans up content from Microsoft Word, Microsoft Excel, Google Docs, and HTML sources to ensure clean, compliant content that matches the look and feel of the site.
+Content copied from other applications, such as Microsoft Word, Microsoft Excel, Google Docs, or web pages, often comes with messy HTML, security risks, and styling that does not match the application.
 
-NOTE: Due to limitations in Microsoft Excel online (part of Office Live) PowerPaste does not support pasting from Microsoft Excel online. If you paste content using Microsoft Excel in Office Live you will get a plain text representation of the content.
+{pluginname} cleans, restructures, and sanitizes pasted content. Users can draft elsewhere, or pull in content from other sources, and paste it into {productname} without breaking it.
+
+Choose how pasted content is handled with the xref:powerpaste-options.adoc[{pluginname} options]:
+
+* *Clean*: keeps the structure, such as headings, tables, and lists, and removes styles. Best for enforcing the application or brand styles.
+* *Merge*: keeps the structure and the original styles. Best for keeping users' own styling.
+* *Prompt*: lets users pick clean or merge each time they paste.
+
+NOTE: Because of limitations in Microsoft Excel online, {pluginname} does not support pasting from it. Content pasted from Excel online is inserted as plain text.
 
 == Try our PowerPaste plugin demo
 

@@ -12,7 +12,14 @@
 
 include::partial$misc/admon-export-word-paid-addon-pricing.adoc[]
 
-The export to Microsoft Word feature collects the HTML generated with the `tinymce.editor.getContent()` method and combines it with the default editor content styles along with the styles provided in the plugin configuration. The combined content and styles are then processed by the included server-side converter service, which can be either self-hosted or cloud-based. Following this processing, a Word file is generated, which is subsequently returned to the user's browser, enabling them to save it in the Word format onto their disk or drive.
+Export {productname} content to Microsoft Word using a dedicated converter. {pluginname} pulls in the editor content styles and any styles set in the plugin configuration, and generates a Word document that keeps the styling of the content.
+
+{pluginname} requires a back-end service, which can be self-hosted or used as a {cloudname} service.
+
+[[how-it-works]]
+== How it works
+
+The {pluginname} feature collects the HTML generated with the `tinymce.editor.getContent()` method and combines it with the default editor content styles and the styles provided in the plugin configuration. The server-side converter service, either self-hosted or cloud-based, then processes the combined content and styles. The service generates a Word file and returns it to the user's browser, where the user can save it to a disk or drive.
 
 == Interactive example
 

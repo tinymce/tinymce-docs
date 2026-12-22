@@ -7,7 +7,11 @@
 
 include::partial$misc/admon-premium-plugin.adoc[]
 
-The mentions plugin will present a list of users when a user types the "@" symbol followed by the beginnings of a username after it. It will then query your server using the `+mentions_fetch+` callback.
+Let users tag people, companies, and more in their content with the familiar @mention workflow.
+
+Customize the mentions user interface to suit the application: show names only, or profile cards with an avatar and a description. Optionally, show more details when users hover over a mention.
+
+Mentions data comes from the application's existing back end, and no mentions data is sent to {companyname} servers.
 
 == Interactive example
 

@@ -7,15 +7,18 @@
 :keywords: AI, quick actions, actions, tinymceai
 :page-role: -toc
 
-Quick actions simplify routine content transformations by offering one-click AI-powered suggestions directly within the editor. This feature enhances speed, relevance, and usability, particularly for repeatable or simple tasks. For suggestions that change the document, the editor shows a preview and applies changes only after each suggestion is accepted or rejected. For actions that only open Chat with a pre-filled prompt, see xref:tinymceai-chat.adoc[Chat]. The API includes the ability to call default and optimized system actions, or to define your own.
+Simplify routine actions and content transformations with AI Quick Actions.
+
+The Quick Actions feature in {productname} lets users select text and run an AI action with one click. Or use the xref:tinymceai-actions.adoc#actions-api[Actions API] directly to run actions in other parts of the application.
+
+Quick Actions provide:
+
+* A built-in Quick Actions user interface. A custom user interface can be built with the API instead.
+* xref:tinymceai-actions.adoc#default-actions[Predefined actions], and xref:tinymceai-actions.adoc#custom-actions[custom actions] that can use additional context from the xref:tinymceai-context-library.adoc[Context Library].
+* A preview of each change, which users accept or reject before it goes into the content. This suits human-in-the-loop workflows.
 
 [[stateless-actions]]
-Preview transformations and Actions API calls are **stateless**: each invocation is independent and does not retain prior interactions, unlike ongoing xref:tinymceai-chat.adoc[Chat] conversations. Quick Actions that open Chat with a pre-filled prompt hand off to the https://tinymceai.api.tiny.cloud/v1/docs#tag/Conversations[Conversations API] instead.
-
-The Quick Actions feature is available as part of the `+tinymceai+` plugin for {productname} and through the https://tinymceai.api.tiny.cloud/v1/docs#tag/Actions[Actions API]. This page covers both:
-
-* Plugin sections describe user-facing features and configuration (xref:tinymceai.adoc#options-quickactions[Quick Actions configuration]).
-* API sections cover REST API access (starting at xref:tinymceai-actions.adoc#actions-api[Actions API]).
+Quick Actions are stateless and designed to work on a selection. For workflows that need AI memory, use xref:tinymceai-chat.adoc[Chat] or the xref:tinymceai-chat.adoc#conversations-api[Conversations API] instead. For whole-document review workflows, see xref:tinymceai-review.adoc[Review].
 
 [[demo]]
 == Demo

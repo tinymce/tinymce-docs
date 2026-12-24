@@ -9,9 +9,9 @@
 
 include::partial$misc/admon-revisionhistory-paid-addon-pricing.adoc[]
 
-Save document history as snapshots of the content at specific points in time with the {pluginname} plugin. Users can view previous versions and revert to them. {pluginname} supports custom xref:revisionhistory.adoc#tag[tags], such as "Published", and can flag xref:revisionhistory.adoc#attributing-ai-assisted-revisions[AI-assisted revisions].
+Let users view previous versions of a document and revert to them with the {pluginname} plugin. Each revision is a snapshot of the content at a specific point in time. {pluginname} supports custom xref:revisionhistory.adoc#tag[tags], such as "Published", and can flag xref:revisionhistory.adoc#attributing-ai-assisted-revisions[AI-assisted revisions].
 
-Revisions are stored in the application's own back end, and no revision data is sent to {companyname} servers.
+The application saves revisions in its own back end, and the plugin loads them through the required xref:revisionhistory.adoc#revisionhistory_fetch[`+revisionhistory_fetch+`] callback. No revision data is sent to {companyname} servers.
 
 == Interactive example
 

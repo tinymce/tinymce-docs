@@ -13,7 +13,7 @@
 
 include::partial$misc/admon-export-pdf-paid-addon-pricing.adoc[]
 
-Export {productname} content to PDF using a dedicated converter. {pluginname} pulls in the editor content styles and any styles set in the plugin configuration, and generates a PDF that keeps the styling of the content.
+Export {productname} content to PDF using a dedicated converter. {pluginname} pulls in the xref:add-css-options.adoc[editor content styles] and any styles set with the xref:exportpdf.adoc#exportpdf-converter-style[`+exportpdf_converter_style+`] option, and generates a PDF that keeps the styling of the content.
 
 {pluginname} requires a back-end service, which can be self-hosted or used as a {cloudname} service.
 

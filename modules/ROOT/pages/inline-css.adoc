@@ -9,11 +9,11 @@
 
 include::partial$misc/admon-premium-plugin.adoc[]
 
-Some applications, such as email platforms, do not support separate CSS stylesheets, so content styled with them does not display correctly.
+Many email clients, such as Gmail and Outlook.com, do not load linked CSS stylesheets, so content that relies on them loses its styling.
 
-The {pluginname} plugin solves this by providing a copy of the editor content with every style applied directly to each element, ready to send or publish.
+The {pluginname} plugin solves this by adding a method to the editor, xref:inline-css.adoc#apis[`+editor.plugins.inlinecss.getContent()+`], that returns a copy of the content with the xref:add-css-options.adoc[content styles] applied directly to the `+style+` attribute of each element, ready to send or publish.
 
-{pluginname} works behind the scenes rather than through the toolbar. The application requests the inlined content when it needs it, such as when saving or sending an email. {pluginname} can also be used with the xref:fullpagehtml.adoc[Full Page HTML] plugin to return a full HTML document.
+{pluginname} works behind the scenes rather than through the toolbar. For example, a newsletter builder or a transactional email template editor calls the method when it saves or sends an email. {pluginname} can also be used with the xref:fullpagehtml.adoc[Full Page HTML] plugin to return a full HTML document.
 
 == Interactive example
 

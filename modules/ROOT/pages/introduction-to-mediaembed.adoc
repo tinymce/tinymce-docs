@@ -9,7 +9,7 @@ include::partial$misc/admon-premium-plugin.adoc[]
 
 Embed rich media, such as videos, audio, and social media cards, into the content with the {pluginname} plugin.
 
-{pluginname} requires a back-end service, which can be self-hosted or used as a {cloudname} service.
+Users enter a URL on an empty line and press *Enter*, or add it in the dialog of the xref:media.adoc[Media] plugin, which {pluginname} works with. The plugin sends the URL to a back-end service and inserts the embed that the service returns. The service can be self-hosted or used as a {cloudname} service.
 
 == Interactive example
 

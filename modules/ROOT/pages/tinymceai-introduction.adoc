@@ -14,7 +14,7 @@ Integrate AI assistance into the editor and the wider application with {pluginna
 
 Choose the preferred large language model (LLM): {cloudname} offers a choice of xref:tinymceai-models.adoc[models], and the self-hosted xref:tinymceai-on-premises.adoc[on-premises service] can connect to any OpenAI-compatible model. Connect xref:tinymceai-mcp.adoc[Model Context Protocol (MCP) servers], the xref:tinymceai-context-library.adoc[Context Library], and more. Define custom actions and reviews. Control access with xref:tinymceai-permissions.adoc[scoped permissions]. Monitor xref:tinymceai-usage.adoc[usage] on {cloudname}.
 
-The {pluginname} service and plugin can both be self-hosted or used as a {cloudname} service.
+The {pluginname} service and plugin can both be self-hosted or used as a {cloudname} service. The service authenticates requests with a signed JSON Web Token (JWT). In production, the application provides a xref:tinymceai-jwt-authentication-intro.adoc[token endpoint] on its back end, and the plugin gets tokens from it through the xref:tinymceai.adoc#tinymceai_token_provider[`+tinymceai_token_provider+`] option.
 
 include::partial$misc/admon-tinymceai-min-version.adoc[]
 

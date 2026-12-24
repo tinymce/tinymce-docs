@@ -7,7 +7,9 @@
 
 include::partial$misc/admon-premium-plugin.adoc[]
 
-The *Enhanced Media Embed* plugin is a link:{pricingpage}/[premium {productname} plugin] that will take a URL, send it to a backend service that returns an embeddable snippet of code, and add that code to the editor. That typically takes the form of rich media such as audio, video and social media cards.
+Embed rich media, such as videos, audio, and social media cards, into the content with the {pluginname} plugin.
+
+Users enter a URL on an empty line and press *Enter*, or add it in the dialog of the xref:media.adoc[Media] plugin, which {pluginname} works with. The plugin sends the URL to a back-end service and inserts the embed that the service returns. The service can be self-hosted or used as a {cloudname} service.
 
 == Interactive example
 

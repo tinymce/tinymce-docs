@@ -16,7 +16,9 @@
 
 include::partial$misc/admon-premium-plugin.adoc[]
 
-The {pluginname} plugin allows users to initiate and engage in conversations by adding comments directly within the {productname} editor. It also supports viewing all comments in a document for efficient collaboration.
+Let users have conversations about the document inside the editor, with comments, threaded replies, and @mentions (with the xref:comments-with-mentions.adoc[Mentions] plugin).
+
+Comment data can be stored in the {productname} content, with xref:comments-embedded-mode.adoc[embedded mode], or separately, with xref:comments-callback-mode.adoc[callback mode]. In callback mode, the default, the application provides the callbacks that save and load comments, so the data stays fully under its control. No comment data is sent to {companyname} servers.
 
 [[comments-live-demo]]
 === Interactive example

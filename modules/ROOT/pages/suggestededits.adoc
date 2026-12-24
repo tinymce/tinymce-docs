@@ -9,7 +9,9 @@
 
 include::partial$misc/admon-paid-addon-pricing.adoc[]
 
-The {pluginname} plugin allows multiple users to collaborate on a document. The review window shows which user suggested which edits, whether they added, removed, modified, or replaced any content, and allows users to provide feedback on those suggestions or give a final review by accepting or rejecting them.
+With the {pluginname} plugin, users can draft clean, uninterrupted content while {productname} logs their changes as suggestions in the background. Users or integrators can turn tracking on and off. Users can then review their own suggestions and those of others, for a full history of who changed what in the document. Permissions control whether users can accept, reject, and give feedback on each change, or only read the history.
+
+The plugin keeps suggestions in a xref:suggestededits.adoc#the-model[model], separate from the content. The application retrieves the model with the xref:suggestededits.adoc#get_model[`+getModel+`] API, saves it in its own back end, and loads it with the xref:suggestededits.adoc#suggestededits_model[`+suggestededits_model+`] option. No suggestion data is sent to {companyname} servers.
 
 == Interactive example
 

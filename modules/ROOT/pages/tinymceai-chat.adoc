@@ -7,12 +7,19 @@
 :keywords: AI, chat, conversations, tinymceai
 :page-role: -toc
 
-The {pluginname} Chat is a conversational AI feature that facilitates rich, multi-turn interactions between users and an AI Assistant. It provides context setting, model selection, chat history, and capabilities for web search and reasoning.
+Give users an AI chat assistant for content creation.
 
-The Chat feature is available as part of the `+tinymceai+` plugin for {productname} and through the https://tinymceai.api.tiny.cloud/v1/docs#tag/Conversations[Conversations API]. This page covers both:
+Use the Chat feature in {productname} for an AI agent that already knows about the document. Or use the xref:tinymceai-chat.adoc#conversations-api[Conversations API] directly to chat with an agent in other parts of the application.
 
-* Plugin sections describe built-in user-facing features and configuration (xref:tinymceai.adoc#options-chat[Chat configuration]).
-* API sections cover REST API access (starting at xref:tinymceai-chat.adoc#conversations-api[Conversations API]).
+Chat provides:
+
+* A built-in chat user interface, in the editor sidebar or, with xref:tinymceai-decoupled-mode.adoc[decoupled mode], elsewhere on the page. A custom user interface can be built with the API instead.
+* A choice of xref:tinymceai-chat.adoc#available-models[models] on {cloudname}, or any OpenAI-compatible model through the self-hosted service.
+* A preview of each change, which users accept or reject before it goes into the content. This suits human-in-the-loop workflows.
+* Support for Model Context Protocol (MCP) servers, file uploads, custom sources, the xref:tinymceai-context-library.adoc[Context Library], and more.
+* Saved chat history, so conversations can continue over multiple sessions.
+
+For AI features that do not keep a conversation history, see xref:tinymceai-actions.adoc[Quick Actions] and xref:tinymceai-review.adoc[Review].
 
 [[demo]]
 == Demo

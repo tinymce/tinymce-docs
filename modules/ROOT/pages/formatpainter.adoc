@@ -1,14 +1,16 @@
 = Format Painter
 :navtitle: Format Painter
 :description: Quickly apply formats to multiple pieces of text.
-:keywords: formats, formatting, edit, formatpainter_removeformat, formatpainter_tableformats, formatpainter_ignored_formats, format painter, configuration
+:keywords: formats, formatting, edit, formatpainter_removeformat, formatpainter_ignored_formats, format painter, configuration
 :pluginname: Format Painter
 :plugincode: formatpainter
 
 
 include::partial$misc/admon-premium-plugin.adoc[]
 
-The Format Painter plugin allows a user to copy and paste formatting from one location to another, such as font style and size. The format painter is capable of working with a wide variety of formats such as inline and block formats, table styles, and inline styles applied directly to block elements, such as the text color of a heading.
+Save time on formatting content by copying and pasting styles with the {pluginname} plugin, instead of applying the same styles by hand over and over.
+
+For example, click in a heading, select the *Format Painter* toolbar button, then click in a paragraph, and the paragraph becomes a heading too. Or double-click the button to turn on xref:formatpainter.adoc#using-format-painter[sticky mode], which keeps applying the copied formatting until painting is turned off. The same works for bold text, font colors, alignment, table cell styles, and more.
 
 == Interactive example
 

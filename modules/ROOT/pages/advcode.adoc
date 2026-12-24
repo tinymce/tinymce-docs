@@ -8,17 +8,14 @@
 
 include::partial$misc/admon-premium-plugin.adoc[]
 
-The {pluginname} plugin (`+advcode+`) provides an advanced code editor within {productname} that makes HTML editing more efficient for power users. The editor includes professional IDE features that are enabled by default:
+Review and edit the source code of the content without leaving the editor, for example to fix broken markup or add a custom embed. The {pluginname} plugin provides features found in an integrated development environment (IDE):
 
-* Syntax color highlighting for HTML, CSS, and JavaScript
+* Syntax highlighting for HTML, CSS, and JavaScript
 * Bracket matching and code folding
-* Multiple selections and carets for efficient editing
 * Search and replace functionality
 * Dark or light mode toggle for code display
 * Font size adjustment controls
-* Full-screen mode for distraction-free editing
-
-NOTE: Full-screen mode requires the xref:fullscreen.adoc[Full screen] plugin and the {pluginname} to be running in xref:advcode.adoc#advcode_inline[inline mode].
+* xref:advcode.adoc#enable-full-screen-mode[Full-screen mode]
 
 == The difference between the Code and Enhanced Code Editor plugins
 

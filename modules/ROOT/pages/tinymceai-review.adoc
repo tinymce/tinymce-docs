@@ -7,12 +7,17 @@
 :keywords: AI, review, reviews, tinymceai
 :page-role: -toc
 
-The Review feature provides AI-powered quality assurance for content by running checks for grammar, style, clarity, tone, and more. Review always analyzes the entire document. For AI shortcuts on a selection or range, see xref:tinymceai-actions.adoc[Quick Actions]. The editor enters read-only Review mode until the review completes or is dismissed. Suggestions appear in the Review sidebar and in the document; each change applies only after acceptance or rejection. The plugin introduces an intuitive interface for reviewing and managing AI-suggested edits directly within the document, ensuring content meets professional standards with minimal manual effort. The API offers the same functionality with flexible integration.
+Check whole documents for spelling, grammar, clarity, tone, and more with AI Review.
 
-The Review feature is available as a plugin UI and through the https://tinymceai.api.tiny.cloud/v1/docs#tag/Reviews[Reviews API]. This page covers both:
+Use the Review feature in {productname} to run AI reviews in the editor. Or use the xref:tinymceai-review.adoc#reviews-api[Reviews API] directly to run reviews in other parts of the application, from the back end or the front end.
 
-* Plugin sections describe user-facing features and configuration (xref:tinymceai.adoc#options-review[Review configuration]).
-* API sections cover REST API access (starting at xref:tinymceai-review.adoc#reviews-api[Reviews API]).
+Review provides:
+
+* A built-in Review user interface. A custom user interface can be built with the API instead.
+* xref:tinymceai-review.adoc#built-in-reviews[Built-in reviews], such as proofreading or adjusting the tone, and custom reviews that can use additional context from the xref:tinymceai-context-library.adoc[Context Library], such as a house style guide.
+* A preview of each change, which users accept or reject before it goes into the content. This suits human-in-the-loop workflows.
+
+Reviews always cover the whole document. For selection-based actions, see xref:tinymceai-actions.adoc[Quick Actions]. For conversations with AI memory, see xref:tinymceai-chat.adoc[Chat].
 
 [[demo]]
 == Demo

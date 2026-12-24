@@ -7,7 +7,14 @@
 :keywords: AI, introduction, tinymceai
 :page-role: -toc
 
-Integrate real-time AI writing assistance into your application with TinyMCE AI, with ready-to-go editor features available via the TinyMCE plugin, and custom functionality available via the API -- even outside the editor. Speed up content creation and enhance editorial workflows across a wide range of use cases, from productivity boosts and proof-reading to content quality and consistency. All with your choice of LLM -- including your own.
+Integrate AI assistance into the editor and the wider application with {pluginname}, a plugin and a service that work together.
+
+* Use the xref:tinymceai.adoc[{pluginname} plugin] to add AI xref:tinymceai-chat.adoc[Chat], xref:tinymceai-review.adoc[Review], and xref:tinymceai-actions.adoc[Quick Actions] to the {productname} editor, with a built-in user interface designed for human-in-the-loop workflows.
+* Use the xref:tinymceai-api-overview.adoc[{pluginname} API] to integrate the same features, and more, with the application, on the back end or behind a custom user interface on the front end.
+
+Choose the preferred large language model (LLM): {cloudname} offers a choice of xref:tinymceai-models.adoc[models], and the self-hosted xref:tinymceai-on-premises.adoc[on-premises service] can connect to any OpenAI-compatible model. Connect xref:tinymceai-mcp.adoc[Model Context Protocol (MCP) servers], the xref:tinymceai-context-library.adoc[Context Library], and more. Define custom actions and reviews. Control access with xref:tinymceai-permissions.adoc[scoped permissions]. Monitor xref:tinymceai-usage.adoc[usage] on {cloudname}.
+
+The {pluginname} service and plugin can both be self-hosted or used as a {cloudname} service. The service authenticates requests with a signed JSON Web Token (JWT). In production, the application provides a xref:tinymceai-jwt-authentication-intro.adoc[token endpoint] on its back end, and the plugin gets tokens from it through the xref:tinymceai.adoc#tinymceai_token_provider[`+tinymceai_token_provider+`] option.
 
 include::partial$misc/admon-tinymceai-min-version.adoc[]
 
@@ -19,14 +26,12 @@ liveDemo::tinymceai[]
 [[what-is-tinymce-ai]]
 == What is {pluginname}
 
-{pluginname} is an AI-powered writing assistant platform with two core components:
+{pluginname} has two components:
 
-* **xref:tinymceai.adoc[{pluginname} plugin]**: Integrates the AI directly into {productname}, providing instant text rewriting, summarization, correction, and contextual chat help based on organizational style guides. It includes automated review tools and enterprise-ready functionality that integrates with existing systems without requiring custom infrastructure. The plugin is available for both {cloudname} and self-hosted {productname}; from {productname} 8.7.0, it can be installed from the `+tinymce-premium+` NPM package or as an addon `.zip`.
-* **xref:tinymceai-api-overview.adoc[TinyMCE AI API]**: A state-of-the-art back-end AI engine that incorporates multiple models and delivers high-quality content. Any functionality available in the plugin is also available in the API, plus more, and the API can be used anywhere in your application -- not just in {productname}. *The hosted AI service is currently available in Cloud setup only.* The API is also available from the self-hosted xref:tinymceai-on-premises.adoc[on-premises service].
+* **xref:tinymceai.adoc[{pluginname} plugin]**: adds the AI features to {productname}. The plugin is available for both {cloudname} and self-hosted {productname}. From {productname} 8.7.0, it can be installed from the `+tinymce-premium+` npm package or as an add-on `.zip` file.
+* **xref:tinymceai-api-overview.adoc[{pluginname} API]**: the back-end service behind the plugin. Everything the plugin does is also available through the API, along with more, and the API can be used anywhere in the application, not only in {productname}. The API is available on {cloudname} and from the self-hosted xref:tinymceai-on-premises.adoc[on-premises service].
 
-These components enable teams to implement a full suite of AI writing tools quickly, delivering efficient content workflows that maintain brand consistency and integrate smoothly with document management systems. In addition, the plugin and API use the same authorization mechanisms and share conversation history, enabling ease of integration with your application's broader content authoring workflow -- not just within {productname}.
-
-Both components support multiple AI models, enabling a unified UI and API across the models your application needs. See xref:tinymceai-models.adoc[AI Models] for more information.
+The plugin and the API use the same authorization mechanisms and share conversation history.
 
 [[features]]
 == {pluginname} features
